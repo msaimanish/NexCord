@@ -7,9 +7,9 @@ from alembic import context
 # 1. Ensure 'src' directory is in Python path for backend imports
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
-# 2. Import settings, engine, and models
+# 2. Import settings and models
 from backend.config import settings
-from backend.database import engine
+from sqlalchemy import create_engine
 from backend.models import Base
 
 # Alembic Config object
@@ -23,7 +23,7 @@ if config.config_file_name is not None:
 target_metadata = Base.metadata
 
 # Ensure alembic config knows the database URL for offline mode
-config.set_main_option("sqlalchemy.url", settings.database_url)
+config.set_main_option("sqlalchemy.url", settings.database_url.replace("%", "%%"))
 
 
 def run_migrations_offline() -> None:
@@ -46,8 +46,10 @@ def run_migrations_offline() -> None:
 def run_migrations_online() -> None:
     """Run migrations in 'online' mode.
 
-    Connects to the database using the imported SQLAlchemy engine.
+    Connect with a migration engine so extensions can be installed first.
     """
+    # The application engine registers vector before migrations can enable it.
+    engine = create_engine(settings.database_url)
     with engine.connect() as connection:
         context.configure(
             connection=connection,

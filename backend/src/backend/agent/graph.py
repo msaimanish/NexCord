@@ -1,6 +1,7 @@
 import json
 import os
 import httpx
+from google.genai.errors import ServerError
 
 from langgraph.graph import (
     END,
@@ -161,9 +162,16 @@ State that human approval is required before execution.
 Keep the response concise and operationally useful.
 """
 
-    response = llm.generate(
-        prompt
-    )
+    try:
+        response = llm.generate(prompt)
+    except ServerError as exc:
+        if exc.code != 503:
+            raise
+        response = "Gemini is temporarily unavailable."
+        if selected_plan:
+            response += f" The proposed plan is awaiting review: {selected_plan['summary']}"
+        else:
+            response += " No response plan was selected."
 
     return {
         "response": response,
@@ -911,6 +919,7 @@ def build_graph():
     )
 
     checkpointer = PostgresSaver(connection)
+    checkpointer.setup()
 
     return builder.compile(
         checkpointer=checkpointer,

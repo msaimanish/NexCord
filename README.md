@@ -4,9 +4,6 @@
 
 NexCord helps event teams reason through operational incidents such as equipment failures, room conflicts, unavailable staff, and overcrowding. It gathers operational context, proposes candidate responses, simulates resource changes, waits for a human decision, executes approved actions through tools, and verifies the resulting state.
 
-> **Project status:** The multi-service Docker Compose app and its approval → execution → verification workflow have been tested on AWS. The hosted demo uses HTTPS and a shared password-protection layer. It is a hackathon/demo deployment, not a production-ready service.
-
-**Live demo:** [https://nexcord-manish.duckdns.org](https://nexcord-manish.duckdns.org) (password required; provide reviewer credentials in Devpost's testing-instructions field, not in this repository.)  
 **Source:** [github.com/msaimanish/NexCord](https://github.com/msaimanish/NexCord)
 
 ## Contents
@@ -16,7 +13,6 @@ NexCord helps event teams reason through operational incidents such as equipment
 - [Architecture](#architecture)
 - [Technology stack](#technology-stack)
 - [Verified demo scenario](#verified-demo-scenario)
-- [AWS deployment and observability](#aws-deployment-and-observability)
 - [Run locally](#run-locally)
 - [Useful Docker commands](#useful-docker-commands)
 - [Data and persistence](#data-and-persistence)
@@ -50,23 +46,15 @@ Human approval is a required step in the intended action workflow. A generated p
 
 ```mermaid
 flowchart TD
-    Operator[Operator's browser] --> Caddy[Caddy HTTPS and password gate]
-    Caddy --> Nginx[Nginx reverse proxy and structured logs]
-    Nginx --> Frontend[Next.js frontend]
-    Nginx --> API[FastAPI backend and LangGraph workflow]
+    Operator[Operator browser] --> Frontend[Next.js frontend]
+    Operator --> API[FastAPI backend]
     API --> MCP[MCP server / Streamable HTTP]
     API --> ML[ML and computer-vision service]
     API --> DB[(PostgreSQL + pgvector)]
     MCP --> DB
-    API --> CW[CloudWatch Logs and metrics]
-    MCP --> CW
-    ML --> CW
-    Nginx --> CW
-    Frontend --> CW
-    DB -. AWS deployment .-> RDS[(Private Amazon RDS for PostgreSQL)]
 ```
 
-The application is split into a Next.js frontend, FastAPI backend, agent workflow, MCP tool server, ML service, and PostgreSQL database. Docker Compose runs the containers. In the AWS deployment, PostgreSQL is hosted separately on private Amazon RDS. Caddy handles public HTTPS and password protection; Nginx routes requests to the frontend/backend and writes structured access logs.
+The application is split into a Next.js frontend, FastAPI backend, agent workflow, MCP tool server, ML service, and PostgreSQL database. Docker Compose runs the containers.
 
 ## Technology stack
 
@@ -82,15 +70,11 @@ The application is split into a Next.js frontend, FastAPI backend, agent workflo
 | ML / computer vision | PyTorch, torchvision, Faster R-CNN ResNet-50 FPN v2, OpenCV | Person detection and occupancy-related visual analysis |
 | LLM | Google Gemini API | Language-model calls in the current application configuration |
 | Local deployment | Docker, Docker Compose | Multi-service development environment |
-| AWS deployment | EC2, Amazon RDS for PostgreSQL, Secrets Manager, Systems Manager Session Manager | Hosting, managed database, secret storage, and administrative access |
-| Observability | CloudWatch Logs, metric filters and alarms; structured Nginx logs | Centralized logs, latency metrics, and error monitoring |
-| Public access | Caddy, Let's Encrypt, DuckDNS | HTTPS certificate, password gate, and free subdomain |
-
 ## Verified demo scenario
 
 The demonstrated scenario uses a **Robotics Final** event with a projector-failure incident. NexCord proposes allocating a backup projector, evaluates the resource change, and waits for the operator's approval.
 
-The AWS end-to-end workflow was exercised as follows:
+In the demonstrated workflow:
 
 1. The agent generated a plan to allocate a backup projector.
 2. The operator reviewed and approved the plan in the UI.
@@ -98,25 +82,6 @@ The AWS end-to-end workflow was exercised as follows:
 4. The UI reported execution completion and successful verification.
 
 This demonstrates the workflow against the demo database. It is not a claim of production readiness or a load/performance benchmark.
-
-## AWS deployment and observability
-
-The AWS deployment uses `docker-compose.aws.yml`, the AWS-specific CPU-only image definitions `backend/Dockerfile.aws` and `ml/Dockerfile.aws`, and the routing configuration in `deploy/nginx.conf` and `deploy/Caddyfile`.
-
-Configured AWS components include:
-
-- **EC2:** hosts the Docker Compose application stack.
-- **Amazon RDS for PostgreSQL:** private managed database with pgvector enabled.
-- **AWS Secrets Manager:** stores database and LLM credentials used by the deployment.
-- **AWS Systems Manager Session Manager:** administrative access without an inbound SSH rule.
-- **Amazon CloudWatch Logs:** receives logs from the backend, MCP server, ML service, frontend, and Nginx; log retention was set to 14 days.
-- **CloudWatch metric filters and alarms:** configured for service error events, API request latency, and HTTP 5xx responses.
-- **Caddy and Let's Encrypt:** HTTPS for the demo subdomain; Caddy stores certificate state in named Docker volumes.
-- **DuckDNS:** free subdomain with an EC2-side systemd timer that refreshes the record periodically to accommodate public-IP changes.
-
-Nginx emits structured JSON access logs, including URI, HTTP status, request time, and upstream response time. A five-request smoke test produced a mean `request_time` of **4.4 ms** and a maximum of **5 ms**. This was a small endpoint verification sample, not a benchmark. Some service-error alarms had no matching datapoints during the last check and treated missing data as non-breaching; their `OK` state should not be interpreted as proof that every failure path was trigger-tested.
-
-Do not add actual IP addresses, AWS account identifiers, database endpoints, secret values, or `.env` contents to public documentation.
 
 ## Run locally
 
@@ -214,21 +179,11 @@ The local database uses a named Docker volume, so ordinary container recreation 
 
 ## Security and limitations
 
-The hosted demo is served at [https://nexcord-manish.duckdns.org](https://nexcord-manish.duckdns.org). HTTPS is terminated by Caddy with a Let's Encrypt certificate; a shared HTTP Basic Auth credential protects the demo. Reviewer credentials should be provided through Devpost's testing instructions, never committed to this repository.
-
-This is a hackathon demo, not a production-secure service:
-
-- Basic Auth is a single shared credential, not per-user authentication, role-based authorization, or a full identity system.
 - The application should not be used to control real event operations without further access controls, operational validation, and failure testing.
 - Keep `.env`, API keys, database credentials, password hashes, and SQL backups out of version control.
-- RDS is intended to remain private and accept database connections only from the application security group.
 - Person detection was tested using a sample image; a live camera/video integration is not demonstrated by that test.
 - ML predictions and agent-generated plans provide decision support, not a substitute for operator judgment.
-- Some CloudWatch error alarms had no matching data in the last check. Validate alarm behavior deliberately before relying on it for production incident response.
 
 ## Documentation
 
 - [Architecture](docs/architecture.md)
-- [AWS deployment notes](docs/deployment-aws.md)
-- [Demo runbook](docs/demo-runbook.md)
-- [Friction log](docs/friction-log.md)

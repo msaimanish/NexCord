@@ -1,7 +1,13 @@
+from __future__ import annotations
+
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from sqlalchemy.orm import Session
-from sentence_transformers import SentenceTransformer
+from sqlalchemy import select
+
+if TYPE_CHECKING:
+    from sentence_transformers import SentenceTransformer
 
 from backend.models import KnowledgeDocument, KnowledgeChunk
 from backend.repositories.knowledge_repository import (
@@ -22,6 +28,8 @@ def get_embedding_model() -> SentenceTransformer:
     global _model
 
     if _model is None:
+        from sentence_transformers import SentenceTransformer
+
         _model = SentenceTransformer(MODEL_NAME)
 
     return _model
@@ -137,6 +145,9 @@ def query_knowledge(
         raise ValueError(
             "top_k must be between 1 and 10"
         )
+
+    if db.scalar(select(KnowledgeChunk.id).limit(1)) is None:
+        return {"query": query, "result_count": 0, "results": []}
 
     model = get_embedding_model()
 

@@ -7,11 +7,11 @@ ENV PYTHONUNBUFFERED=1
 
 RUN pip install --no-cache-dir uv==0.12.21
 
-COPY pyproject.toml ./
+COPY pyproject.toml uv.lock ./
 COPY README.md ./
 COPY src ./src
 
-RUN uv sync --no-dev
+RUN uv sync --locked --no-dev && uv cache clean
 
 COPY api.py ./
 COPY occupancy ./occupancy

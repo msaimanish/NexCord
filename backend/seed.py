@@ -11,6 +11,7 @@ from backend.models import (
     EventPerson,
     EventVendor,
     Incident,
+    OperationalObservation,
     Person,
     Reservation,
     Room,
@@ -110,11 +111,11 @@ def seed():
 
         # 6. Create Events
         events = [
-            Event(name="Opening Ceremony", description="Opening ceremony for GITAM TechFest 2026.", start_time=datetime(2026, 10, 10, 9, 0, tzinfo=IST), end_time=datetime(2026, 10, 10, 10, 30, tzinfo=IST), status="SCHEDULED"),
-            Event(name="AI Workshop", description="Hands-on workshop covering practical AI engineering.", start_time=datetime(2026, 10, 10, 11, 0, tzinfo=IST), end_time=datetime(2026, 10, 10, 13, 0, tzinfo=IST), status="SCHEDULED"),
-            Event(name="Robotics Final", description="Final round of the autonomous robotics competition.", start_time=datetime(2026, 10, 10, 11, 30, tzinfo=IST), end_time=datetime(2026, 10, 10, 13, 30, tzinfo=IST), status="SCHEDULED"),
-            Event(name="Hackathon Demo", description="Final project demonstrations from hackathon teams.", start_time=datetime(2026, 10, 10, 16, 30, tzinfo=IST), end_time=datetime(2026, 10, 10, 18, 0, tzinfo=IST), status="SCHEDULED"),
-            Event(name="Closing Ceremony", description="Closing ceremony and prize distribution.", start_time=datetime(2026, 10, 10, 18, 30, tzinfo=IST), end_time=datetime(2026, 10, 10, 19, 30, tzinfo=IST), status="SCHEDULED"),
+            Event(name="Opening Ceremony", expected_attendees=450, description="Opening ceremony for GITAM TechFest 2026.", start_time=datetime(2026, 10, 10, 9, 0, tzinfo=IST), end_time=datetime(2026, 10, 10, 10, 30, tzinfo=IST), status="SCHEDULED"),
+            Event(name="AI Workshop", expected_attendees=55, description="Hands-on workshop covering practical AI engineering.", start_time=datetime(2026, 10, 10, 11, 0, tzinfo=IST), end_time=datetime(2026, 10, 10, 13, 0, tzinfo=IST), status="SCHEDULED"),
+            Event(name="Robotics Final", expected_attendees=120, description="Final round of the autonomous robotics competition.", start_time=datetime(2026, 10, 10, 11, 30, tzinfo=IST), end_time=datetime(2026, 10, 10, 13, 30, tzinfo=IST), status="SCHEDULED"),
+            Event(name="Hackathon Demo", expected_attendees=100, description="Final project demonstrations from hackathon teams.", start_time=datetime(2026, 10, 10, 16, 30, tzinfo=IST), end_time=datetime(2026, 10, 10, 18, 0, tzinfo=IST), status="SCHEDULED"),
+            Event(name="Closing Ceremony", expected_attendees=400, description="Closing ceremony and prize distribution.", start_time=datetime(2026, 10, 10, 18, 30, tzinfo=IST), end_time=datetime(2026, 10, 10, 19, 30, tzinfo=IST), status="SCHEDULED"),
         ]
         session.add_all(events)
         session.flush()
@@ -185,6 +186,19 @@ def seed():
             Incident(event_id=robotics_final.id, room_id=room_c204.id, type="CROWDING", severity="HIGH", status="OPEN", source="COMPUTER_VISION", title="C-204 exceeds expected occupancy", description="Computer vision detected more people than the room capacity.", extra_data={"observed_occupancy": 62, "room_capacity": 60, "confidence": 0.94}),
         ]
         session.add_all(incidents)
+
+        # Supply an initial simulated observation for the demo incident scenarios.
+        for event, occupancy in [(opening, 0.9), (robotics_final, 62 / 60)]:
+            session.add(OperationalObservation(
+                event_id=event.id,
+                observed_at=event.start_time,
+                occupancy_ratio=occupancy,
+                queue_length=0,
+                event_delay_minutes=0,
+                vendor_delay_minutes=0,
+                equipment_failure_count=int(event is robotics_final),
+                source="DEMO",
+            ))
 
         session.commit()
 
