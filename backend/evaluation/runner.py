@@ -54,9 +54,12 @@ def run_scenario(graph, scenario: EvaluationScenario) -> dict:
     if state.get("__interrupt__"):
         decision = Command(resume=scenario.approval_decision == "approve")
         if failure == "cancel_source_reservation":
+            # After the yes: before it, NexCord would notice and refuse to start.
+            graph.invoke(decision, config, interrupt_before=["execute"])
             with SessionLocal() as db:
                 disturb.before_execution(db, fixture)
-        if failure == "after_execution":
+            state = graph.invoke(None, config)
+        elif failure == "after_execution":
             graph.invoke(decision, config, interrupt_before=["verify"])
             plan_id = state["selected_plan"]["plan_id"]
             with SessionLocal() as db:

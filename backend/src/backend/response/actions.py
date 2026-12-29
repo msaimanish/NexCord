@@ -17,6 +17,7 @@ from backend.models import (
     EventVendor,
     PlanAction,
     Reservation,
+    Room,
 )
 
 
@@ -46,6 +47,8 @@ def active_overlaps(db: Session, room_id: int, start: datetime, end: datetime) -
 def _create_reservation(db: Session, p: dict) -> dict:
     start = datetime.fromisoformat(p["start_time"])
     end = datetime.fromisoformat(p["end_time"])
+    # Held until this step commits, so two plans cannot both find the room free.
+    _locked(db, Room, p["room_id"])
     if active_overlaps(db, p["room_id"], start, end):
         raise ValueError(f"Room {p['room_id']} already has a reservation at that time.")
 

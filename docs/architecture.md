@@ -46,6 +46,7 @@ A rejected plan stays `PROPOSED`, with the rejection on record, so the operator 
 ## Decisions worth knowing
 
 - **The gate is saved.** The run pauses in a LangGraph checkpoint in Postgres, so it survives a restart. A decision counts once: answering a finished run returns 409.
+- **Approval simulates again.** A plan can wait for hours. If its room, person, vendor or stock is no longer available, it is refused and nothing changes.
 - **Only an exact `true` approves.** Voice can reject a plan or ask for approval, but the click is always a person's.
 - **Each step commits by itself**, with the details needed to undo it. Recovery undoes them last first, in one transaction: all of it or none.
 - **Verify can fail without a rollback.** If the check itself could not run, for example because the MCP server is down, the change may be fine. NexCord says it is unverified and leaves it to a person.

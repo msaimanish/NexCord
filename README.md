@@ -16,7 +16,7 @@ A projector dies, a judge drops out, two events land in the same room. NexCord l
 | Assess | Scores the risk, finds matching guidance in the venue's own documents, and works out who is affected |
 | Plan, simulate | Builds plans from what is really free, then tests each one against the current state |
 | Choose | Ranks the plans that passed by risk, delay and cost, and explains the pick |
-| **You decide** | The run stops here and is saved. Voice can say no, but a yes always takes a click |
+| **You decide** | The run stops here and is saved. Voice can say no, but a yes always takes a click. On a yes, the plan is tested once more, in case things changed while it waited |
 | Execute | Runs the approved steps through the MCP server, one at a time |
 | Verify | Compares the real result with what the plan promised, then closes the incident |
 | Undo | If a step or a check fails, reverses every change and leaves the incident open |

@@ -1,5 +1,5 @@
 {
- "recorded_at": "2026-12-29T10:48:13.249230+00:00",
+ "recorded_at": "2026-12-29T11:03:19.994398+00:00",
  "operator": "Ananya Rao",
  "incidents": [
   {
@@ -19,7 +19,7 @@
     "cancellation_reason": "Staffing shortage",
     "notice_hours": 4
    },
-   "detected_at": "2026-12-29T16:17:48.053804+05:30",
+   "detected_at": "2026-12-29T16:33:04.178963+05:30",
    "resolved_at": null
   },
   {
@@ -38,7 +38,7 @@
    "extra_data": {
     "conflicting_event": "AI Workshop"
    },
-   "detected_at": "2026-12-29T16:17:48.053804+05:30",
+   "detected_at": "2026-12-29T16:33:04.178963+05:30",
    "resolved_at": null
   },
   {
@@ -58,7 +58,7 @@
     "device": "Projector",
     "observed_status": "OFFLINE"
    },
-   "detected_at": "2026-12-29T16:17:48.053804+05:30",
+   "detected_at": "2026-12-29T16:33:04.178963+05:30",
    "resolved_at": null
   },
   {
@@ -78,7 +78,7 @@
     "replacement_required": true,
     "expertise": "Robotics"
    },
-   "detected_at": "2026-12-29T16:17:48.053804+05:30",
+   "detected_at": "2026-12-29T16:33:04.178963+05:30",
    "resolved_at": null
   },
   {
@@ -99,7 +99,7 @@
     "room_capacity": 60,
     "confidence": 0.94
    },
-   "detected_at": "2026-12-29T16:17:48.053804+05:30",
+   "detected_at": "2026-12-29T16:33:04.178963+05:30",
    "resolved_at": null
   }
  ],
@@ -181,55 +181,55 @@
       "node": "observe",
       "ok": true,
       "summary": "Opening Ceremony: 1 open incident",
-      "ms": 42
+      "ms": 174
      },
      {
       "node": "detect",
       "ok": true,
       "summary": "Catering vendor cancelled",
-      "ms": 2
+      "ms": 0
      },
      {
       "node": "predict",
       "ok": true,
       "summary": "Escalation risk 96%",
-      "ms": 87
+      "ms": 27
      },
      {
       "node": "retrieve",
       "ok": true,
       "summary": "Read equipment guidelines, event sop, vendor policies",
-      "ms": 21
+      "ms": 10
      },
      {
       "node": "analyze_impact",
       "ok": true,
       "summary": "Incident reports cancellation of an assigned vendor.",
-      "ms": 13
+      "ms": 3
      },
      {
       "node": "generate_plans",
       "ok": true,
       "summary": "1 possible plan",
-      "ms": 46
+      "ms": 7
      },
      {
       "node": "simulate",
       "ok": true,
       "summary": "1 of 1 passed every check",
-      "ms": 32
+      "ms": 4
      },
      {
       "node": "select_plan",
       "ok": true,
       "summary": "Replace Campus Caterers with Spice Route Catering",
-      "ms": 1
+      "ms": 0
      },
      {
       "node": "reason",
       "ok": true,
       "summary": "Explained from the plan",
-      "ms": 5
+      "ms": 1
      }
     ],
     "result": {
@@ -430,7 +430,7 @@
       "summary": "Replace Campus Caterers with Spice Route Catering",
       "plan_id": 1,
       "execution_id": null,
-      "created_at": "2026-12-29 16:18:01.100734+05:30"
+      "created_at": "2026-12-29 16:33:15.616078+05:30"
      }
     ]
    },
@@ -441,19 +441,19 @@
        "node": "approval",
        "ok": true,
        "summary": "Approved",
-       "ms": 16
+       "ms": 6
       },
       {
        "node": "execute",
        "ok": true,
        "summary": "1 step carried out",
-       "ms": 1112
+       "ms": 37
       },
       {
        "node": "verify",
        "ok": true,
-       "summary": "3 of 3 checks passed",
-       "ms": 47
+       "summary": "4 of 4 checks passed",
+       "ms": 9
       }
      ],
      "result": {
@@ -559,9 +559,9 @@
          ]
         },
         "error_message": null,
-        "started_at": "2026-12-29T16:18:02.825167+05:30",
-        "completed_at": "2026-12-29T16:18:02.850076+05:30",
-        "created_at": "2026-12-29T16:18:02.821610+05:30"
+        "started_at": "2026-12-29T16:33:15.834679+05:30",
+        "completed_at": "2026-12-29T16:33:15.840781+05:30",
+        "created_at": "2026-12-29T16:33:15.834169+05:30"
        }
       },
       "verification_result": {
@@ -608,6 +608,11 @@
             "name": "vendor_active",
             "passed": true,
             "details": "Spice Route Catering is active."
+           },
+           {
+            "name": "no_clash",
+            "passed": true,
+            "details": "Spice Route Catering has no clashing bookings."
            }
           ],
           "actions": [
@@ -633,9 +638,9 @@
          }
         },
         "error_message": null,
-        "started_at": "2026-12-29T16:18:02.825167+05:30",
-        "completed_at": "2026-12-29T16:18:02.850076+05:30",
-        "created_at": "2026-12-29T16:18:02.821610+05:30"
+        "started_at": "2026-12-29T16:33:15.834679+05:30",
+        "completed_at": "2026-12-29T16:33:15.840781+05:30",
+        "created_at": "2026-12-29T16:33:15.834169+05:30"
        }
       },
       "recovery_result": null,
@@ -760,7 +765,7 @@
        "summary": "Replace Campus Caterers with Spice Route Catering",
        "plan_id": 1,
        "execution_id": null,
-       "created_at": "2026-12-29 16:18:01.757548+05:30"
+       "created_at": "2026-12-29 16:33:15.802593+05:30"
       },
       {
        "id": 3,
@@ -772,7 +777,7 @@
        "summary": "Replace Campus Caterers with Spice Route Catering",
        "plan_id": 1,
        "execution_id": 1,
-       "created_at": "2026-12-29 16:18:02.848477+05:30"
+       "created_at": "2026-12-29 16:33:15.840440+05:30"
       },
       {
        "id": 4,
@@ -784,7 +789,7 @@
        "summary": "Replace Campus Caterers with Spice Route Catering",
        "plan_id": 1,
        "execution_id": 1,
-       "created_at": "2026-12-29 16:18:02.884333+05:30"
+       "created_at": "2026-12-29 16:33:15.845735+05:30"
       },
       {
        "id": 5,
@@ -796,7 +801,7 @@
        "summary": "Catering vendor cancelled",
        "plan_id": 1,
        "execution_id": null,
-       "created_at": "2026-12-29 16:18:02.884333+05:30"
+       "created_at": "2026-12-29 16:33:15.845735+05:30"
       }
      ],
      "resolved": [
@@ -809,7 +814,7 @@
        "node": "approval",
        "ok": false,
        "summary": "Rejected",
-       "ms": 18
+       "ms": 3
       }
      ],
      "result": {
@@ -1010,7 +1015,7 @@
        "summary": "Replace Campus Caterers with Spice Route Catering",
        "plan_id": 1,
        "execution_id": null,
-       "created_at": "2026-12-29 16:18:03.763790+05:30"
+       "created_at": "2026-12-29 16:33:16.078774+05:30"
       }
      ],
      "resolved": []
@@ -1025,25 +1030,25 @@
        "node": "approval",
        "ok": true,
        "summary": "Approved",
-       "ms": 10
+       "ms": 5
       },
       {
        "node": "execute",
        "ok": true,
        "summary": "1 step carried out",
-       "ms": 28
+       "ms": 7
       },
       {
        "node": "verify",
        "ok": false,
-       "summary": "2 of 3 checks passed",
-       "ms": 26
+       "summary": "3 of 4 checks passed",
+       "ms": 6
       },
       {
        "node": "recover",
        "ok": true,
        "summary": "Every change undone",
-       "ms": 99
+       "ms": 7
       }
      ],
      "result": {
@@ -1149,9 +1154,9 @@
          ]
         },
         "error_message": null,
-        "started_at": "2026-12-29T16:18:04.572554+05:30",
-        "completed_at": "2026-12-29T16:18:04.583133+05:30",
-        "created_at": "2026-12-29T16:18:04.571677+05:30"
+        "started_at": "2026-12-29T16:33:16.279328+05:30",
+        "completed_at": "2026-12-29T16:33:16.282287+05:30",
+        "created_at": "2026-12-29T16:33:16.279055+05:30"
        }
       },
       "verification_result": {
@@ -1198,6 +1203,11 @@
             "name": "vendor_active",
             "passed": false,
             "details": "Spice Route Catering is suspended."
+           },
+           {
+            "name": "no_clash",
+            "passed": true,
+            "details": "Spice Route Catering has no clashing bookings."
            }
           ],
           "actions": [
@@ -1223,9 +1233,9 @@
          }
         },
         "error_message": null,
-        "started_at": "2026-12-29T16:18:04.572554+05:30",
-        "completed_at": "2026-12-29T16:18:04.583133+05:30",
-        "created_at": "2026-12-29T16:18:04.571677+05:30"
+        "started_at": "2026-12-29T16:33:16.279328+05:30",
+        "completed_at": "2026-12-29T16:33:16.282287+05:30",
+        "created_at": "2026-12-29T16:33:16.279055+05:30"
        }
       },
       "recovery_result": {
@@ -1251,9 +1261,9 @@
          ]
         },
         "error_message": null,
-        "started_at": "2026-12-29T16:18:04.634241+05:30",
-        "completed_at": "2026-12-29T16:18:04.639263+05:30",
-        "created_at": "2026-12-29T16:18:04.632195+05:30"
+        "started_at": "2026-12-29T16:33:16.292994+05:30",
+        "completed_at": "2026-12-29T16:33:16.294461+05:30",
+        "created_at": "2026-12-29T16:33:16.292335+05:30"
        }
       },
       "approval_status": "APPROVED",
@@ -1377,7 +1387,7 @@
        "summary": "Replace Campus Caterers with Spice Route Catering",
        "plan_id": 1,
        "execution_id": null,
-       "created_at": "2026-12-29 16:18:04.556918+05:30"
+       "created_at": "2026-12-29 16:33:16.273836+05:30"
       },
       {
        "id": 3,
@@ -1389,7 +1399,7 @@
        "summary": "Replace Campus Caterers with Spice Route Catering",
        "plan_id": 1,
        "execution_id": 1,
-       "created_at": "2026-12-29 16:18:04.581700+05:30"
+       "created_at": "2026-12-29 16:33:16.282008+05:30"
       },
       {
        "id": 4,
@@ -1401,7 +1411,7 @@
        "summary": "Spice Route Catering is suspended.",
        "plan_id": 1,
        "execution_id": 1,
-       "created_at": "2026-12-29 16:18:04.601972+05:30"
+       "created_at": "2026-12-29 16:33:16.287358+05:30"
       },
       {
        "id": 5,
@@ -1413,7 +1423,7 @@
        "summary": "Undid: Replace Campus Caterers with Spice Route Catering",
        "plan_id": 1,
        "execution_id": 2,
-       "created_at": "2026-12-29 16:18:04.632195+05:30"
+       "created_at": "2026-12-29 16:33:16.292335+05:30"
       }
      ],
      "resolved": []
@@ -1428,55 +1438,55 @@
       "node": "observe",
       "ok": true,
       "summary": "Robotics Final: 4 open incidents",
-      "ms": 9
+      "ms": 6
      },
      {
       "node": "detect",
       "ok": true,
       "summary": "Room C-204 is double booked",
-      "ms": 1
+      "ms": 0
      },
      {
       "node": "predict",
       "ok": true,
       "summary": "Escalation risk 61%",
-      "ms": 77
+      "ms": 106
      },
      {
       "node": "retrieve",
       "ok": true,
       "summary": "Read emergency procedures, event sop, venue rules",
-      "ms": 136
+      "ms": 11
      },
      {
       "node": "analyze_impact",
       "ok": true,
       "summary": "Incident affects room C-204 with capacity 60.",
-      "ms": 78
+      "ms": 3
      },
      {
       "node": "generate_plans",
       "ok": true,
       "summary": "2 possible plans",
-      "ms": 290
+      "ms": 9
      },
      {
       "node": "simulate",
       "ok": true,
       "summary": "2 of 2 passed every check",
-      "ms": 52
+      "ms": 9
      },
      {
       "node": "select_plan",
       "ok": true,
       "summary": "Move Robotics Final from C-204 to C-301",
-      "ms": 1
+      "ms": 0
      },
      {
       "node": "reason",
       "ok": true,
       "summary": "Explained from the plan",
-      "ms": 4
+      "ms": 1
      }
     ],
     "result": {
@@ -1819,7 +1829,7 @@
       "summary": "Move Robotics Final from C-204 to C-301",
       "plan_id": 1,
       "execution_id": null,
-      "created_at": "2026-12-29 16:18:05.267024+05:30"
+      "created_at": "2026-12-29 16:33:16.547408+05:30"
      },
      {
       "id": 2,
@@ -1831,7 +1841,7 @@
       "summary": "Move Robotics Final from C-204 to Main Auditorium",
       "plan_id": 2,
       "execution_id": null,
-      "created_at": "2026-12-29 16:18:05.267024+05:30"
+      "created_at": "2026-12-29 16:33:16.547408+05:30"
      }
     ]
    },
@@ -1842,19 +1852,19 @@
        "node": "approval",
        "ok": true,
        "summary": "Approved",
-       "ms": 18
+       "ms": 5
       },
       {
        "node": "execute",
        "ok": true,
        "summary": "2 steps carried out",
-       "ms": 55
+       "ms": 10
       },
       {
        "node": "verify",
        "ok": true,
        "summary": "3 of 3 checks passed",
-       "ms": 63
+       "ms": 9
       }
      ],
      "result": {
@@ -1998,9 +2008,9 @@
          ]
         },
         "error_message": null,
-        "started_at": "2026-12-29T16:18:06.712859+05:30",
-        "completed_at": "2026-12-29T16:18:06.746316+05:30",
-        "created_at": "2026-12-29T16:18:06.711485+05:30"
+        "started_at": "2026-12-29T16:33:16.762394+05:30",
+        "completed_at": "2026-12-29T16:33:16.768187+05:30",
+        "created_at": "2026-12-29T16:33:16.762101+05:30"
        }
       },
       "verification_result": {
@@ -2096,9 +2106,9 @@
          }
         },
         "error_message": null,
-        "started_at": "2026-12-29T16:18:06.712859+05:30",
-        "completed_at": "2026-12-29T16:18:06.746316+05:30",
-        "created_at": "2026-12-29T16:18:06.711485+05:30"
+        "started_at": "2026-12-29T16:33:16.762394+05:30",
+        "completed_at": "2026-12-29T16:33:16.768187+05:30",
+        "created_at": "2026-12-29T16:33:16.762101+05:30"
        }
       },
       "recovery_result": null,
@@ -2339,7 +2349,7 @@
        "summary": "Move Robotics Final from C-204 to C-301",
        "plan_id": 1,
        "execution_id": null,
-       "created_at": "2026-12-29 16:18:06.690237+05:30"
+       "created_at": "2026-12-29 16:33:16.756416+05:30"
       },
       {
        "id": 4,
@@ -2351,7 +2361,7 @@
        "summary": "Move Robotics Final from C-204 to C-301",
        "plan_id": 1,
        "execution_id": 1,
-       "created_at": "2026-12-29 16:18:06.745032+05:30"
+       "created_at": "2026-12-29 16:33:16.767842+05:30"
       },
       {
        "id": 5,
@@ -2363,7 +2373,7 @@
        "summary": "Move Robotics Final from C-204 to C-301",
        "plan_id": 1,
        "execution_id": 1,
-       "created_at": "2026-12-29 16:18:06.766500+05:30"
+       "created_at": "2026-12-29 16:33:16.771741+05:30"
       },
       {
        "id": 6,
@@ -2375,7 +2385,7 @@
        "summary": "Room C-204 is double booked",
        "plan_id": 1,
        "execution_id": null,
-       "created_at": "2026-12-29 16:18:06.766500+05:30"
+       "created_at": "2026-12-29 16:33:16.771741+05:30"
       },
       {
        "id": 7,
@@ -2387,7 +2397,7 @@
        "summary": "C-204 exceeds expected occupancy: settled by Move Robotics Final from C-204 to C-301",
        "plan_id": 1,
        "execution_id": null,
-       "created_at": "2026-12-29 16:18:06.766500+05:30"
+       "created_at": "2026-12-29 16:33:16.771741+05:30"
       }
      ],
      "resolved": [
@@ -2401,19 +2411,19 @@
        "node": "approval",
        "ok": true,
        "summary": "Approved",
-       "ms": 8
+       "ms": 5
       },
       {
        "node": "execute",
        "ok": true,
        "summary": "2 steps carried out",
-       "ms": 42
+       "ms": 8
       },
       {
        "node": "verify",
        "ok": true,
        "summary": "3 of 3 checks passed",
-       "ms": 36
+       "ms": 8
       }
      ],
      "result": {
@@ -2557,9 +2567,9 @@
          ]
         },
         "error_message": null,
-        "started_at": "2026-12-29T16:18:07.405658+05:30",
-        "completed_at": "2026-12-29T16:18:07.427524+05:30",
-        "created_at": "2026-12-29T16:18:07.403974+05:30"
+        "started_at": "2026-12-29T16:33:16.972013+05:30",
+        "completed_at": "2026-12-29T16:33:16.975958+05:30",
+        "created_at": "2026-12-29T16:33:16.971793+05:30"
        }
       },
       "verification_result": {
@@ -2655,9 +2665,9 @@
          }
         },
         "error_message": null,
-        "started_at": "2026-12-29T16:18:07.405658+05:30",
-        "completed_at": "2026-12-29T16:18:07.427524+05:30",
-        "created_at": "2026-12-29T16:18:07.403974+05:30"
+        "started_at": "2026-12-29T16:33:16.972013+05:30",
+        "completed_at": "2026-12-29T16:33:16.975958+05:30",
+        "created_at": "2026-12-29T16:33:16.971793+05:30"
        }
       },
       "recovery_result": null,
@@ -2898,7 +2908,7 @@
        "summary": "Move Robotics Final from C-204 to Main Auditorium",
        "plan_id": 2,
        "execution_id": null,
-       "created_at": "2026-12-29 16:18:07.395653+05:30"
+       "created_at": "2026-12-29 16:33:16.965994+05:30"
       },
       {
        "id": 4,
@@ -2910,7 +2920,7 @@
        "summary": "Move Robotics Final from C-204 to Main Auditorium",
        "plan_id": 2,
        "execution_id": 1,
-       "created_at": "2026-12-29 16:18:07.426103+05:30"
+       "created_at": "2026-12-29 16:33:16.975685+05:30"
       },
       {
        "id": 5,
@@ -2922,7 +2932,7 @@
        "summary": "Move Robotics Final from C-204 to Main Auditorium",
        "plan_id": 2,
        "execution_id": 1,
-       "created_at": "2026-12-29 16:18:07.444478+05:30"
+       "created_at": "2026-12-29 16:33:16.979314+05:30"
       },
       {
        "id": 6,
@@ -2934,7 +2944,7 @@
        "summary": "Room C-204 is double booked",
        "plan_id": 2,
        "execution_id": null,
-       "created_at": "2026-12-29 16:18:07.444478+05:30"
+       "created_at": "2026-12-29 16:33:16.979314+05:30"
       },
       {
        "id": 7,
@@ -2946,7 +2956,7 @@
        "summary": "C-204 exceeds expected occupancy: settled by Move Robotics Final from C-204 to Main Auditorium",
        "plan_id": 2,
        "execution_id": null,
-       "created_at": "2026-12-29 16:18:07.444478+05:30"
+       "created_at": "2026-12-29 16:33:16.979314+05:30"
       }
      ],
      "resolved": [
@@ -2960,7 +2970,7 @@
        "node": "approval",
        "ok": false,
        "summary": "Rejected",
-       "ms": 13
+       "ms": 3
       }
      ],
      "result": {
@@ -3303,7 +3313,7 @@
        "summary": "Move Robotics Final from C-204 to C-301",
        "plan_id": 1,
        "execution_id": null,
-       "created_at": "2026-12-29 16:18:08.181408+05:30"
+       "created_at": "2026-12-29 16:33:17.163032+05:30"
       }
      ],
      "resolved": []
@@ -3318,25 +3328,25 @@
        "node": "approval",
        "ok": true,
        "summary": "Approved",
-       "ms": 9
+       "ms": 5
       },
       {
        "node": "execute",
        "ok": true,
        "summary": "2 steps carried out",
-       "ms": 46
+       "ms": 8
       },
       {
        "node": "verify",
        "ok": false,
        "summary": "2 of 3 checks passed",
-       "ms": 96
+       "ms": 6
       },
       {
        "node": "recover",
        "ok": true,
        "summary": "Every change undone",
-       "ms": 74
+       "ms": 7
       }
      ],
      "result": {
@@ -3480,9 +3490,9 @@
          ]
         },
         "error_message": null,
-        "started_at": "2026-12-29T16:18:08.824723+05:30",
-        "completed_at": "2026-12-29T16:18:08.852203+05:30",
-        "created_at": "2026-12-29T16:18:08.824078+05:30"
+        "started_at": "2026-12-29T16:33:17.368970+05:30",
+        "completed_at": "2026-12-29T16:33:17.372892+05:30",
+        "created_at": "2026-12-29T16:33:17.368693+05:30"
        }
       },
       "verification_result": {
@@ -3578,9 +3588,9 @@
          }
         },
         "error_message": null,
-        "started_at": "2026-12-29T16:18:08.824723+05:30",
-        "completed_at": "2026-12-29T16:18:08.852203+05:30",
-        "created_at": "2026-12-29T16:18:08.824078+05:30"
+        "started_at": "2026-12-29T16:33:17.368970+05:30",
+        "completed_at": "2026-12-29T16:33:17.372892+05:30",
+        "created_at": "2026-12-29T16:33:17.368693+05:30"
        }
       },
       "recovery_result": {
@@ -3616,9 +3626,9 @@
          ]
         },
         "error_message": null,
-        "started_at": "2026-12-29T16:18:08.971486+05:30",
-        "completed_at": "2026-12-29T16:18:08.983545+05:30",
-        "created_at": "2026-12-29T16:18:08.967890+05:30"
+        "started_at": "2026-12-29T16:33:17.383739+05:30",
+        "completed_at": "2026-12-29T16:33:17.385181+05:30",
+        "created_at": "2026-12-29T16:33:17.381970+05:30"
        }
       },
       "approval_status": "APPROVED",
@@ -3858,7 +3868,7 @@
        "summary": "Move Robotics Final from C-204 to C-301",
        "plan_id": 1,
        "execution_id": null,
-       "created_at": "2026-12-29 16:18:08.814684+05:30"
+       "created_at": "2026-12-29 16:33:17.362863+05:30"
       },
       {
        "id": 4,
@@ -3870,7 +3880,7 @@
        "summary": "Move Robotics Final from C-204 to C-301",
        "plan_id": 1,
        "execution_id": 1,
-       "created_at": "2026-12-29 16:18:08.849870+05:30"
+       "created_at": "2026-12-29 16:33:17.372623+05:30"
       },
       {
        "id": 5,
@@ -3882,7 +3892,7 @@
        "summary": "C-301 has 1 overlapping event.",
        "plan_id": 1,
        "execution_id": 1,
-       "created_at": "2026-12-29 16:18:08.931460+05:30"
+       "created_at": "2026-12-29 16:33:17.376944+05:30"
       },
       {
        "id": 6,
@@ -3894,7 +3904,7 @@
        "summary": "Undid: Move Robotics Final from C-204 to C-301",
        "plan_id": 1,
        "execution_id": 2,
-       "created_at": "2026-12-29 16:18:08.967890+05:30"
+       "created_at": "2026-12-29 16:33:17.381970+05:30"
       }
      ],
      "resolved": []
@@ -3909,43 +3919,43 @@
       "node": "observe",
       "ok": true,
       "summary": "Robotics Final: 4 open incidents",
-      "ms": 20
+      "ms": 5
      },
      {
       "node": "detect",
       "ok": true,
       "summary": "Projector failure in C-204",
-      "ms": 2
+      "ms": 0
      },
      {
       "node": "predict",
       "ok": true,
       "summary": "Escalation risk 61%",
-      "ms": 243
+      "ms": 27
      },
      {
       "node": "retrieve",
       "ok": true,
       "summary": "Read equipment guidelines, event sop, vendor policies",
-      "ms": 20
+      "ms": 8
      },
      {
       "node": "analyze_impact",
       "ok": true,
       "summary": "Incident affects room C-204 with capacity 60.",
-      "ms": 29
+      "ms": 4
      },
      {
       "node": "generate_plans",
       "ok": true,
       "summary": "1 possible plan",
-      "ms": 42
+      "ms": 6
      },
      {
       "node": "simulate",
       "ok": true,
       "summary": "1 of 1 passed every check",
-      "ms": 20
+      "ms": 5
      },
      {
       "node": "select_plan",
@@ -3957,7 +3967,7 @@
       "node": "reason",
       "ok": true,
       "summary": "Explained from the plan",
-      "ms": 3
+      "ms": 1
      }
     ],
     "result": {
@@ -4172,7 +4182,7 @@
       "summary": "Allocate a backup Projector to Robotics Final",
       "plan_id": 1,
       "execution_id": null,
-      "created_at": "2026-12-29 16:18:09.625385+05:30"
+      "created_at": "2026-12-29 16:33:17.550057+05:30"
      }
     ]
    },
@@ -4183,19 +4193,19 @@
        "node": "approval",
        "ok": true,
        "summary": "Approved",
-       "ms": 7
+       "ms": 5
       },
       {
        "node": "execute",
        "ok": true,
        "summary": "1 step carried out",
-       "ms": 42
+       "ms": 8
       },
       {
        "node": "verify",
        "ok": true,
        "summary": "2 of 2 checks passed",
-       "ms": 36
+       "ms": 7
       }
      ],
      "result": {
@@ -4309,9 +4319,9 @@
          ]
         },
         "error_message": null,
-        "started_at": "2026-12-29T16:18:10.220108+05:30",
-        "completed_at": "2026-12-29T16:18:10.239302+05:30",
-        "created_at": "2026-12-29T16:18:10.219291+05:30"
+        "started_at": "2026-12-29T16:33:17.759071+05:30",
+        "completed_at": "2026-12-29T16:33:17.763273+05:30",
+        "created_at": "2026-12-29T16:33:17.758794+05:30"
        }
       },
       "verification_result": {
@@ -4387,9 +4397,9 @@
          }
         },
         "error_message": null,
-        "started_at": "2026-12-29T16:18:10.220108+05:30",
-        "completed_at": "2026-12-29T16:18:10.239302+05:30",
-        "created_at": "2026-12-29T16:18:10.219291+05:30"
+        "started_at": "2026-12-29T16:33:17.759071+05:30",
+        "completed_at": "2026-12-29T16:33:17.763273+05:30",
+        "created_at": "2026-12-29T16:33:17.758794+05:30"
        }
       },
       "recovery_result": null,
@@ -4521,7 +4531,7 @@
        "summary": "Allocate a backup Projector to Robotics Final",
        "plan_id": 1,
        "execution_id": null,
-       "created_at": "2026-12-29 16:18:10.208127+05:30"
+       "created_at": "2026-12-29 16:33:17.753541+05:30"
       },
       {
        "id": 3,
@@ -4533,7 +4543,7 @@
        "summary": "Allocate a backup Projector to Robotics Final",
        "plan_id": 1,
        "execution_id": 1,
-       "created_at": "2026-12-29 16:18:10.237464+05:30"
+       "created_at": "2026-12-29 16:33:17.762918+05:30"
       },
       {
        "id": 4,
@@ -4545,7 +4555,7 @@
        "summary": "Allocate a backup Projector to Robotics Final",
        "plan_id": 1,
        "execution_id": 1,
-       "created_at": "2026-12-29 16:18:10.258602+05:30"
+       "created_at": "2026-12-29 16:33:17.766798+05:30"
       },
       {
        "id": 5,
@@ -4557,7 +4567,7 @@
        "summary": "Projector failure in C-204",
        "plan_id": 1,
        "execution_id": null,
-       "created_at": "2026-12-29 16:18:10.258602+05:30"
+       "created_at": "2026-12-29 16:33:17.766798+05:30"
       }
      ],
      "resolved": [
@@ -4570,7 +4580,7 @@
        "node": "approval",
        "ok": false,
        "summary": "Rejected",
-       "ms": 40
+       "ms": 3
       }
      ],
      "result": {
@@ -4785,7 +4795,7 @@
        "summary": "Allocate a backup Projector to Robotics Final",
        "plan_id": 1,
        "execution_id": null,
-       "created_at": "2026-12-29 16:18:10.888334+05:30"
+       "created_at": "2026-12-29 16:33:17.944104+05:30"
       }
      ],
      "resolved": []
@@ -4800,25 +4810,25 @@
        "node": "approval",
        "ok": true,
        "summary": "Approved",
-       "ms": 4
+       "ms": 5
       },
       {
        "node": "execute",
        "ok": true,
        "summary": "1 step carried out",
-       "ms": 9
+       "ms": 7
       },
       {
        "node": "verify",
        "ok": false,
        "summary": "1 of 2 checks passed",
-       "ms": 8
+       "ms": 5
       },
       {
        "node": "recover",
        "ok": true,
        "summary": "Every change undone",
-       "ms": 8
+       "ms": 6
       }
      ],
      "result": {
@@ -4932,9 +4942,9 @@
          ]
         },
         "error_message": null,
-        "started_at": "2026-12-29T16:18:11.403579+05:30",
-        "completed_at": "2026-12-29T16:18:11.407741+05:30",
-        "created_at": "2026-12-29T16:18:11.403167+05:30"
+        "started_at": "2026-12-29T16:33:18.149006+05:30",
+        "completed_at": "2026-12-29T16:33:18.152281+05:30",
+        "created_at": "2026-12-29T16:33:18.148654+05:30"
        }
       },
       "verification_result": {
@@ -5010,9 +5020,9 @@
          }
         },
         "error_message": null,
-        "started_at": "2026-12-29T16:18:11.403579+05:30",
-        "completed_at": "2026-12-29T16:18:11.407741+05:30",
-        "created_at": "2026-12-29T16:18:11.403167+05:30"
+        "started_at": "2026-12-29T16:33:18.149006+05:30",
+        "completed_at": "2026-12-29T16:33:18.152281+05:30",
+        "created_at": "2026-12-29T16:33:18.148654+05:30"
        }
       },
       "recovery_result": {
@@ -5039,9 +5049,9 @@
          ]
         },
         "error_message": null,
-        "started_at": "2026-12-29T16:18:11.420863+05:30",
-        "completed_at": "2026-12-29T16:18:11.422257+05:30",
-        "created_at": "2026-12-29T16:18:11.419785+05:30"
+        "started_at": "2026-12-29T16:33:18.161770+05:30",
+        "completed_at": "2026-12-29T16:33:18.162949+05:30",
+        "created_at": "2026-12-29T16:33:18.160836+05:30"
        }
       },
       "approval_status": "APPROVED",
@@ -5172,7 +5182,7 @@
        "summary": "Allocate a backup Projector to Robotics Final",
        "plan_id": 1,
        "execution_id": null,
-       "created_at": "2026-12-29 16:18:11.399600+05:30"
+       "created_at": "2026-12-29 16:33:18.142893+05:30"
       },
       {
        "id": 3,
@@ -5184,7 +5194,7 @@
        "summary": "Allocate a backup Projector to Robotics Final",
        "plan_id": 1,
        "execution_id": 1,
-       "created_at": "2026-12-29 16:18:11.407308+05:30"
+       "created_at": "2026-12-29 16:33:18.151956+05:30"
       },
       {
        "id": 4,
@@ -5196,7 +5206,7 @@
        "summary": "5 in stock; expected 6.",
        "plan_id": 1,
        "execution_id": 1,
-       "created_at": "2026-12-29 16:18:11.413703+05:30"
+       "created_at": "2026-12-29 16:33:18.156531+05:30"
       },
       {
        "id": 5,
@@ -5208,7 +5218,7 @@
        "summary": "Undid: Allocate a backup Projector to Robotics Final",
        "plan_id": 1,
        "execution_id": 2,
-       "created_at": "2026-12-29 16:18:11.419785+05:30"
+       "created_at": "2026-12-29 16:33:18.160836+05:30"
       }
      ],
      "resolved": []
@@ -5235,13 +5245,13 @@
       "node": "predict",
       "ok": true,
       "summary": "Escalation risk 61%",
-      "ms": 34
+      "ms": 28
      },
      {
       "node": "retrieve",
       "ok": true,
       "summary": "Read equipment guidelines, event sop, vendor policies",
-      "ms": 11
+      "ms": 8
      },
      {
       "node": "analyze_impact",
@@ -5259,7 +5269,7 @@
       "node": "simulate",
       "ok": true,
       "summary": "1 of 1 passed every check",
-      "ms": 6
+      "ms": 5
      },
      {
       "node": "select_plan",
@@ -5472,7 +5482,7 @@
       "summary": "Assign Kavya Iyer in place of Arjun Mehta",
       "plan_id": 1,
       "execution_id": null,
-      "created_at": "2026-12-29 16:18:11.603264+05:30"
+      "created_at": "2026-12-29 16:33:18.333142+05:30"
      }
     ]
    },
@@ -5483,13 +5493,13 @@
        "node": "approval",
        "ok": true,
        "summary": "Approved",
-       "ms": 3
+       "ms": 6
       },
       {
        "node": "execute",
        "ok": true,
        "summary": "1 step carried out",
-       "ms": 9
+       "ms": 8
       },
       {
        "node": "verify",
@@ -5600,9 +5610,9 @@
          ]
         },
         "error_message": null,
-        "started_at": "2026-12-29T16:18:11.813784+05:30",
-        "completed_at": "2026-12-29T16:18:11.818971+05:30",
-        "created_at": "2026-12-29T16:18:11.813379+05:30"
+        "started_at": "2026-12-29T16:33:18.548966+05:30",
+        "completed_at": "2026-12-29T16:33:18.552771+05:30",
+        "created_at": "2026-12-29T16:33:18.548607+05:30"
        }
       },
       "verification_result": {
@@ -5673,9 +5683,9 @@
          }
         },
         "error_message": null,
-        "started_at": "2026-12-29T16:18:11.813784+05:30",
-        "completed_at": "2026-12-29T16:18:11.818971+05:30",
-        "created_at": "2026-12-29T16:18:11.813379+05:30"
+        "started_at": "2026-12-29T16:33:18.548966+05:30",
+        "completed_at": "2026-12-29T16:33:18.552771+05:30",
+        "created_at": "2026-12-29T16:33:18.548607+05:30"
        }
       },
       "recovery_result": null,
@@ -5800,7 +5810,7 @@
        "summary": "Assign Kavya Iyer in place of Arjun Mehta",
        "plan_id": 1,
        "execution_id": null,
-       "created_at": "2026-12-29 16:18:11.810012+05:30"
+       "created_at": "2026-12-29 16:33:18.542706+05:30"
       },
       {
        "id": 3,
@@ -5812,7 +5822,7 @@
        "summary": "Assign Kavya Iyer in place of Arjun Mehta",
        "plan_id": 1,
        "execution_id": 1,
-       "created_at": "2026-12-29 16:18:11.818628+05:30"
+       "created_at": "2026-12-29 16:33:18.552462+05:30"
       },
       {
        "id": 4,
@@ -5824,7 +5834,7 @@
        "summary": "Assign Kavya Iyer in place of Arjun Mehta",
        "plan_id": 1,
        "execution_id": 1,
-       "created_at": "2026-12-29 16:18:11.822315+05:30"
+       "created_at": "2026-12-29 16:33:18.555961+05:30"
       },
       {
        "id": 5,
@@ -5836,7 +5846,7 @@
        "summary": "Robotics judge unavailable",
        "plan_id": 1,
        "execution_id": null,
-       "created_at": "2026-12-29 16:18:11.822315+05:30"
+       "created_at": "2026-12-29 16:33:18.555961+05:30"
       }
      ],
      "resolved": [
@@ -6050,7 +6060,7 @@
        "summary": "Assign Kavya Iyer in place of Arjun Mehta",
        "plan_id": 1,
        "execution_id": null,
-       "created_at": "2026-12-29 16:18:12.031049+05:30"
+       "created_at": "2026-12-29 16:33:18.752647+05:30"
       }
      ],
      "resolved": []
@@ -6065,25 +6075,25 @@
        "node": "approval",
        "ok": true,
        "summary": "Approved",
-       "ms": 3
+       "ms": 6
       },
       {
        "node": "execute",
        "ok": true,
        "summary": "1 step carried out",
-       "ms": 7
+       "ms": 6
       },
       {
        "node": "verify",
        "ok": false,
        "summary": "2 of 3 checks passed",
-       "ms": 9
+       "ms": 7
       },
       {
        "node": "recover",
        "ok": true,
        "summary": "Every change undone",
-       "ms": 9
+       "ms": 6
       }
      ],
      "result": {
@@ -6188,9 +6198,9 @@
          ]
         },
         "error_message": null,
-        "started_at": "2026-12-29T16:18:12.241511+05:30",
-        "completed_at": "2026-12-29T16:18:12.244786+05:30",
-        "created_at": "2026-12-29T16:18:12.241188+05:30"
+        "started_at": "2026-12-29T16:33:18.953666+05:30",
+        "completed_at": "2026-12-29T16:33:18.956406+05:30",
+        "created_at": "2026-12-29T16:33:18.953403+05:30"
        }
       },
       "verification_result": {
@@ -6261,9 +6271,9 @@
          }
         },
         "error_message": null,
-        "started_at": "2026-12-29T16:18:12.241511+05:30",
-        "completed_at": "2026-12-29T16:18:12.244786+05:30",
-        "created_at": "2026-12-29T16:18:12.241188+05:30"
+        "started_at": "2026-12-29T16:33:18.953666+05:30",
+        "completed_at": "2026-12-29T16:33:18.956406+05:30",
+        "created_at": "2026-12-29T16:33:18.953403+05:30"
        }
       },
       "recovery_result": {
@@ -6290,9 +6300,9 @@
          ]
         },
         "error_message": null,
-        "started_at": "2026-12-29T16:18:12.259030+05:30",
-        "completed_at": "2026-12-29T16:18:12.260014+05:30",
-        "created_at": "2026-12-29T16:18:12.257278+05:30"
+        "started_at": "2026-12-29T16:33:18.967412+05:30",
+        "completed_at": "2026-12-29T16:33:18.968498+05:30",
+        "created_at": "2026-12-29T16:33:18.966429+05:30"
        }
       },
       "approval_status": "APPROVED",
@@ -6416,7 +6426,7 @@
        "summary": "Assign Kavya Iyer in place of Arjun Mehta",
        "plan_id": 1,
        "execution_id": null,
-       "created_at": "2026-12-29 16:18:12.238203+05:30"
+       "created_at": "2026-12-29 16:33:18.947577+05:30"
       },
       {
        "id": 3,
@@ -6428,7 +6438,7 @@
        "summary": "Assign Kavya Iyer in place of Arjun Mehta",
        "plan_id": 1,
        "execution_id": 1,
-       "created_at": "2026-12-29 16:18:12.244400+05:30"
+       "created_at": "2026-12-29 16:33:18.956104+05:30"
       },
       {
        "id": 4,
@@ -6440,7 +6450,7 @@
        "summary": "Kavya Iyer has 1 clashing assignment.",
        "plan_id": 1,
        "execution_id": 1,
-       "created_at": "2026-12-29 16:18:12.250591+05:30"
+       "created_at": "2026-12-29 16:33:18.960946+05:30"
       },
       {
        "id": 5,
@@ -6452,7 +6462,7 @@
        "summary": "Undid: Assign Kavya Iyer in place of Arjun Mehta",
        "plan_id": 1,
        "execution_id": 2,
-       "created_at": "2026-12-29 16:18:12.257278+05:30"
+       "created_at": "2026-12-29 16:33:18.966429+05:30"
       }
      ],
      "resolved": []
@@ -6467,7 +6477,7 @@
       "node": "observe",
       "ok": true,
       "summary": "Robotics Final: 4 open incidents",
-      "ms": 5
+      "ms": 6
      },
      {
       "node": "detect",
@@ -6479,13 +6489,13 @@
       "node": "predict",
       "ok": true,
       "summary": "Escalation risk 61%",
-      "ms": 32
+      "ms": 27
      },
      {
       "node": "retrieve",
       "ok": true,
       "summary": "Read emergency procedures, event sop, venue rules",
-      "ms": 8
+      "ms": 10
      },
      {
       "node": "analyze_impact",
@@ -6497,13 +6507,13 @@
       "node": "generate_plans",
       "ok": true,
       "summary": "2 possible plans",
-      "ms": 7
+      "ms": 8
      },
      {
       "node": "simulate",
       "ok": true,
       "summary": "2 of 2 passed every check",
-      "ms": 10
+      "ms": 9
      },
      {
       "node": "select_plan",
@@ -6858,7 +6868,7 @@
       "summary": "Move Robotics Final from C-204 to C-301",
       "plan_id": 1,
       "execution_id": null,
-      "created_at": "2026-12-29 16:18:12.431846+05:30"
+      "created_at": "2026-12-29 16:33:19.141115+05:30"
      },
      {
       "id": 2,
@@ -6870,7 +6880,7 @@
       "summary": "Move Robotics Final from C-204 to Main Auditorium",
       "plan_id": 2,
       "execution_id": null,
-      "created_at": "2026-12-29 16:18:12.431846+05:30"
+      "created_at": "2026-12-29 16:33:19.141115+05:30"
      }
     ]
    },
@@ -6881,19 +6891,19 @@
        "node": "approval",
        "ok": true,
        "summary": "Approved",
-       "ms": 3
+       "ms": 5
       },
       {
        "node": "execute",
        "ok": true,
        "summary": "2 steps carried out",
-       "ms": 7
+       "ms": 8
       },
       {
        "node": "verify",
        "ok": true,
        "summary": "3 of 3 checks passed",
-       "ms": 10
+       "ms": 8
       }
      ],
      "result": {
@@ -7037,9 +7047,9 @@
          ]
         },
         "error_message": null,
-        "started_at": "2026-12-29T16:18:12.634814+05:30",
-        "completed_at": "2026-12-29T16:18:12.638498+05:30",
-        "created_at": "2026-12-29T16:18:12.634528+05:30"
+        "started_at": "2026-12-29T16:33:19.350722+05:30",
+        "completed_at": "2026-12-29T16:33:19.354623+05:30",
+        "created_at": "2026-12-29T16:33:19.350439+05:30"
        }
       },
       "verification_result": {
@@ -7135,9 +7145,9 @@
          }
         },
         "error_message": null,
-        "started_at": "2026-12-29T16:18:12.634814+05:30",
-        "completed_at": "2026-12-29T16:18:12.638498+05:30",
-        "created_at": "2026-12-29T16:18:12.634528+05:30"
+        "started_at": "2026-12-29T16:33:19.350722+05:30",
+        "completed_at": "2026-12-29T16:33:19.354623+05:30",
+        "created_at": "2026-12-29T16:33:19.350439+05:30"
        }
       },
       "recovery_result": null,
@@ -7378,7 +7388,7 @@
        "summary": "Move Robotics Final from C-204 to C-301",
        "plan_id": 1,
        "execution_id": null,
-       "created_at": "2026-12-29 16:18:12.631804+05:30"
+       "created_at": "2026-12-29 16:33:19.344265+05:30"
       },
       {
        "id": 4,
@@ -7390,7 +7400,7 @@
        "summary": "Move Robotics Final from C-204 to C-301",
        "plan_id": 1,
        "execution_id": 1,
-       "created_at": "2026-12-29 16:18:12.638235+05:30"
+       "created_at": "2026-12-29 16:33:19.354357+05:30"
       },
       {
        "id": 5,
@@ -7402,7 +7412,7 @@
        "summary": "Move Robotics Final from C-204 to C-301",
        "plan_id": 1,
        "execution_id": 1,
-       "created_at": "2026-12-29 16:18:12.641700+05:30"
+       "created_at": "2026-12-29 16:33:19.358177+05:30"
       },
       {
        "id": 6,
@@ -7414,7 +7424,7 @@
        "summary": "C-204 exceeds expected occupancy",
        "plan_id": 1,
        "execution_id": null,
-       "created_at": "2026-12-29 16:18:12.641700+05:30"
+       "created_at": "2026-12-29 16:33:19.358177+05:30"
       },
       {
        "id": 7,
@@ -7426,7 +7436,7 @@
        "summary": "Room C-204 is double booked: settled by Move Robotics Final from C-204 to C-301",
        "plan_id": 1,
        "execution_id": null,
-       "created_at": "2026-12-29 16:18:12.641700+05:30"
+       "created_at": "2026-12-29 16:33:19.358177+05:30"
       }
      ],
      "resolved": [
@@ -7440,7 +7450,7 @@
        "node": "approval",
        "ok": true,
        "summary": "Approved",
-       "ms": 3
+       "ms": 6
       },
       {
        "node": "execute",
@@ -7452,7 +7462,7 @@
        "node": "verify",
        "ok": true,
        "summary": "3 of 3 checks passed",
-       "ms": 8
+       "ms": 9
       }
      ],
      "result": {
@@ -7596,9 +7606,9 @@
          ]
         },
         "error_message": null,
-        "started_at": "2026-12-29T16:18:12.839911+05:30",
-        "completed_at": "2026-12-29T16:18:12.843943+05:30",
-        "created_at": "2026-12-29T16:18:12.839601+05:30"
+        "started_at": "2026-12-29T16:33:19.571202+05:30",
+        "completed_at": "2026-12-29T16:33:19.575340+05:30",
+        "created_at": "2026-12-29T16:33:19.570943+05:30"
        }
       },
       "verification_result": {
@@ -7694,9 +7704,9 @@
          }
         },
         "error_message": null,
-        "started_at": "2026-12-29T16:18:12.839911+05:30",
-        "completed_at": "2026-12-29T16:18:12.843943+05:30",
-        "created_at": "2026-12-29T16:18:12.839601+05:30"
+        "started_at": "2026-12-29T16:33:19.571202+05:30",
+        "completed_at": "2026-12-29T16:33:19.575340+05:30",
+        "created_at": "2026-12-29T16:33:19.570943+05:30"
        }
       },
       "recovery_result": null,
@@ -7937,7 +7947,7 @@
        "summary": "Move Robotics Final from C-204 to Main Auditorium",
        "plan_id": 2,
        "execution_id": null,
-       "created_at": "2026-12-29 16:18:12.836706+05:30"
+       "created_at": "2026-12-29 16:33:19.564855+05:30"
       },
       {
        "id": 4,
@@ -7949,7 +7959,7 @@
        "summary": "Move Robotics Final from C-204 to Main Auditorium",
        "plan_id": 2,
        "execution_id": 1,
-       "created_at": "2026-12-29 16:18:12.843679+05:30"
+       "created_at": "2026-12-29 16:33:19.575038+05:30"
       },
       {
        "id": 5,
@@ -7961,7 +7971,7 @@
        "summary": "Move Robotics Final from C-204 to Main Auditorium",
        "plan_id": 2,
        "execution_id": 1,
-       "created_at": "2026-12-29 16:18:12.847117+05:30"
+       "created_at": "2026-12-29 16:33:19.579183+05:30"
       },
       {
        "id": 6,
@@ -7973,7 +7983,7 @@
        "summary": "C-204 exceeds expected occupancy",
        "plan_id": 2,
        "execution_id": null,
-       "created_at": "2026-12-29 16:18:12.847117+05:30"
+       "created_at": "2026-12-29 16:33:19.579183+05:30"
       },
       {
        "id": 7,
@@ -7985,7 +7995,7 @@
        "summary": "Room C-204 is double booked: settled by Move Robotics Final from C-204 to Main Auditorium",
        "plan_id": 2,
        "execution_id": null,
-       "created_at": "2026-12-29 16:18:12.847117+05:30"
+       "created_at": "2026-12-29 16:33:19.579183+05:30"
       }
      ],
      "resolved": [
@@ -8342,7 +8352,7 @@
        "summary": "Move Robotics Final from C-204 to C-301",
        "plan_id": 1,
        "execution_id": null,
-       "created_at": "2026-12-29 16:18:13.037941+05:30"
+       "created_at": "2026-12-29 16:33:19.771316+05:30"
       }
      ],
      "resolved": []
@@ -8357,7 +8367,7 @@
        "node": "approval",
        "ok": true,
        "summary": "Approved",
-       "ms": 3
+       "ms": 5
       },
       {
        "node": "execute",
@@ -8519,9 +8529,9 @@
          ]
         },
         "error_message": null,
-        "started_at": "2026-12-29T16:18:13.229406+05:30",
-        "completed_at": "2026-12-29T16:18:13.233584+05:30",
-        "created_at": "2026-12-29T16:18:13.228971+05:30"
+        "started_at": "2026-12-29T16:33:19.973951+05:30",
+        "completed_at": "2026-12-29T16:33:19.978188+05:30",
+        "created_at": "2026-12-29T16:33:19.973733+05:30"
        }
       },
       "verification_result": {
@@ -8617,9 +8627,9 @@
          }
         },
         "error_message": null,
-        "started_at": "2026-12-29T16:18:13.229406+05:30",
-        "completed_at": "2026-12-29T16:18:13.233584+05:30",
-        "created_at": "2026-12-29T16:18:13.228971+05:30"
+        "started_at": "2026-12-29T16:33:19.973951+05:30",
+        "completed_at": "2026-12-29T16:33:19.978188+05:30",
+        "created_at": "2026-12-29T16:33:19.973733+05:30"
        }
       },
       "recovery_result": {
@@ -8655,9 +8665,9 @@
          ]
         },
         "error_message": null,
-        "started_at": "2026-12-29T16:18:13.243151+05:30",
-        "completed_at": "2026-12-29T16:18:13.244202+05:30",
-        "created_at": "2026-12-29T16:18:13.242277+05:30"
+        "started_at": "2026-12-29T16:33:19.988768+05:30",
+        "completed_at": "2026-12-29T16:33:19.989934+05:30",
+        "created_at": "2026-12-29T16:33:19.987877+05:30"
        }
       },
       "approval_status": "APPROVED",
@@ -8897,7 +8907,7 @@
        "summary": "Move Robotics Final from C-204 to C-301",
        "plan_id": 1,
        "execution_id": null,
-       "created_at": "2026-12-29 16:18:13.226052+05:30"
+       "created_at": "2026-12-29 16:33:19.968191+05:30"
       },
       {
        "id": 4,
@@ -8909,7 +8919,7 @@
        "summary": "Move Robotics Final from C-204 to C-301",
        "plan_id": 1,
        "execution_id": 1,
-       "created_at": "2026-12-29 16:18:13.233324+05:30"
+       "created_at": "2026-12-29 16:33:19.977898+05:30"
       },
       {
        "id": 5,
@@ -8921,7 +8931,7 @@
        "summary": "C-301 has 1 overlapping event.",
        "plan_id": 1,
        "execution_id": 1,
-       "created_at": "2026-12-29 16:18:13.237610+05:30"
+       "created_at": "2026-12-29 16:33:19.982536+05:30"
       },
       {
        "id": 6,
@@ -8933,7 +8943,7 @@
        "summary": "Undid: Move Robotics Final from C-204 to C-301",
        "plan_id": 1,
        "execution_id": 2,
-       "created_at": "2026-12-29 16:18:13.242277+05:30"
+       "created_at": "2026-12-29 16:33:19.987877+05:30"
       }
      ],
      "resolved": []

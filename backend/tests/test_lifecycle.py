@@ -11,6 +11,7 @@ from backend.models import (
     Equipment,
     Event,
     EventPerson,
+    EventVendor,
     Execution,
     Incident,
     Person,
@@ -232,3 +233,53 @@ def test_seeding_an_older_database_adds_the_replacements_once(db):
     seed(quiet=True)
     assert len(db.scalars(select(Person).where(Person.name == "Kavya Iyer")).all()) == 1
     assert len(db.scalars(select(Vendor).where(Vendor.name == "Spice Route Catering")).all()) == 1
+
+
+def _caterer_taken(db, plan):
+    ceremony = db.get(Event, plan.expected_state["event_id"])
+    other = db.scalar(select(Event).where(Event.id != ceremony.id))
+    other.start_time, other.end_time = ceremony.start_time, ceremony.end_time
+    db.add(
+        EventVendor(
+            event_id=other.id, vendor_id=plan.expected_state["to_vendor_id"], service_type="CATERING", status="ASSIGNED"
+        )
+    )
+
+
+def _judge_away(db, plan):
+    db.add(
+        Incident(
+            event_id=plan.expected_state["event_id"],
+            person_id=plan.expected_state["to_person_id"],
+            type="PERSON_UNAVAILABLE",
+            title="Replacement is away",
+            description="Reported while the plan waited.",
+            source="TEST",
+            severity="HIGH",
+            status="OPEN",
+            detected_at=db.scalar(select(Incident.detected_at).limit(1)),
+        )
+    )
+
+
+def _room_closed(db, plan):
+    db.get(Room, plan.expected_state["target_room_id"]).status = "UNAVAILABLE"
+
+
+@pytest.mark.parametrize(
+    "incident_type, disturb",
+    [
+        ("VENDOR_CANCELLED", _caterer_taken),
+        ("PERSON_UNAVAILABLE", _judge_away),
+        ("ROOM_DOUBLE_BOOKED", _room_closed),
+    ],
+)
+def test_a_plan_that_went_stale_while_waiting_does_not_run(db, incident, incident_type, disturb):
+    target = incident(incident_type)
+    plan = service.generate_candidate_plans(db, target.id)[0]
+    service.simulate_plan(db, plan.id)
+    disturb(db, plan)
+    db.commit()
+    _, error = service.approve_plan(db, plan.id, ORGANIZER)
+    assert error is not None
+    assert db.get(Plan, plan.id).status == "PROPOSED"

@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 
 from backend.models import Event, EventVendor, Plan, Vendor
 from backend.response.actions import new_action
-from backend.response.playbooks.base import change, check, outcome
+from backend.response.playbooks.base import change, check, count, outcome
 from backend.services.vendor_service import check_vendor_availability
 
 
@@ -108,11 +108,14 @@ def verify(db: Session, plan: Plan) -> dict:
     gone, vendor = db.get(Vendor, expected["from_vendor_id"]), db.get(Vendor, expected["to_vendor_id"])
     assigned = _assigned(db, event.id, vendor.id, service)
     released = not _assigned(db, event.id, gone.id, service)
+    booked = check_vendor_availability(db, vendor.id, event.start_time, event.end_time)["conflicts"]
+    clashes = [item for item in booked if item["event_id"] != event.id]
     return outcome(
         [
             check("assigned", assigned, f"{vendor.name} {'is' if assigned else 'is not'} assigned."),
             check("released", released, f"{gone.name} {'is released' if released else 'is still assigned'}."),
             check("vendor_active", vendor.status == "ACTIVE", f"{vendor.name} is {vendor.status.lower()}."),
+            check("no_clash", not clashes, f"{vendor.name} has {count(len(clashes), 'clashing booking')}."),
         ],
         plan,
     )

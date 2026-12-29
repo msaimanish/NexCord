@@ -93,6 +93,18 @@ def simulate_plan(db: Session, plan_id: int) -> Plan | None:
     return plan
 
 
+def _no_longer_holds(db: Session, plan: Plan) -> str | None:
+    impact = analyze_incident_impact(db, plan.incident_id)
+    incident = impact["incident"]
+    if incident.status != "OPEN":
+        return "This incident is already closed."
+    result = playbook_for(incident.type).simulate(db, plan, impact)
+    if result["success"]:
+        return None
+    reasons = " ".join(item["details"] for item in result["checks"] if not item["passed"])
+    return f"Things changed while this plan was waiting. {reasons}"
+
+
 def approve_plan(db: Session, plan_id: int, approved_by_person_id: int) -> tuple[Plan | None, str | None]:
     plan = _lock_plan(db, plan_id)
     error = None
@@ -106,6 +118,9 @@ def approve_plan(db: Session, plan_id: int, approved_by_person_id: int) -> tuple
         error = "Plan simulation did not succeed"
     elif db.get(Person, approved_by_person_id) is None:
         error = "Approving person not found"
+    else:
+        # A plan can wait hours for an answer, so make sure it still holds now.
+        error = _no_longer_holds(db, plan)
     if error:
         db.rollback()
         return None, error

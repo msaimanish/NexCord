@@ -116,11 +116,30 @@ def test_a_plan_from_elsewhere_is_refused():
     assert done["execution_result"] is None
 
 
-def test_a_step_that_fails_is_rolled_back(db):
-    waiting = run("The room is double booked")
-    booking = db.scalar(select(Reservation).where(Reservation.event_id == ROBOTICS_FINAL))
-    booking.status = "CANCELLED"
+def _cancel_booking(db):
+    db.scalar(select(Reservation).where(Reservation.event_id == ROBOTICS_FINAL)).status = "CANCELLED"
     db.commit()
+
+
+def test_a_plan_that_went_stale_while_waiting_is_refused(db):
+    waiting = run("The room is double booked")
+    _cancel_booking(db)
+    done = decide(waiting, True)
+    assert done["status"] == "APPROVAL_FAILED"
+    assert "Things changed while this plan was waiting." in done["no_plan_reason"]
+    assert done["execution_result"] is None
+
+
+def test_a_step_that_fails_is_rolled_back(db, monkeypatch):
+    waiting = run("The room is double booked")
+    real = NexCordMCPClient.call
+
+    def booking_vanishes_first(self, tool, arguments):
+        if tool == "commit_plan":
+            _cancel_booking(db)
+        return real(self, tool, arguments)
+
+    monkeypatch.setattr(NexCordMCPClient, "call", booking_vanishes_first)
     done = decide(waiting, True)
     assert done["execution_result"]["success"] is False
     assert done["verification_result"] is None
