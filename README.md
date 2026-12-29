@@ -2,6 +2,8 @@
 
 **An incident commander for live events. It finds a fix, proves it on paper, and waits for a human yes.**
 
+**[Try the demo](https://nexcord-kappa.vercel.app)** in your browser. Nothing to install.
+
 A projector dies, a judge drops out, two events land in the same room. NexCord looks at the whole event, works out what is safe to change, and shows you the plan with its before and after. Nothing happens until a person approves it. Then it carries the plan out, checks the real result, and undoes everything if the check fails.
 
 ![A double booking in NexCord. The loop is broken at "You decide", with the plan and Approve and Reject buttons on the right.](docs/images/decision.jpg)
@@ -40,7 +42,7 @@ NexCord updates the event's records. It does not call vendors or message people,
 
 ### Watch recorded runs
 
-No database, API key or Docker. You need Node 24.
+Open the [online demo](https://nexcord-kappa.vercel.app), or run it yourself with Node 24. It needs no database, API key or Docker.
 
 ```bash
 cd frontend && npm ci && npm run dev
