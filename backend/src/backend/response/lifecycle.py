@@ -64,7 +64,9 @@ def generate_candidate_plans(db: Session, incident_id: int) -> list[Plan] | None
     for plan in list_plans_for_incident(db, incident_id):
         if plan.status != "PROPOSED":
             continue
-        if playbook.simulate(db, plan, impact)["success"]:
+        # Plans from older versions cannot show what they change, so propose those afresh.
+        described = "changes" in (plan.expected_state or {})
+        if described and playbook.simulate(db, plan, impact)["success"]:
             current.append(plan)
         else:
             plan.status = "SUPERSEDED"

@@ -21,6 +21,7 @@ from backend.models import (
 )
 from backend.services import plan_service as service
 from evaluation.disturb import operations
+from seed import seed
 
 ORGANIZER = 1
 TYPES = ["EQUIPMENT_FAILURE", "ROOM_DOUBLE_BOOKED", "CROWDING", "PERSON_UNAVAILABLE", "VENDOR_CANCELLED"]
@@ -207,3 +208,27 @@ def test_an_approval_that_never_ran_cannot_run_later(db, incident):
     execution, error = service.commit_plan(db, stale.id)
     assert execution is None
     assert "SUPERSEDED" in error
+
+
+def test_plans_from_an_older_version_are_proposed_afresh(db, incident):
+    """They have no before and after, so an operator could not see what they approve."""
+    target = incident("ROOM_DOUBLE_BOOKED")
+    old = service.generate_candidate_plans(db, target.id)[0]
+    old.expected_state = {k: v for k, v in old.expected_state.items() if k != "changes"}
+    db.commit()
+    for plan in service.generate_candidate_plans(db, target.id):
+        assert plan.id != old.id
+        assert plan.expected_state["changes"]
+
+
+def test_seeding_an_older_database_adds_the_replacements_once(db):
+    for row in (
+        db.scalar(select(Person).where(Person.name == "Kavya Iyer")),
+        db.scalar(select(Vendor).where(Vendor.name == "Spice Route Catering")),
+    ):
+        db.delete(row)
+    db.commit()
+    seed(quiet=True)
+    seed(quiet=True)
+    assert len(db.scalars(select(Person).where(Person.name == "Kavya Iyer")).all()) == 1
+    assert len(db.scalars(select(Vendor).where(Vendor.name == "Spice Route Catering")).all()) == 1

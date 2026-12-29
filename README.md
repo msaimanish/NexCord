@@ -70,7 +70,9 @@ Open [localhost:3000](http://localhost:3000). The first start takes a few minute
 
 `GEMINI_API_KEY` is optional. With it, Gemini words the explanations. Without it, NexCord writes them from the plan. Gemini never creates, picks or approves a plan.
 
-> **Coming from an older version?** The sample event is only added to an empty database, so the replacement judge and vendor will be missing. `docker compose down -v` starts fresh, and **deletes everything in the local database**.
+Upgrading keeps your existing local database.
+
+To check a running copy, `python3 scripts/smoke_test.py` fixes every sample incident through the live API. It changes the sample event, so use `docker compose down -v` afterwards if you want it back as it was. That **deletes everything in the local database**.
 
 ## How it is built
 
