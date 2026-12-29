@@ -3,12 +3,12 @@ from sqlalchemy.orm import Session
 
 from backend.dependencies import get_db
 from backend.schemas.event import EventRead
+from backend.schemas.event_state import OperationalStateRead
 from backend.services.event_service import (
     get_event,
-    list_events,
     get_event_operational_state,
+    list_events,
 )
-from backend.schemas.event_state import OperationalStateRead
 
 router = APIRouter(
     prefix="/events",

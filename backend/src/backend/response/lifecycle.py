@@ -5,7 +5,7 @@ and takes a lock on the plan before changing its status, so two operators acting
 at once cannot run the same plan twice.
 """
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -21,7 +21,7 @@ ROOM_TYPES = ("ROOM_DOUBLE_BOOKED", "CROWDING")
 
 
 def _now() -> datetime:
-    return datetime.now(timezone.utc)
+    return datetime.now(UTC)
 
 
 def _lock_plan(db: Session, plan_id: int) -> Plan | None:

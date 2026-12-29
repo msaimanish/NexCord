@@ -1,13 +1,11 @@
 from sqlalchemy.orm import Session
 
 from backend.models import OperationalObservation
-
 from backend.repositories.operational_observation_repository import (
     create_observation,
-    list_observations_for_event,
     get_latest_observation,
+    list_observations_for_event,
 )
-
 from backend.services.event_service import (
     get_event,
 )

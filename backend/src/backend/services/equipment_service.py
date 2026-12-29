@@ -1,10 +1,8 @@
 from sqlalchemy.orm import Session
 
 from backend.models import Equipment
-from backend.repositories.equipment_repository import (
-    get_equipment as repository_get_equipment,
-    list_equipment as repository_list_equipment,
-)
+from backend.repositories.equipment_repository import get_equipment as repository_get_equipment
+from backend.repositories.equipment_repository import list_equipment as repository_list_equipment
 
 
 def list_equipment(db: Session) -> list[Equipment]:

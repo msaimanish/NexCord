@@ -4,7 +4,6 @@ from pathlib import Path
 
 import mlflow
 
-
 RESULTS_FILE = Path("evaluation/results_phase10.txt")
 EXPERIMENT_NAME = "NexCord Phase 10 Evaluation"
 

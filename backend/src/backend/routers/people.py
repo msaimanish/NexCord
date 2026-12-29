@@ -1,6 +1,8 @@
+from datetime import datetime
+
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
-from datetime import datetime
+
 from backend.dependencies import get_db
 from backend.schemas.person import (
     PersonAvailabilityRead,
@@ -11,7 +13,6 @@ from backend.services.person_service import (
     get_person,
     list_people,
 )
-
 
 router = APIRouter(
     prefix="/people",

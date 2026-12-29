@@ -2,18 +2,15 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
 from backend.dependencies import get_db
-
 from backend.schemas.operational_observation import (
     OperationalObservationCreate,
     OperationalObservationRead,
 )
-
 from backend.services.operational_observation_service import (
-    record_observation,
-    list_event_observations,
     latest_event_observation,
+    list_event_observations,
+    record_observation,
 )
-
 
 router = APIRouter(
     prefix="/operational-observations",

@@ -36,6 +36,6 @@ class Room(Base):
         default="AVAILABLE",
     )
 
-    venue: Mapped["Venue"] = relationship(
+    venue: Mapped[Venue] = relationship(
         back_populates="rooms",
     )

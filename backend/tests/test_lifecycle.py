@@ -10,9 +10,7 @@ from backend.models import (
     AuditLog,
     Equipment,
     Event,
-    EventEquipment,
     EventPerson,
-    EventVendor,
     Execution,
     Incident,
     Person,
@@ -22,27 +20,10 @@ from backend.models import (
     Vendor,
 )
 from backend.services import plan_service as service
+from evaluation.disturb import operations
 
 ORGANIZER = 1
 TYPES = ["EQUIPMENT_FAILURE", "ROOM_DOUBLE_BOOKED", "CROWDING", "PERSON_UNAVAILABLE", "VENDOR_CANCELLED"]
-
-
-def operations(db) -> dict:
-    """Everything a plan is allowed to touch, as plain values."""
-    db.expire_all()
-    return {
-        "reservations": sorted(
-            (r.event_id, r.room_id) for r in db.scalars(select(Reservation)) if r.status == "ACTIVE"
-        ),
-        "equipment": sorted((e.id, e.available_quantity) for e in db.scalars(select(Equipment))),
-        "assigned": sorted((a.event_id, a.equipment_id, a.quantity) for a in db.scalars(select(EventEquipment))),
-        "people": sorted((a.event_id, a.person_id, a.assignment_role) for a in db.scalars(select(EventPerson))),
-        "vendors": sorted(
-            (a.event_id, a.vendor_id, a.service_type)
-            for a in db.scalars(select(EventVendor))
-            if a.status == "ASSIGNED"
-        ),
-    }
 
 
 def approved(db, incident) -> Plan:

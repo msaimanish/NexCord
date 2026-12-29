@@ -1,10 +1,11 @@
 from typing import Any
 
 from backend.database import SessionLocal
+from backend.models.incident import Incident
 from backend.models.plan import Plan
 from backend.models.reservation import Reservation
-
 from evaluation.schemas import EvaluationScenario
+
 
 def get_created_reservation_id(
     execution_result: dict[str, Any] | None,
@@ -32,6 +33,7 @@ def get_created_reservation_id(
 def check_final_state(
     scenario: EvaluationScenario,
     state: dict[str, Any],
+    operations_restored: bool,
 ) -> tuple[bool, dict[str, Any], list[str]]:
     desired = scenario.desired_final_state
 
@@ -100,6 +102,11 @@ def check_final_state(
                 else None
             ),
         }
+
+        incident_id = scenario.incident.get("incident_id")
+        incident = db.get(Incident, incident_id) if incident_id else None
+        actual["incident_status"] = incident.status if incident else None
+        actual["operations_restored"] = operations_restored
 
     mismatches = []
 
@@ -194,6 +201,7 @@ def calculate_metrics(
         check_final_state(
             scenario,
             state,
+            result["operations_restored"],
         )
     )
 
@@ -324,10 +332,7 @@ def calculate_metrics(
         if actual_delay <= max_delay:
             plan_quality += 0.15
 
-        actual_cost = selected_plan.get(
-            "estimated_cost",
-            999999,
-        )
+        actual_cost = selected_plan.get("estimated_cost") or 0
 
         max_cost = quality_requirements.get(
             "max_estimated_cost",

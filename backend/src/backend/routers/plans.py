@@ -1,7 +1,15 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
-from backend.schemas.execution import ExecutionRead
+
 from backend.dependencies import get_db
+from backend.repositories.execution_repository import (
+    get_execution,
+)
+from backend.repositories.plan_repository import (
+    get_plan,
+    list_plans_for_incident,
+)
+from backend.schemas.execution import ExecutionRead
 from backend.schemas.plan import (
     PlanApprovalRequest,
     PlanRead,
@@ -13,13 +21,6 @@ from backend.services.plan_service import (
     recover_execution,
     simulate_plan,
     verify_execution,
-)
-from backend.repositories.plan_repository import (
-    get_plan,
-    list_plans_for_incident,
-)
-from backend.repositories.execution_repository import (
-    get_execution,
 )
 
 router = APIRouter(

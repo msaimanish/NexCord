@@ -12,7 +12,6 @@ from backend.services.equipment_service import (
     list_equipment,
 )
 
-
 router = APIRouter(
     prefix="/equipment",
     tags=["Equipment"],

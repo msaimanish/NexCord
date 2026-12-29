@@ -75,6 +75,16 @@ def describe(node: str, update: dict[str, Any]) -> str:
     return node
 
 
+def succeeded(node: str, update: dict[str, Any]) -> bool:
+    """False only when a step ran and did not do its job."""
+    if node == "approval":
+        return update["approval_status"] == "APPROVED"
+    if node in ("execute", "verify", "recover"):
+        key = {"execute": "execution", "verify": "verification", "recover": "recovery"}[node]
+        return update[f"{key}_result"].get("success") is True
+    return True
+
+
 def final_result(thread_id: str) -> dict[str, Any]:
     snapshot = get_graph().get_state({"configurable": {"thread_id": thread_id}})
     values = snapshot.values
@@ -111,6 +121,7 @@ def _stream(graph_input: Any, thread_id: str) -> Iterator[dict[str, Any]]:
             yield {
                 "type": "step",
                 "node": node,
+                "ok": succeeded(node, values or {}),
                 "summary": describe(node, values or {}),
                 "ms": round((now - started) * 1000),
             }

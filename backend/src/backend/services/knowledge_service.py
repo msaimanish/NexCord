@@ -3,19 +3,18 @@ from __future__ import annotations
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-from sqlalchemy.orm import Session
 from sqlalchemy import select
+from sqlalchemy.orm import Session
 
 if TYPE_CHECKING:
     from sentence_transformers import SentenceTransformer
 
-from backend.models import KnowledgeDocument, KnowledgeChunk
+from backend.models import KnowledgeChunk, KnowledgeDocument
 from backend.repositories.knowledge_repository import (
     create_document,
     get_document_by_source,
     search_knowledge_chunks,
 )
-
 
 PROJECT_ROOT = Path(__file__).resolve().parents[4]
 
@@ -83,6 +82,9 @@ def ingest_document(
         db,
         source,
     )
+    if existing_document is not None and existing_document.content == content:
+        return existing_document
+
 
     if existing_document is not None:
         db.delete(existing_document)

@@ -1,4 +1,5 @@
 from pydantic import BaseModel
+
 from backend.schemas.event import EventRead
 from backend.schemas.incident import (
     EventEquipmentContext,

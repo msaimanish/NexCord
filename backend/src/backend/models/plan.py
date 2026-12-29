@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from datetime import datetime
 
-from sqlalchemy import DateTime, ForeignKey, JSON, String, Text, func
+from sqlalchemy import JSON, DateTime, ForeignKey, String, Text, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from .base import Base
@@ -69,7 +69,7 @@ class Plan(Base):
         DateTime(timezone=True),
     )
 
-    actions: Mapped[list["PlanAction"]] = relationship(
+    actions: Mapped[list[PlanAction]] = relationship(
         back_populates="plan",
         cascade="all, delete-orphan",
     )

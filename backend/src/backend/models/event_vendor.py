@@ -32,6 +32,6 @@ class EventVendor(Base):
         default="ASSIGNED",
     )
 
-    vendor: Mapped["Vendor"] = relationship(
+    vendor: Mapped[Vendor] = relationship(
         back_populates="event_assignments",
     )

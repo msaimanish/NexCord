@@ -1,11 +1,14 @@
-from sqlalchemy.orm import Session
 from datetime import datetime
+
+from sqlalchemy.orm import Session
+
 from backend.models import Person
 from backend.repositories.person_repository import (
     find_person_assignment_conflicts as repository_find_person_assignment_conflicts,
-    get_person as repository_get_person,
-    list_people as repository_list_people,
 )
+from backend.repositories.person_repository import get_person as repository_get_person
+from backend.repositories.person_repository import list_people as repository_list_people
+
 
 def list_people(db: Session) -> list[Person]:
     return repository_list_people(db)

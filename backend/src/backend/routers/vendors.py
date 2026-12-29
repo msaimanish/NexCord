@@ -1,6 +1,8 @@
+from datetime import datetime
+
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
-from datetime import datetime
+
 from backend.dependencies import get_db
 from backend.schemas.vendor import (
     VendorAvailabilityRead,

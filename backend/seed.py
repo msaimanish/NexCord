@@ -16,8 +16,8 @@ from backend.models import (
     Reservation,
     Room,
     Team,
-    Venue,
     Vendor,
+    Venue,
 )
 
 IST = ZoneInfo("Asia/Kolkata")
@@ -57,8 +57,6 @@ def seed(quiet: bool = False):
         auditorium = rooms[0]
         room_c204 = rooms[1]
         room_c301 = rooms[2]
-        ai_lab = rooms[3]
-        seminar_hall = rooms[4]
 
         # 3. Create People
         people = [

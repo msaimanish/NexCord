@@ -1,6 +1,8 @@
+from datetime import datetime
+
 from sqlalchemy import select
 from sqlalchemy.orm import Session
-from datetime import datetime
+
 from backend.models import Event, EventVendor, Vendor
 
 

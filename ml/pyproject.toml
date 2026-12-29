@@ -1,7 +1,7 @@
 [project]
 name = "ml"
 version = "0.1.0"
-description = "Add your description here"
+description = "NexCord risk model and occupancy detection"
 readme = "README.md"
 authors = [
     { name = "msaimanish", email = "msaimanishreddy123@gmail.com" }

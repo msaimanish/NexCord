@@ -48,6 +48,6 @@ class KnowledgeChunk(Base):
         server_default=func.now(),
     )
 
-    document: Mapped["KnowledgeDocument"] = relationship(
+    document: Mapped[KnowledgeDocument] = relationship(
         back_populates="chunks",
     )

@@ -1,5 +1,6 @@
 from sqlalchemy import select
 from sqlalchemy.orm import Session
+
 from backend.models import (
     Equipment,
     Event,
@@ -12,6 +13,7 @@ from backend.models import (
     Room,
     Vendor,
 )
+
 
 def list_incidents(db: Session) -> list[Incident]:
     statement = select(Incident).order_by(Incident.detected_at.desc())
