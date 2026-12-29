@@ -144,7 +144,7 @@ def test_it_works_without_gemini_or_the_risk_model():
     result = run("Projector failure")
     assert result["response_source"] == "nexcord"
     assert result["predictions"] is None
-    assert "Nothing changes until you approve it." in result["response"]
+    assert "The plan passed all 3 checks." in result["response"]
 
 
 def test_mcp_down_is_reported_not_hidden(monkeypatch, incident):

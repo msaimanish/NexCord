@@ -215,7 +215,7 @@ def _plain_summary(state: AgentState) -> str:
     checks = len(plan["simulation_result"]["checks"])
     return (
         f"{problem['title']}. {plan['summary']}. {plan['rationale']} "
-        f"The plan passed all {checks} checks. Nothing changes until you approve it."
+        f"The plan passed all {checks} checks."
     )
 
 

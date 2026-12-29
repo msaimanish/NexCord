@@ -22,6 +22,7 @@ dependencies = [
     "psycopg-pool>=3.2.6",
     "pydantic-settings>=2.15.0",
     "sentence-transformers>=6.1.0",
+    "torch>=2.14.1",
     "sqlalchemy>=2.1.2",
     "uvicorn>=0.54.0",
 ]
@@ -51,6 +52,16 @@ ignore = [
     "BLE001",  # the agent degrades on any failure, on purpose, and logs it
     "F821",  # SQLAlchemy relationships name models as strings
 ]
+
+# The CPU build on Linux. The default one pulls in several GB of NVIDIA libraries
+# that nothing here uses.
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
 
 [build-system]
 requires = ["uv_build>=0.12.21,<0.13.0"]
