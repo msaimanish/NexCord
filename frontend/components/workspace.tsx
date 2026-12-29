@@ -332,11 +332,13 @@ export function Workspace({ source, onRestart }: { source: Source; onRestart?: (
   );
 }
 
+const stop = (text: string) => (text.endsWith(".") ? text : `${text}.`);
+
 function statusLine(run: Run | undefined): string {
   if (!run) return "Not started.";
   if (run.error) return "Stopped.";
   if (run.phase === "waiting") return "Waiting for you. Nothing has changed yet.";
   const last = run.steps.at(-1);
-  if (run.phase === "done") return last ? `${last.summary}.` : "";
-  return last ? `${last.summary}.` : "Looking at the event.";
+  if (run.phase === "done") return last ? stop(last.summary) : "";
+  return last ? stop(last.summary) : "Looking at the event.";
 }

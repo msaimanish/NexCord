@@ -44,7 +44,7 @@ export function day(iso: string): string {
 }
 
 export function documentName(file: string): string {
-  return sentence(file.replace(/\.md$/, ""));
+  return sentence(file.replace(/\.md$/, "")).replace(/\bsop\b/, "SOP");
 }
 
 const ACTIONS: Record<string, string> = {
