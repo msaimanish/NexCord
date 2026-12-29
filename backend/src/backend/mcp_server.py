@@ -1,38 +1,37 @@
 import os
-from mcp.server import MCPServer
-from backend.database import SessionLocal
-from backend.services.event_service import get_event_operational_state
 from datetime import datetime
-from backend.services.vendor_service import (
-    check_vendor_availability,
-    get_vendor,
-)
-from backend.services.room_service import find_available_rooms
-from backend.services.incident_service import (
-    get_incident as get_incident_service,
-)
-from backend.services.reservation_service import (
-    find_conflicting_reservations,
-)
+
+from mcp.server import MCPServer
+from mcp.server.transport_security import TransportSecuritySettings
+
+from backend.database import SessionLocal
+from backend.repositories.plan_repository import get_plan
+from backend.services.event_service import get_event_operational_state
 from backend.services.incident_service import (
     analyze_incident_impact,
 )
-from backend.services.plan_service import (
-    simulate_plan as simulate_existing_plan,
-)
-from backend.repositories.plan_repository import get_plan
-from backend.services.plan_service import (
-    commit_plan as commit_existing_plan,
-)
-from backend.services.plan_service import (
-    verify_execution as verify_existing_execution,
-    recover_execution as recover_existing_execution,
+from backend.services.incident_service import (
+    get_incident as get_incident_service,
 )
 from backend.services.knowledge_service import (
     query_knowledge as query_knowledge_service,
 )
-from mcp.server.transport_security import TransportSecuritySettings
-
+from backend.services.plan_service import (
+    commit_plan as commit_existing_plan,
+)
+from backend.services.plan_service import recover_execution as recover_existing_execution
+from backend.services.plan_service import (
+    simulate_plan as simulate_existing_plan,
+)
+from backend.services.plan_service import verify_execution as verify_existing_execution
+from backend.services.reservation_service import (
+    find_conflicting_reservations,
+)
+from backend.services.room_service import find_available_rooms
+from backend.services.vendor_service import (
+    check_vendor_availability,
+    get_vendor,
+)
 
 mcp = MCPServer(
     "NexCord MCP",
@@ -736,8 +735,8 @@ if __name__ == "__main__":
             "localhost:*",
             "127.0.0.1:*",
             "mcp-server:8001",
-            "185e-124-123-133-192.ngrok-free.app",
-            "185e-124-123-133-192.ngrok-free.app:*",
+            # Extra hosts, for a tunnel or a proxy: MCP_ALLOWED_HOSTS=a.example,b.example:443
+            *filter(None, os.getenv("MCP_ALLOWED_HOSTS", "").split(",")),
         ]
     )
 

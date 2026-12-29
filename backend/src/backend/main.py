@@ -1,88 +1,62 @@
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+
+from backend.agent.graph import get_graph
+from backend.config import settings
 from backend.routers import (
     agent,
+    audit,
     equipment,
     events,
     incidents,
+    operational_observations,
     people,
     plans,
     reservations,
     rooms,
     vendors,
 )
-from backend.routers.operational_observations import router as operational_observations_router
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    get_graph()  # creates the checkpoint tables before the first request needs them
+    yield
+
 
 app = FastAPI(
+    lifespan=lifespan,
     title="NexCord API",
-    description="Backend API for the NexCord operations intelligence platform",
-    version="0.1.0",
+    description="A human-in-the-loop incident commander for live events.",
+    version="1.0.0",
 )
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:3000",
-        "http://127.0.0.1:3000",
-    ],
+    allow_origins=[origin.strip() for origin in settings.cors_origins.split(",")],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-app.include_router(
-    operational_observations_router,
-    prefix="/api/v1",
-)
+for module in (
+    agent,
+    audit,
+    equipment,
+    events,
+    incidents,
+    operational_observations,
+    people,
+    plans,
+    reservations,
+    rooms,
+    vendors,
+):
+    app.include_router(module.router, prefix="/api/v1")
 
-app.include_router(
-    events.router,
-    prefix="/api/v1",
-)
-
-app.include_router(
-    rooms.router,
-    prefix="/api/v1",
-)
-
-app.include_router(
-    incidents.router,
-    prefix="/api/v1",
-)
-
-app.include_router(
-    reservations.router,
-    prefix="/api/v1",
-)
-
-app.include_router(
-    equipment.router,
-    prefix="/api/v1",
-)
-
-app.include_router(
-    people.router,
-    prefix="/api/v1",
-)
-
-app.include_router(
-    vendors.router,
-    prefix="/api/v1",
-)
-
-app.include_router(
-    plans.router,
-    prefix="/api/v1",
-)
-
-app.include_router(
-    agent.router,
-    prefix="/api/v1",
-)
 
 @app.get("/health")
 def health_check():
-    return {
-        "status": "ok",
-        "service": "nexcord-api",
-    }
+    return {"status": "ok", "service": "nexcord-api"}

@@ -1,20 +1,18 @@
-from sqlalchemy.orm import Session
 from sqlalchemy import select
+from sqlalchemy.orm import Session
+
 from backend.models import Incident
+from backend.repositories.incident_repository import create_incident as repository_create_incident
+from backend.repositories.incident_repository import find_open_crowding_incident
+from backend.repositories.incident_repository import get_incident as repository_get_incident
+from backend.repositories.incident_repository import get_incident_context as repository_get_incident_context
+from backend.repositories.incident_repository import list_incidents as repository_list_incidents
+from backend.services.event_service import get_event
 from backend.services.reservation_service import (
     find_conflicting_reservations,
 )
-from backend.repositories.incident_repository import (
-    get_incident as repository_get_incident,
-    get_incident_context as repository_get_incident_context,
-    list_incidents as repository_list_incidents,
-)
-from backend.services.event_service import get_event
 from backend.services.room_service import get_room
-from backend.repositories.incident_repository import (
-    create_incident as repository_create_incident,
-    find_open_crowding_incident,
-)
+
 
 def list_incidents(db: Session) -> list[Incident]:
     return repository_list_incidents(db)

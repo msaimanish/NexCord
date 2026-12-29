@@ -31,7 +31,7 @@ class Person(Base):
         nullable=False,
     )
 
-    event_assignments: Mapped[list["EventPerson"]] = relationship(
+    event_assignments: Mapped[list[EventPerson]] = relationship(
         back_populates="person",
         cascade="all, delete-orphan",
     )

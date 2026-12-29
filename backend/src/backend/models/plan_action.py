@@ -49,6 +49,6 @@ class PlanAction(Base):
         default="PENDING",
     )
 
-    plan: Mapped["Plan"] = relationship(
+    plan: Mapped[Plan] = relationship(
         back_populates="actions",
     )

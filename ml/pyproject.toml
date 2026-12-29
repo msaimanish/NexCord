@@ -1,7 +1,7 @@
 [project]
 name = "ml"
 version = "0.1.0"
-description = "Add your description here"
+description = "NexCord risk model and occupancy detection"
 readme = "README.md"
 authors = [
     { name = "msaimanish", email = "msaimanishreddy123@gmail.com" }
@@ -20,6 +20,17 @@ dependencies = [
 
 [project.scripts]
 ml = "ml:main"
+
+# The CPU build on Linux. The default one pulls in several GB of NVIDIA libraries
+# that nothing here uses.
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+torchvision = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
 
 [build-system]
 requires = ["uv_build>=0.12.21,<0.13.0"]

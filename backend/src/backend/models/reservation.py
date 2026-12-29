@@ -39,4 +39,4 @@ class Reservation(Base):
         default="ACTIVE",
     )
 
-    room: Mapped["Room"] = relationship()
+    room: Mapped[Room] = relationship()

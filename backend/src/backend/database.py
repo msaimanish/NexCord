@@ -1,14 +1,12 @@
+from pgvector.psycopg import register_vector
 from sqlalchemy import create_engine, event
 from sqlalchemy.orm import sessionmaker
 
-from pgvector.psycopg import register_vector
-
 from backend.config import settings
-
 
 engine = create_engine(
     settings.database_url,
-    echo=True,
+    echo=settings.sql_echo,
 )
 
 

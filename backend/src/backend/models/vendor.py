@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from sqlalchemy import String, Float
+from sqlalchemy import Float, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from .base import Base
@@ -40,7 +40,7 @@ class Vendor(Base):
         default="ACTIVE",
     )
 
-    event_assignments: Mapped[list["EventVendor"]] = relationship(
+    event_assignments: Mapped[list[EventVendor]] = relationship(
         back_populates="vendor",
         cascade="all, delete-orphan",
     )

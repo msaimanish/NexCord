@@ -44,7 +44,7 @@ class KnowledgeDocument(Base):
         server_default=func.now(),
     )
 
-    chunks: Mapped[list["KnowledgeChunk"]] = relationship(
+    chunks: Mapped[list[KnowledgeChunk]] = relationship(
         back_populates="document",
         cascade="all, delete-orphan",
     )

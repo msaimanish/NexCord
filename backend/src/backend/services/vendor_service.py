@@ -1,11 +1,13 @@
-from sqlalchemy.orm import Session
 from datetime import datetime
+
+from sqlalchemy.orm import Session
+
 from backend.models import Vendor
 from backend.repositories.vendor_repository import (
     find_vendor_assignment_conflicts as repository_find_vendor_assignment_conflicts,
-    get_vendor as repository_get_vendor,
-    list_vendors as repository_list_vendors,
 )
+from backend.repositories.vendor_repository import get_vendor as repository_get_vendor
+from backend.repositories.vendor_repository import list_vendors as repository_list_vendors
 
 
 def list_vendors(db: Session) -> list[Vendor]:

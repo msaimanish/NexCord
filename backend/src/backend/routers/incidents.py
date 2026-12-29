@@ -1,19 +1,20 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
+
+from backend.dependencies import get_db
+from backend.schemas.crowding import (
+    CrowdingObservationCreate,
+    CrowdingObservationRead,
+)
 from backend.schemas.incident import (
     IncidentImpactRead,
     IncidentRead,
 )
-from backend.dependencies import get_db
 from backend.services.incident_service import (
     analyze_incident_impact,
     get_incident,
     list_incidents,
     record_crowding_observation,
-)
-from backend.schemas.crowding import (
-    CrowdingObservationCreate,
-    CrowdingObservationRead,
 )
 
 router = APIRouter(

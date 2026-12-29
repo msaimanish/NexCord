@@ -1,0 +1,87 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend tests and scenarios
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    services:
+      postgres:
+        image: pgvector/pgvector:pg18
+        env:
+          POSTGRES_USER: nexcord
+          POSTGRES_PASSWORD: ci
+          POSTGRES_DB: nexcord_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U nexcord -d nexcord_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgresql+psycopg://nexcord:ci@localhost:5432/nexcord_test
+      DATABASE_URL: postgresql+psycopg://nexcord:ci@localhost:5432/nexcord_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.12.21"
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+      - run: uv sync --locked --group test
+      - run: uv run ruff check .
+      - run: uv run pytest
+      - name: Run every scenario
+        run: uv run python -m evaluation.runner --all
+
+  frontend:
+    name: Frontend lint, tests and builds
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npm run build:demo
+
+  docker:
+    name: Full Docker start
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      POSTGRES_PASSWORD: ci
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up --build --detach --wait --wait-timeout 600
+      - name: Reject, then restart the backend while a plan is waiting
+        run: |
+          python3 scripts/smoke_test.py before-restart
+          docker compose restart backend mcp-server
+          docker compose up --detach --wait --wait-timeout 300
+      - name: Approve after the restart, and fix everything else
+        run: python3 scripts/smoke_test.py after-restart
+      - name: Logs
+        if: always()
+        run: docker compose ps --all && docker compose logs --no-color --tail 150

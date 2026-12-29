@@ -1,7 +1,7 @@
 [project]
 name = "backend"
 version = "0.1.0"
-description = "Add your description here"
+description = "NexCord API, agent and MCP server"
 readme = "README.md"
 authors = [
     { name = "msaimanish", email = "msaimanishreddy123@gmail.com" }
@@ -19,14 +19,49 @@ dependencies = [
     "pgvector>=0.5.0",
     "psycopg>=3.3.6",
     "psycopg-binary>=3.3.6",
+    "psycopg-pool>=3.2.6",
     "pydantic-settings>=2.15.0",
     "sentence-transformers>=6.1.0",
+    "torch>=2.14.1",
     "sqlalchemy>=2.1.2",
     "uvicorn>=0.54.0",
 ]
 
 [project.scripts]
 backend = "backend:main"
+
+# Not installed by default: uv sync --group test
+[dependency-groups]
+test = [
+    "pgserver>=0.1.4",
+    "pytest>=9.0.0",
+    "ruff>=0.14.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "src"]
+
+[tool.ruff]
+line-length = 110
+extend-exclude = ["alembic"]
+
+[tool.ruff.lint]
+ignore = [
+    "B008",  # FastAPI's Depends() belongs in defaults
+    "BLE001",  # the agent degrades on any failure, on purpose, and logs it
+    "F821",  # SQLAlchemy relationships name models as strings
+]
+
+# The CPU build on Linux. The default one pulls in several GB of NVIDIA libraries
+# that nothing here uses.
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
 
 [build-system]
 requires = ["uv_build>=0.12.21,<0.13.0"]

@@ -26,6 +26,6 @@ class EventEquipment(Base):
         nullable=False,
     )
 
-    equipment: Mapped["Equipment"] = relationship(
+    equipment: Mapped[Equipment] = relationship(
         back_populates="event_assignments",
     )

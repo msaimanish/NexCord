@@ -7,7 +7,7 @@ services:
     environment:
       POSTGRES_DB: nexcord
       POSTGRES_USER: nexcord
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Copy .env.example to .env first}
 
     ports:
       - "127.0.0.1:5432:5432"
@@ -46,6 +46,12 @@ services:
         "8100"
       ]
 
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 8100), 3)"]
+      interval: 3s
+      timeout: 5s
+      retries: 60
+
     ports:
       - "127.0.0.1:8100:8100"
 
@@ -77,6 +83,12 @@ services:
       postgres:
         condition: service_healthy
 
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 8001), 3)"]
+      interval: 3s
+      timeout: 5s
+      retries: 60
+
     ports:
       - "127.0.0.1:8001:8001"
 
@@ -94,14 +106,13 @@ services:
       DATABASE_URL: postgresql+psycopg://nexcord:${POSTGRES_PASSWORD}@postgres:5432/nexcord
       ML_URL: http://ml:8100
       MCP_URL: http://mcp-server:8001/mcp
-      NEXCORD_BASE_URL: http://127.0.0.1:8000
-      GEMINI_API_KEY: ${GEMINI_API_KEY}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
 
     command:
       [
         "sh",
         "-c",
-        "uv run alembic upgrade head && uv run python seed.py && uv run uvicorn backend.main:app --host 0.0.0.0 --port 8000"
+        "uv run alembic upgrade head && uv run python seed.py && (uv run python -m backend.ingest_knowledge || echo 'Knowledge not loaded; continuing without it.') && uv run uvicorn backend.main:app --host 0.0.0.0 --port 8000"
       ]
 
     depends_on:
@@ -112,8 +123,19 @@ services:
       mcp-server:
         condition: service_started
 
+    # The guidance NexCord cites. Loaded into the database at startup.
+    volumes:
+      - ./data:/data:ro
+      - nexcord_models:/root/.cache/huggingface
+
     ports:
       - "127.0.0.1:8000:8000"
+
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
 
     networks:
       - app_net
@@ -136,7 +158,13 @@ services:
 
     depends_on:
       backend:
-        condition: service_started
+        condition: service_healthy
+
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000').then(r => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+      interval: 3s
+      timeout: 5s
+      retries: 60
 
     ports:
       - "127.0.0.1:3000:3000"
@@ -155,3 +183,4 @@ networks:
 
 volumes:
   nexcord_postgres_data:
+  nexcord_models:

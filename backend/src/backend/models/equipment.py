@@ -37,7 +37,7 @@ class Equipment(Base):
         default="AVAILABLE",
     )
 
-    event_assignments: Mapped[list["EventEquipment"]] = relationship(
+    event_assignments: Mapped[list[EventEquipment]] = relationship(
         back_populates="equipment",
         cascade="all, delete-orphan",
     )

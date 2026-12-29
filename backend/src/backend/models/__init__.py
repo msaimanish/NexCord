@@ -7,18 +7,18 @@ from .event_person import EventPerson
 from .event_vendor import EventVendor
 from .execution import Execution
 from .incident import Incident
+from .knowledge_chunk import KnowledgeChunk
+from .knowledge_document import KnowledgeDocument
 from .notification import Notification
+from .operational_observation import OperationalObservation
 from .person import Person
 from .plan import Plan
 from .plan_action import PlanAction
 from .reservation import Reservation
 from .room import Room
 from .team import Team
-from .venue import Venue
 from .vendor import Vendor
-from .knowledge_document import KnowledgeDocument
-from .knowledge_chunk import KnowledgeChunk
-from .operational_observation import OperationalObservation
+from .venue import Venue
 
 __all__ = [
     "AuditLog",
@@ -30,16 +30,16 @@ __all__ = [
     "EventVendor",
     "Execution",
     "Incident",
+    "KnowledgeChunk",
+    "KnowledgeDocument",
     "Notification",
+    "OperationalObservation",
     "Person",
     "Plan",
     "PlanAction",
     "Reservation",
     "Room",
     "Team",
-    "Venue",
     "Vendor",
-    "OperationalObservation",
-    "KnowledgeDocument",
-    "KnowledgeChunk",
+    "Venue",
 ]

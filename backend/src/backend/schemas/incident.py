@@ -1,12 +1,14 @@
 from datetime import datetime
 
 from pydantic import BaseModel, ConfigDict
+
 from backend.schemas.equipment import EquipmentRead
 from backend.schemas.event import EventRead
 from backend.schemas.person import PersonRead
 from backend.schemas.reservation import ReservationRead
 from backend.schemas.room import RoomRead
 from backend.schemas.vendor import VendorRead
+
 
 class IncidentRead(BaseModel):
     id: int

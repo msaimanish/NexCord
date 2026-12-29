@@ -1,23 +1,22 @@
-import time
+import os
 
 from google import genai
-from google.genai import errors
+
+MODEL_ID = os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite")
 
 
-MODEL_ID = "gemini-3.1-flash-lite"
+class LLMUnavailable(RuntimeError):
+    """Gemini could not answer. The run carries on without it."""
 
 
 class LLMClient:
-    def __init__(self) -> None:
-        self.client = genai.Client()
-
     def generate(self, prompt: str) -> str:
-        response = self.client.models.generate_content(
-            model=MODEL_ID,
-            contents=prompt,
-        )
-
-        if response.text is None:
-            raise RuntimeError("Gemini returned no text response.")
-
+        if not (os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")):
+            raise LLMUnavailable("No Gemini API key is set.")
+        try:
+            response = genai.Client().models.generate_content(model=MODEL_ID, contents=prompt)
+        except Exception as exc:
+            raise LLMUnavailable(str(exc)) from exc
+        if not response.text:
+            raise LLMUnavailable("Gemini returned no text.")
         return response.text

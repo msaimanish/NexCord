@@ -16,13 +16,40 @@ from backend.models import (
     Reservation,
     Room,
     Team,
-    Venue,
     Vendor,
+    Venue,
 )
 
 IST = ZoneInfo("Asia/Kolkata")
 
-def seed():
+def judge_on_call() -> Person:
+    return Person(name="Kavya Iyer", email="kavya.iyer@nexcord.dev", phone="+919800000007", role="JUDGE")
+
+
+def caterer_on_call() -> Vendor:
+    return Vendor(
+        name="Spice Route Catering",
+        vendor_type="CATERING",
+        contact_name="Farah Khan",
+        phone="+919855555555",
+        email="farah@spiceroute.test",
+        status="ACTIVE",
+    )
+
+
+def add_missing_replacements(session) -> bool:
+    """Bring a sample event from an older version up to date, without touching anything in it."""
+    missing = [
+        row
+        for model, row in ((Person, judge_on_call()), (Vendor, caterer_on_call()))
+        if session.scalar(select(model.id).where(model.name == row.name)) is None
+    ]
+    session.add_all(missing)
+    session.commit()
+    return bool(missing)
+
+
+def seed(quiet: bool = False):
     with SessionLocal() as session:
         existing_event = session.scalar(
             select(Event).where(
@@ -31,7 +58,9 @@ def seed():
         )
 
         if existing_event:
-            print("Seed data already exists. Nothing to do.")
+            added = add_missing_replacements(session)
+            if not quiet:
+                print("Added the replacement judge or caterer." if added else "Seed data already exists.")
             return
 
         # 1. Create Venue (Removed 'capacity' attribute)
@@ -57,8 +86,6 @@ def seed():
         auditorium = rooms[0]
         room_c204 = rooms[1]
         room_c301 = rooms[2]
-        ai_lab = rooms[3]
-        seminar_hall = rooms[4]
 
         # 3. Create People
         people = [
@@ -68,6 +95,7 @@ def seed():
             Person(name="Rohan Kumar", email="rohan.kumar@nexcord.dev", phone="+919800000004", role="JUDGE"),
             Person(name="Sneha Patel", email="sneha.patel@nexcord.dev", phone="+919800000005", role="VOLUNTEER"),
             Person(name="Karthik Singh", email="karthik.singh@nexcord.dev", phone="+919800000006", role="VOLUNTEER"),
+            judge_on_call(),
         ]
         session.add_all(people)
         session.flush()
@@ -85,6 +113,7 @@ def seed():
             Vendor(name="AV Solutions", vendor_type="AUDIO_VISUAL", contact_name="Meera Joshi", phone="+919822222222", email="meera@avsolutions.test", status="ACTIVE"),
             Vendor(name="SecureGuard Services", vendor_type="SECURITY", contact_name="Rakesh Verma", phone="+919833333333", email="rakesh@secureguard.test", status="ACTIVE"),
             Vendor(name="CityRide Transport", vendor_type="TRANSPORT", contact_name="Nikhil Rao", phone="+919844444444", email="nikhil@cityride.test", status="ACTIVE"),
+            caterer_on_call(),
         ]
         session.add_all(vendors)
         session.flush()
@@ -202,7 +231,8 @@ def seed():
 
         session.commit()
 
-    print("NexCord seed data created successfully.")
+    if not quiet:
+        print("NexCord seed data created successfully.")
 
 if __name__ == "__main__":
     seed()

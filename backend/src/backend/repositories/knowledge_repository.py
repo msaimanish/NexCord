@@ -1,6 +1,7 @@
-from backend.models import KnowledgeDocument, KnowledgeChunk
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
+
+from backend.models import KnowledgeChunk, KnowledgeDocument
 
 
 def search_knowledge_chunks(

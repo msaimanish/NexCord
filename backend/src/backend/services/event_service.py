@@ -1,11 +1,11 @@
 from sqlalchemy.orm import Session
 
 from backend.models import Event
+from backend.repositories.event_repository import get_event as repository_get_event
 from backend.repositories.event_repository import (
-    get_event as repository_get_event,
-    list_events as repository_list_events,
     get_event_operational_state as repository_get_event_operational_state,
 )
+from backend.repositories.event_repository import list_events as repository_list_events
 
 
 def list_events(db: Session) -> list[Event]:

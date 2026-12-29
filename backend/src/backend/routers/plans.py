@@ -1,7 +1,15 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
-from backend.schemas.execution import ExecutionRead
+
 from backend.dependencies import get_db
+from backend.repositories.execution_repository import (
+    get_execution,
+)
+from backend.repositories.plan_repository import (
+    get_plan,
+    list_plans_for_incident,
+)
+from backend.schemas.execution import ExecutionRead
 from backend.schemas.plan import (
     PlanApprovalRequest,
     PlanRead,
@@ -14,19 +22,24 @@ from backend.services.plan_service import (
     simulate_plan,
     verify_execution,
 )
-from backend.repositories.plan_repository import (
-    get_plan,
-    list_plans_for_incident,
-)
-from backend.repositories.execution_repository import (
-    get_execution,
-)
-
 
 router = APIRouter(
     prefix="/incidents",
     tags=["Plans"],
 )
+
+
+def require_plan(
+    incident_id: int,
+    plan_id: int,
+    db: Session = Depends(get_db),
+) -> None:
+    """Check the plan belongs to this incident before anything acts on it."""
+    plan = get_plan(db, plan_id)
+    if plan is None:
+        raise HTTPException(status_code=404, detail="Plan not found")
+    if plan.incident_id != incident_id:
+        raise HTTPException(status_code=400, detail="Plan does not belong to this incident")
 
 @router.post(
     "/{incident_id}/executions/{execution_id}/recover",
@@ -166,6 +179,7 @@ def commit_existing_plan(
 
 @router.post(
     "/{incident_id}/plans/{plan_id}/approve",
+    dependencies=[Depends(require_plan)],
     response_model=PlanRead,
 )
 def approve_existing_plan(
@@ -202,6 +216,7 @@ def approve_existing_plan(
 
 @router.post(
     "/{incident_id}/plans/{plan_id}/simulate",
+    dependencies=[Depends(require_plan)],
     response_model=PlanRead,
 )
 def simulate_existing_plan(
@@ -245,7 +260,6 @@ def generate_plans(
         )
 
     return plans
-
 
 @router.get(
     "/{incident_id}/plans",

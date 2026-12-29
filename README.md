@@ -1,189 +1,125 @@
 # NexCord
 
-**A human-in-the-loop incident commander for live events, powered by an agent workflow and MCP tools.**
+**An incident commander for live events. It finds a fix, proves it on paper, and waits for a human yes.**
 
-NexCord helps event teams reason through operational incidents such as equipment failures, room conflicts, unavailable staff, and overcrowding. It gathers operational context, proposes candidate responses, simulates resource changes, waits for a human decision, executes approved actions through tools, and verifies the resulting state.
+A projector dies, a judge drops out, two events land in the same room. NexCord looks at the whole event, works out what is safe to change, and shows you the plan with its before and after. Nothing happens until a person approves it. Then it carries the plan out, checks the real result, and undoes everything if the check fails.
 
-**Source:** [github.com/msaimanish/NexCord](https://github.com/msaimanish/NexCord)
+![A double booking in NexCord. The loop is broken at "You decide", with the plan and Approve and Reject buttons on the right.](docs/images/decision.jpg)
 
-## Contents
+## The loop
 
-- [Why NexCord?](#why-nexcord)
-- [Core workflow](#core-workflow)
-- [Architecture](#architecture)
-- [Technology stack](#technology-stack)
-- [Verified demo scenario](#verified-demo-scenario)
-- [Run locally](#run-locally)
-- [Useful Docker commands](#useful-docker-commands)
-- [Data and persistence](#data-and-persistence)
-- [Security and limitations](#security-and-limitations)
-- [Documentation](#documentation)
+**Observe, detect, assess, plan, simulate, choose, _you decide_, execute, verify.**
 
-## Why NexCord?
+| Step | What happens |
+|---|---|
+| Observe, detect | Reads the event's rooms, people, vendors, equipment and open incidents, and keeps to the one you asked about |
+| Assess | Scores the risk, finds matching guidance in the venue's own documents, and works out who is affected |
+| Plan, simulate | Builds plans from what is really free, then tests each one against the current state |
+| Choose | Ranks the plans that passed by risk, delay and cost, and explains the pick |
+| **You decide** | The run stops here and is saved. Voice can say no, but a yes always takes a click. On a yes, the plan is tested once more, in case things changed while it waited |
+| Execute | Runs the approved steps through the MCP server, one at a time |
+| Verify | Compares the real result with what the plan promised, then closes the incident |
+| Undo | If a step or a check fails, reverses every change and leaves the incident open |
 
-Live events depend on interrelated resources: rooms, people, vendors, equipment, and schedules. A single incident can cascade into schedule changes, resource conflicts, and attendee impact. NexCord explores how an agent can help an operator choose an informed response without treating generated text as authorization to act.
+If nothing safe is possible, NexCord says so. It never offers a fix for a different problem.
 
-The guiding principle is:
+![A failed check in NexCord. The loop turns back from Verify, and the outcome says Undone.](docs/images/undone.jpg)
 
-**Observe → assess → propose → simulate → approve → execute → verify.**
+## What it can fix
 
-Human approval is a required step in the intended action workflow. A generated plan is not, by itself, permission to execute it.
-
-## Core workflow
-
-1. **Observe:** collect event and operational state.
-2. **Detect and assess:** identify an incident and evaluate its potential impact.
-3. **Retrieve context:** use operational data and stored knowledge to ground a response.
-4. **Generate candidate plans:** propose possible responses.
-5. **Simulate:** evaluate plans against resource availability and constraints.
-6. **Select a plan:** rank successfully simulated candidates using the application's current risk, delay, and cost criteria.
-7. **Request human approval:** wait for the operator's decision.
-8. **Execute through MCP:** send approved operations to the MCP server.
-9. **Verify and recover:** check the resulting state and use recovery paths where supported.
-10. **Audit:** retain plans, executions, and operational history for inspection.
-
-## Architecture
-
-```mermaid
-flowchart TD
-    Operator[Operator browser] --> Frontend[Next.js frontend]
-    Operator --> API[FastAPI backend]
-    API --> MCP[MCP server / Streamable HTTP]
-    API --> ML[ML and computer-vision service]
-    API --> DB[(PostgreSQL + pgvector)]
-    MCP --> DB
-```
-
-The application is split into a Next.js frontend, FastAPI backend, agent workflow, MCP tool server, ML service, and PostgreSQL database. Docker Compose runs the containers.
-
-## Technology stack
-
-| Area | Technology | Role |
+| Incident | Response | It checks that |
 |---|---|---|
-| Frontend | Next.js, React, TypeScript | Operator interface for incidents, plans, simulation, and approval |
-| API | Python, FastAPI, Uvicorn | REST API and application services |
-| Agent workflow | LangGraph | Stateful incident-response orchestration and approval/resume flow |
-| Database | PostgreSQL | Events, incidents, resources, plans, executions, and audit records |
-| Vector search | pgvector | Knowledge embeddings and retrieval |
-| ORM and migrations | SQLAlchemy, Alembic | Database access and schema migrations |
-| Tool integration | Model Context Protocol (MCP), Streamable HTTP | Route tool operations through a dedicated MCP server |
-| ML / computer vision | PyTorch, torchvision, Faster R-CNN ResNet-50 FPN v2, OpenCV | Person detection and occupancy-related visual analysis |
-| LLM | Google Gemini API | Language-model calls in the current application configuration |
-| Local deployment | Docker, Docker Compose | Multi-service development environment |
-## Verified demo scenario
+| Double booking, crowding | Move the event to another room | The room is open, free for the whole event, and seats the larger of planned and observed attendance |
+| Equipment failure | Assign a spare | A spare is in stock |
+| Someone unavailable | Hand their role to a person with the same role | They are free and have not been reported away |
+| Vendor cancelled | Assign another vendor of the same kind | They are active and not booked elsewhere |
 
-The demonstrated scenario uses a **Robotics Final** event with a projector-failure incident. NexCord proposes allocating a backup projector, evaluates the resource change, and waits for the operator's approval.
+NexCord updates the event's records. It does not call vendors or message people, and it says so in the plan.
 
-In the demonstrated workflow:
+## Try it
 
-1. The agent generated a plan to allocate a backup projector.
-2. The operator reviewed and approved the plan in the UI.
-3. The approved action executed through the application/MCP workflow.
-4. The UI reported execution completion and successful verification.
+### Watch recorded runs
 
-This demonstrates the workflow against the demo database. It is not a claim of production readiness or a load/performance benchmark.
-
-## Run locally
-
-### Prerequisites
-
-- Git
-- Docker Engine or Docker Desktop
-- Docker Compose plugin
-- The environment variables required by the local `docker-compose.yml`
-
-### 1. Clone the repository
+No database, API key or Docker. You need Node 24.
 
 ```bash
-git clone https://github.com/msaimanish/NexCord.git
-cd NexCord
+cd frontend && npm ci && npm run dev
 ```
 
-### 2. Configure the environment
+Open [localhost:3000/replay](http://localhost:3000/replay). These are recordings of real runs. Approve, reject, or tick **Make it go wrong** to see a failed check being undone. `npm run build:demo` turns it into a static site in `frontend/out`.
 
-Copy and edit the example environment file if it is present in your checkout:
+### Run all of it
+
+You need Docker with Compose.
+
+```bash
+git clone https://github.com/msaimanish/NexCord.git && cd NexCord
+```
 
 ```bash
 cp .env.example .env
 ```
 
-Provide the variables required by the current local Compose configuration. For example:
-
-```dotenv
-POSTGRES_PASSWORD=replace_with_a_strong_local_password
-GEMINI_API_KEY=replace_with_your_key_if_needed
-```
-
-Use the exact variable names required by the current configuration. Never commit real credentials, API keys, database credentials, `.env` files, or SQL backups.
-
-### 3. Build and start services
+Set `POSTGRES_PASSWORD` in `.env`, then:
 
 ```bash
-docker compose up --build -d
-docker compose ps
+docker compose up --build -d --wait
 ```
 
-### 4. Verify the API
+Open [localhost:3000](http://localhost:3000). The first start takes a few minutes: it creates the database, seeds a sample event and loads the guidance documents.
+
+`GEMINI_API_KEY` is optional. With it, Gemini words the explanations. Without it, NexCord writes them from the plan. Gemini never creates, picks or approves a plan.
+
+Upgrading keeps your existing local database.
+
+To check a running copy, `python3 scripts/smoke_test.py` fixes every sample incident through the live API. It changes the sample event, so use `docker compose down -v` afterwards if you want it back as it was. That **deletes everything in the local database**.
+
+## How it is built
+
+```mermaid
+flowchart LR
+    You[Operator] --> UI[Next.js workspace]
+    UI -->|steps streamed as they finish| API[FastAPI + LangGraph]
+    API -->|execute, verify, undo| MCP[MCP server]
+    API --> ML[Risk model]
+    API --> DB[(PostgreSQL + pgvector)]
+    MCP --> DB
+```
+
+| Folder | What is in it |
+|---|---|
+| [`backend/src/backend/response`](backend/src/backend/response) | One playbook per incident type, the actions with their undo, and the plan lifecycle |
+| [`backend/src/backend/agent`](backend/src/backend/agent) | The LangGraph loop and its human gate |
+| [`backend/src/backend/mcp_server.py`](backend/src/backend/mcp_server.py) | 12 MCP tools. There is none for approving |
+| [`backend/evaluation`](backend/evaluation) | 64 scenarios and their runner |
+| [`frontend`](frontend) | The workspace and the replay |
+| [`ml`](ml) | XGBoost risk model, and person detection for occupancy |
+
+More in [docs/architecture.md](docs/architecture.md).
+
+## Tests
 
 ```bash
-curl -i http://127.0.0.1:8000/health
+cd backend && uv sync --group test && uv run pytest
 ```
-
-A healthy API returns HTTP `200 OK` with a response similar to:
-
-```json
-{"status":"ok","service":"nexcord-api"}
-```
-
-Open the frontend at [http://127.0.0.1:3000](http://127.0.0.1:3000).
-
-### Local service addresses
-
-| Service | Local address | Notes |
-|---|---|---|
-| Frontend | `http://127.0.0.1:3000` | Operator UI |
-| Backend API | `http://127.0.0.1:8000` | FastAPI service |
-| Health check | `http://127.0.0.1:8000/health` | API health endpoint |
-| MCP server | `127.0.0.1:8001` when published | Streamable HTTP endpoint is `/mcp`; a plain browser request is not a valid MCP protocol test |
-| ML service | `127.0.0.1:8100` when published | Prediction/vision service |
-| PostgreSQL | `127.0.0.1:5432` when published | Local database |
-
-Keep local development ports bound to localhost. Do not expose the development database or internal service ports directly to the public internet.
-
-## Useful Docker commands
 
 ```bash
-# View running services
-docker compose ps
-
-# Follow logs from all services
-docker compose logs -f
-
-# Follow backend logs
-docker compose logs -f backend
-
-# Rebuild and restart after code/config changes
-docker compose up -d --build
-
-# Stop services while retaining named volumes
-docker compose down
+cd frontend && npm test
 ```
 
-> **Data-loss warning:** `docker compose down -v` removes Compose-managed volumes and can delete local PostgreSQL data. Use it only when intentionally resetting the database and after verifying that any needed data is backed up.
+The backend tests use a real Postgres, embedded, so there is nothing to set up. They cover the promises above: approval is required, two people approving at once run a plan once, failed checks restore the exact earlier state, and every decision is recorded.
 
-## Data and persistence
+The scenarios run the whole loop, each from a freshly seeded database. All 64 pass, including 17 where something goes wrong and must be undone ([results](backend/evaluation/results.json)). They cover one sample event and skip Gemini, so they show the logic holds, not how it would do at a real venue. To run them, point `DATABASE_URL` at a migrated database with `eval` in its name, because it gets wiped:
 
-The PostgreSQL schema covers events, venues, rooms, people, teams, vendors, equipment, reservations, incidents, plans, plan actions, executions, notifications, audit records, operational observations, knowledge documents/chunks, and LangGraph checkpoints.
+```bash
+cd backend && uv run python -m evaluation.runner --all
+```
 
-The local database uses a named Docker volume, so ordinary container recreation should not delete its data. Create and verify a backup before migrations, major changes, or database moves. Treat backups as sensitive and keep them out of the public repository. The local MLflow tracking database is generated evaluation data and is intentionally excluded from Git.
+## Limits
 
-## Security and limitations
+- This is a prototype. There are no logins: every decision is recorded under the sample organizer, Ananya Rao. Keep it on localhost.
+- The risk model is trained on made-up data. Treat its score as a hint. It never affects which plan is chosen.
+- Person detection was tried on sample images, not a live camera.
+- It is not an emergency or life-safety system.
 
-- The application should not be used to control real event operations without further access controls, operational validation, and failure testing.
-- Keep `.env`, API keys, database credentials, password hashes, and SQL backups out of version control.
-- Person detection was tested using a sample image; a live camera/video integration is not demonstrated by that test.
-- ML predictions and agent-generated plans provide decision support, not a substitute for operator judgment.
-
-## Documentation
-
-- [Architecture](docs/architecture.md)
+Built for GITAM TechFest 2026. [MIT License](LICENSE).
