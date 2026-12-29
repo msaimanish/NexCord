@@ -736,8 +736,8 @@ if __name__ == "__main__":
             "localhost:*",
             "127.0.0.1:*",
             "mcp-server:8001",
-            "185e-124-123-133-192.ngrok-free.app",
-            "185e-124-123-133-192.ngrok-free.app:*",
+            # Extra hosts, for a tunnel or a proxy: MCP_ALLOWED_HOSTS=a.example,b.example:443
+            *filter(None, os.getenv("MCP_ALLOWED_HOSTS", "").split(",")),
         ]
     )
 
