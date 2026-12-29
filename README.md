@@ -63,7 +63,7 @@ cp .env.example .env
 Set `POSTGRES_PASSWORD` in `.env`, then:
 
 ```bash
-docker compose up --build -d
+docker compose up --build -d --wait
 ```
 
 Open [localhost:3000](http://localhost:3000). The first start takes a few minutes: it creates the database, seeds a sample event and loads the guidance documents.
