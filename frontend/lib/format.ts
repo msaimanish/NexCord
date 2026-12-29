@@ -51,6 +51,7 @@ const ACTIONS: Record<string, string> = {
   "plan.proposed": "Plan proposed",
   "plan.approved": "Approved",
   "plan.rejected": "Rejected",
+  "plan.withdrawn": "Approval withdrawn",
   "plan.executed": "Carried out",
   "plan.failed": "A step failed",
   "plan.verified": "Checked and confirmed",

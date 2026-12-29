@@ -52,6 +52,7 @@ test("the outcome says fixed only when the check passed", () => {
   assert.equal(outcomeOf(result({ execution_result: ok, verification_result: { success: false }, recovery_result: ok }))?.title, "Undone");
   assert.equal(outcomeOf(result({ execution_result: { success: false }, recovery_result: { success: false, error: "x" } }))?.title, "Needs you now");
   assert.equal(outcomeOf(result({ execution_result: { success: false, error: "MCP down." } }))?.title, "Did not run");
+  assert.equal(outcomeOf(result({ execution_result: { success: false, started: true, error: "Lost." } }))?.title, "Not confirmed");
   assert.equal(outcomeOf(result({ execution_result: ok, verification_result: { success: false, error: "MCP down." } }))?.title, "Not verified");
   assert.equal(outcomeOf(result({ status: "REJECTED" }))?.title, "Rejected");
   assert.equal(outcomeOf(result({ status: "APPROVAL_FAILED", no_plan_reason: "Taken." }))?.tone, "bad");

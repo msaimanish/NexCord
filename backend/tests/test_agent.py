@@ -3,6 +3,7 @@
 import json
 from itertools import count
 
+import numpy as np
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import select
@@ -12,6 +13,7 @@ from backend.agent.mcp_client import NexCordMCPClient
 from backend.main import app
 from backend.mcp_server import mcp
 from backend.models import AuditLog, Equipment, Incident, Plan, Reservation
+from backend.services import knowledge_service
 
 ROBOTICS_FINAL = 3
 threads = count()
@@ -147,14 +149,31 @@ def test_it_works_without_gemini_or_the_risk_model():
     assert "The plan passed all 3 checks." in result["response"]
 
 
-def test_mcp_down_is_reported_not_hidden(monkeypatch, incident):
+def test_mcp_down_is_reported_not_hidden(db, monkeypatch, incident):
     waiting = run("Projector failure")
     monkeypatch.setattr(NexCordMCPClient, "target", "http://127.0.0.1:9/mcp")
     done = decide(waiting, True)
     assert done["execution_result"]["success"] is False
     assert "could not be reached" in done["execution_result"]["error"]
+    assert done["execution_result"]["started"] is False
     assert done["verification_result"] is None
     assert incident("EQUIPMENT_FAILURE").status == "OPEN"
+    assert db.get(Plan, done["selected_plan"]["plan_id"]).status == "SUPERSEDED"
+
+
+def test_losing_contact_after_the_plan_ran_is_not_called_unchanged(db, monkeypatch):
+    waiting = run("Projector failure")
+    real = NexCordMCPClient.call
+
+    def runs_then_drops(self, tool, arguments):
+        real(self, tool, arguments)
+        return {"success": False, "unreachable": True, "error": "The MCP server could not be reached."}
+
+    monkeypatch.setattr(NexCordMCPClient, "call", runs_then_drops)
+    done = decide(waiting, True)
+    assert done["execution_result"]["started"] is True
+    assert "already started" in done["execution_result"]["error"]
+    assert db.get(Plan, done["selected_plan"]["plan_id"]).status == "EXECUTED"
 
 
 def test_streaming_reports_every_step_then_the_result():
@@ -209,3 +228,18 @@ def test_intent(text, expected):
 
 def test_incident_dates_survive(db):
     assert all(i.detected_at for i in db.scalars(select(Incident)))
+
+
+def test_guidance_reaches_the_answer(db, monkeypatch):
+    class FakeModel:
+        def encode(self, texts, **_):
+            one = np.ones(384) / np.sqrt(384)
+            return one if isinstance(texts, str) else np.stack([one] * len(texts))
+
+    monkeypatch.setattr(knowledge_service, "get_embedding_model", FakeModel)
+    document = knowledge_service.PROJECT_ROOT / "data" / "knowledge" / "venue_rules.md"
+    first = knowledge_service.ingest_document(db, document).id
+    assert knowledge_service.ingest_document(db, document).id == first, "loading again must not duplicate"
+
+    context = run("The room is double booked")["retrieved_context"]
+    assert {item["document_name"] for item in context} == {"venue_rules.md"}

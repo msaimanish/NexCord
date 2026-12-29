@@ -193,3 +193,17 @@ def test_the_audit_log_tells_the_whole_story(db, incident):
         "incident.resolved",
     ]
     assert (rows[1].actor_type, rows[1].actor_id) == ("HUMAN", ORGANIZER)
+
+
+def test_an_approval_that_never_ran_cannot_run_later(db, incident):
+    """The executor was down. By the time someone asks again, that approval is out of date."""
+    target = incident("EQUIPMENT_FAILURE")
+    stale = service.generate_candidate_plans(db, target.id)[0]
+    service.simulate_plan(db, stale.id)
+    service.approve_plan(db, stale.id, 1)
+
+    fresh = service.generate_candidate_plans(db, target.id)[0]
+    assert fresh.id != stale.id
+    execution, error = service.commit_plan(db, stale.id)
+    assert execution is None
+    assert "SUPERSEDED" in error

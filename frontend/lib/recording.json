@@ -1,5 +1,5 @@
 {
- "recorded_at": "2026-12-29T10:42:59.064027+00:00",
+ "recorded_at": "2026-12-29T10:48:13.249230+00:00",
  "operator": "Ananya Rao",
  "incidents": [
   {
@@ -19,7 +19,7 @@
     "cancellation_reason": "Staffing shortage",
     "notice_hours": 4
    },
-   "detected_at": "2026-12-29T16:12:40.952525+05:30",
+   "detected_at": "2026-12-29T16:17:48.053804+05:30",
    "resolved_at": null
   },
   {
@@ -38,7 +38,7 @@
    "extra_data": {
     "conflicting_event": "AI Workshop"
    },
-   "detected_at": "2026-12-29T16:12:40.952525+05:30",
+   "detected_at": "2026-12-29T16:17:48.053804+05:30",
    "resolved_at": null
   },
   {
@@ -58,7 +58,7 @@
     "device": "Projector",
     "observed_status": "OFFLINE"
    },
-   "detected_at": "2026-12-29T16:12:40.952525+05:30",
+   "detected_at": "2026-12-29T16:17:48.053804+05:30",
    "resolved_at": null
   },
   {
@@ -78,7 +78,7 @@
     "replacement_required": true,
     "expertise": "Robotics"
    },
-   "detected_at": "2026-12-29T16:12:40.952525+05:30",
+   "detected_at": "2026-12-29T16:17:48.053804+05:30",
    "resolved_at": null
   },
   {
@@ -99,7 +99,7 @@
     "room_capacity": 60,
     "confidence": 0.94
    },
-   "detected_at": "2026-12-29T16:12:40.952525+05:30",
+   "detected_at": "2026-12-29T16:17:48.053804+05:30",
    "resolved_at": null
   }
  ],
@@ -181,55 +181,55 @@
       "node": "observe",
       "ok": true,
       "summary": "Opening Ceremony: 1 open incident",
-      "ms": 6
+      "ms": 42
      },
      {
       "node": "detect",
       "ok": true,
       "summary": "Catering vendor cancelled",
-      "ms": 0
+      "ms": 2
      },
      {
       "node": "predict",
       "ok": true,
       "summary": "Escalation risk 96%",
-      "ms": 34
+      "ms": 87
      },
      {
       "node": "retrieve",
       "ok": true,
-      "summary": "No matching guidance",
-      "ms": 1
+      "summary": "Read equipment guidelines, event sop, vendor policies",
+      "ms": 21
      },
      {
       "node": "analyze_impact",
       "ok": true,
       "summary": "Incident reports cancellation of an assigned vendor.",
-      "ms": 3
+      "ms": 13
      },
      {
       "node": "generate_plans",
       "ok": true,
       "summary": "1 possible plan",
-      "ms": 11
+      "ms": 46
      },
      {
       "node": "simulate",
       "ok": true,
       "summary": "1 of 1 passed every check",
-      "ms": 6
+      "ms": 32
      },
      {
       "node": "select_plan",
       "ok": true,
       "summary": "Replace Campus Caterers with Spice Route Catering",
-      "ms": 0
+      "ms": 1
      },
      {
       "node": "reason",
       "ok": true,
       "summary": "Explained from the plan",
-      "ms": 1
+      "ms": 5
      }
     ],
     "result": {
@@ -386,7 +386,38 @@
        "summary": "Campus Caterers cancelled the opening-day catering assignment."
       }
      ],
-     "retrieved_context": []
+     "retrieved_context": [
+      {
+       "chunk_id": 5,
+       "document_id": 5,
+       "document_name": "vendor_policies.md",
+       "source": "data/knowledge/vendor_policies.md",
+       "chunk_index": 0,
+       "content": "# Vendor Policies\n\n## Vendor Availability\n\nA vendor must have ACTIVE status before being assigned to an event.\n\nA vendor is unavailable when it has an overlapping active event assignment.\n\n## Vendor Cancellation\n\nWhen an assigned vendor cancels, NexCord should:\n\n1. identify the affected event\n2. determine the operational impact\n3. identify replacement options\n4. compare cost and delay\n5. obtain human approval before executing the selected response\n\n## Audio Visual Vendors\n\nAudio visual vendors should be checked before events that depend on projectors, displays, or PA equipment.\n\nA vendor marked ACTIVE is not automatically available for every event; schedule overlap must also be checked.",
+       "distance": 0.4946716132955773,
+       "similarity": 0.5053283867044227
+      },
+      {
+       "chunk_id": 2,
+       "document_id": 2,
+       "document_name": "equipment_guidelines.md",
+       "source": "data/knowledge/equipment_guidelines.md",
+       "chunk_index": 0,
+       "content": "# Equipment Guidelines\n\n## Equipment Availability\n\nEquipment should be considered available only when:\n\n- equipment status is AVAILABLE\n- sufficient quantity exists for the requested assignment\n- the equipment is not known to be failed or offline\n\n## Equipment Failure\n\nEquipment reported as OFFLINE must not be relied upon for an event until its operational status has been verified.\n\n## Projectors\n\nEvents using visual presentations should have access to a working projector.\n\nA failed primary projector should trigger an investigation of available replacement equipment or alternative operational plans.\n\n## Robotics Equipment\n\nRobotics events may require multiple robotics kits.\n\nThe required quantity should be checked against currently available inventory before committing an equipment assignment.",
+       "distance": 0.6951817870140076,
+       "similarity": 0.30481821298599243
+      },
+      {
+       "chunk_id": 3,
+       "document_id": 3,
+       "document_name": "event_sop.md",
+       "source": "data/knowledge/event_sop.md",
+       "chunk_index": 0,
+       "content": "# Event Standard Operating Procedure\n\n## Before an Event\n\nVerify:\n\n1. Room assignment\n2. Room capacity\n3. Assigned staff\n4. Assigned vendors\n5. Required equipment\n6. Known incidents\n\n## Operational Conflicts\n\nA double-booked room must not be used until the conflict is resolved.\n\nA replacement room must satisfy the event's capacity and scheduling requirements.\n\n## Incident Handling\n\nEvery incident should be:\n\n1. detected\n2. analyzed\n3. assigned an impact\n4. given one or more candidate response plans\n5. simulated before execution\n6. approved by an authorized human\n7. executed\n8. verified\n\n## Human Approval\n\nOperational changes must not be executed solely because an automated system proposed them.\n\nAn authorized human must explicitly approve the selected plan before execution.",
+       "distance": 0.8231960184334521,
+       "similarity": 0.17680398156654786
+      }
+     ]
     },
     "audit": [
      {
@@ -399,7 +430,7 @@
       "summary": "Replace Campus Caterers with Spice Route Catering",
       "plan_id": 1,
       "execution_id": null,
-      "created_at": "2026-12-29 16:12:56.775717+05:30"
+      "created_at": "2026-12-29 16:18:01.100734+05:30"
      }
     ]
    },
@@ -410,19 +441,19 @@
        "node": "approval",
        "ok": true,
        "summary": "Approved",
-       "ms": 4
+       "ms": 16
       },
       {
        "node": "execute",
        "ok": true,
        "summary": "1 step carried out",
-       "ms": 43
+       "ms": 1112
       },
       {
        "node": "verify",
        "ok": true,
        "summary": "3 of 3 checks passed",
-       "ms": 11
+       "ms": 47
       }
      ],
      "result": {
@@ -528,9 +559,9 @@
          ]
         },
         "error_message": null,
-        "started_at": "2026-12-29T16:12:56.923352+05:30",
-        "completed_at": "2026-12-29T16:12:56.928912+05:30",
-        "created_at": "2026-12-29T16:12:56.922975+05:30"
+        "started_at": "2026-12-29T16:18:02.825167+05:30",
+        "completed_at": "2026-12-29T16:18:02.850076+05:30",
+        "created_at": "2026-12-29T16:18:02.821610+05:30"
        }
       },
       "verification_result": {
@@ -602,9 +633,9 @@
          }
         },
         "error_message": null,
-        "started_at": "2026-12-29T16:12:56.923352+05:30",
-        "completed_at": "2026-12-29T16:12:56.928912+05:30",
-        "created_at": "2026-12-29T16:12:56.922975+05:30"
+        "started_at": "2026-12-29T16:18:02.825167+05:30",
+        "completed_at": "2026-12-29T16:18:02.850076+05:30",
+        "created_at": "2026-12-29T16:18:02.821610+05:30"
        }
       },
       "recovery_result": null,
@@ -685,7 +716,38 @@
         "summary": "Campus Caterers cancelled the opening-day catering assignment."
        }
       ],
-      "retrieved_context": []
+      "retrieved_context": [
+       {
+        "chunk_id": 5,
+        "document_id": 5,
+        "document_name": "vendor_policies.md",
+        "source": "data/knowledge/vendor_policies.md",
+        "chunk_index": 0,
+        "content": "# Vendor Policies\n\n## Vendor Availability\n\nA vendor must have ACTIVE status before being assigned to an event.\n\nA vendor is unavailable when it has an overlapping active event assignment.\n\n## Vendor Cancellation\n\nWhen an assigned vendor cancels, NexCord should:\n\n1. identify the affected event\n2. determine the operational impact\n3. identify replacement options\n4. compare cost and delay\n5. obtain human approval before executing the selected response\n\n## Audio Visual Vendors\n\nAudio visual vendors should be checked before events that depend on projectors, displays, or PA equipment.\n\nA vendor marked ACTIVE is not automatically available for every event; schedule overlap must also be checked.",
+        "distance": 0.4946716132955773,
+        "similarity": 0.5053283867044227
+       },
+       {
+        "chunk_id": 2,
+        "document_id": 2,
+        "document_name": "equipment_guidelines.md",
+        "source": "data/knowledge/equipment_guidelines.md",
+        "chunk_index": 0,
+        "content": "# Equipment Guidelines\n\n## Equipment Availability\n\nEquipment should be considered available only when:\n\n- equipment status is AVAILABLE\n- sufficient quantity exists for the requested assignment\n- the equipment is not known to be failed or offline\n\n## Equipment Failure\n\nEquipment reported as OFFLINE must not be relied upon for an event until its operational status has been verified.\n\n## Projectors\n\nEvents using visual presentations should have access to a working projector.\n\nA failed primary projector should trigger an investigation of available replacement equipment or alternative operational plans.\n\n## Robotics Equipment\n\nRobotics events may require multiple robotics kits.\n\nThe required quantity should be checked against currently available inventory before committing an equipment assignment.",
+        "distance": 0.6951817870140076,
+        "similarity": 0.30481821298599243
+       },
+       {
+        "chunk_id": 3,
+        "document_id": 3,
+        "document_name": "event_sop.md",
+        "source": "data/knowledge/event_sop.md",
+        "chunk_index": 0,
+        "content": "# Event Standard Operating Procedure\n\n## Before an Event\n\nVerify:\n\n1. Room assignment\n2. Room capacity\n3. Assigned staff\n4. Assigned vendors\n5. Required equipment\n6. Known incidents\n\n## Operational Conflicts\n\nA double-booked room must not be used until the conflict is resolved.\n\nA replacement room must satisfy the event's capacity and scheduling requirements.\n\n## Incident Handling\n\nEvery incident should be:\n\n1. detected\n2. analyzed\n3. assigned an impact\n4. given one or more candidate response plans\n5. simulated before execution\n6. approved by an authorized human\n7. executed\n8. verified\n\n## Human Approval\n\nOperational changes must not be executed solely because an automated system proposed them.\n\nAn authorized human must explicitly approve the selected plan before execution.",
+        "distance": 0.8231960184334521,
+        "similarity": 0.17680398156654786
+       }
+      ]
      },
      "audit": [
       {
@@ -698,7 +760,7 @@
        "summary": "Replace Campus Caterers with Spice Route Catering",
        "plan_id": 1,
        "execution_id": null,
-       "created_at": "2026-12-29 16:12:56.888922+05:30"
+       "created_at": "2026-12-29 16:18:01.757548+05:30"
       },
       {
        "id": 3,
@@ -710,7 +772,7 @@
        "summary": "Replace Campus Caterers with Spice Route Catering",
        "plan_id": 1,
        "execution_id": 1,
-       "created_at": "2026-12-29 16:12:56.928577+05:30"
+       "created_at": "2026-12-29 16:18:02.848477+05:30"
       },
       {
        "id": 4,
@@ -722,7 +784,7 @@
        "summary": "Replace Campus Caterers with Spice Route Catering",
        "plan_id": 1,
        "execution_id": 1,
-       "created_at": "2026-12-29 16:12:56.936491+05:30"
+       "created_at": "2026-12-29 16:18:02.884333+05:30"
       },
       {
        "id": 5,
@@ -734,7 +796,7 @@
        "summary": "Catering vendor cancelled",
        "plan_id": 1,
        "execution_id": null,
-       "created_at": "2026-12-29 16:12:56.936491+05:30"
+       "created_at": "2026-12-29 16:18:02.884333+05:30"
       }
      ],
      "resolved": [
@@ -747,7 +809,7 @@
        "node": "approval",
        "ok": false,
        "summary": "Rejected",
-       "ms": 4
+       "ms": 18
       }
      ],
      "result": {
@@ -904,7 +966,38 @@
         "summary": "Campus Caterers cancelled the opening-day catering assignment."
        }
       ],
-      "retrieved_context": []
+      "retrieved_context": [
+       {
+        "chunk_id": 5,
+        "document_id": 5,
+        "document_name": "vendor_policies.md",
+        "source": "data/knowledge/vendor_policies.md",
+        "chunk_index": 0,
+        "content": "# Vendor Policies\n\n## Vendor Availability\n\nA vendor must have ACTIVE status before being assigned to an event.\n\nA vendor is unavailable when it has an overlapping active event assignment.\n\n## Vendor Cancellation\n\nWhen an assigned vendor cancels, NexCord should:\n\n1. identify the affected event\n2. determine the operational impact\n3. identify replacement options\n4. compare cost and delay\n5. obtain human approval before executing the selected response\n\n## Audio Visual Vendors\n\nAudio visual vendors should be checked before events that depend on projectors, displays, or PA equipment.\n\nA vendor marked ACTIVE is not automatically available for every event; schedule overlap must also be checked.",
+        "distance": 0.4946716132955773,
+        "similarity": 0.5053283867044227
+       },
+       {
+        "chunk_id": 2,
+        "document_id": 2,
+        "document_name": "equipment_guidelines.md",
+        "source": "data/knowledge/equipment_guidelines.md",
+        "chunk_index": 0,
+        "content": "# Equipment Guidelines\n\n## Equipment Availability\n\nEquipment should be considered available only when:\n\n- equipment status is AVAILABLE\n- sufficient quantity exists for the requested assignment\n- the equipment is not known to be failed or offline\n\n## Equipment Failure\n\nEquipment reported as OFFLINE must not be relied upon for an event until its operational status has been verified.\n\n## Projectors\n\nEvents using visual presentations should have access to a working projector.\n\nA failed primary projector should trigger an investigation of available replacement equipment or alternative operational plans.\n\n## Robotics Equipment\n\nRobotics events may require multiple robotics kits.\n\nThe required quantity should be checked against currently available inventory before committing an equipment assignment.",
+        "distance": 0.6951817870140076,
+        "similarity": 0.30481821298599243
+       },
+       {
+        "chunk_id": 3,
+        "document_id": 3,
+        "document_name": "event_sop.md",
+        "source": "data/knowledge/event_sop.md",
+        "chunk_index": 0,
+        "content": "# Event Standard Operating Procedure\n\n## Before an Event\n\nVerify:\n\n1. Room assignment\n2. Room capacity\n3. Assigned staff\n4. Assigned vendors\n5. Required equipment\n6. Known incidents\n\n## Operational Conflicts\n\nA double-booked room must not be used until the conflict is resolved.\n\nA replacement room must satisfy the event's capacity and scheduling requirements.\n\n## Incident Handling\n\nEvery incident should be:\n\n1. detected\n2. analyzed\n3. assigned an impact\n4. given one or more candidate response plans\n5. simulated before execution\n6. approved by an authorized human\n7. executed\n8. verified\n\n## Human Approval\n\nOperational changes must not be executed solely because an automated system proposed them.\n\nAn authorized human must explicitly approve the selected plan before execution.",
+        "distance": 0.8231960184334521,
+        "similarity": 0.17680398156654786
+       }
+      ]
      },
      "audit": [
       {
@@ -917,7 +1010,7 @@
        "summary": "Replace Campus Caterers with Spice Route Catering",
        "plan_id": 1,
        "execution_id": null,
-       "created_at": "2026-12-29 16:12:57.036640+05:30"
+       "created_at": "2026-12-29 16:18:03.763790+05:30"
       }
      ],
      "resolved": []
@@ -932,25 +1025,25 @@
        "node": "approval",
        "ok": true,
        "summary": "Approved",
-       "ms": 3
+       "ms": 10
       },
       {
        "node": "execute",
        "ok": true,
        "summary": "1 step carried out",
-       "ms": 7
+       "ms": 28
       },
       {
        "node": "verify",
        "ok": false,
        "summary": "2 of 3 checks passed",
-       "ms": 8
+       "ms": 26
       },
       {
        "node": "recover",
        "ok": true,
        "summary": "Every change undone",
-       "ms": 8
+       "ms": 99
       }
      ],
      "result": {
@@ -1056,9 +1149,9 @@
          ]
         },
         "error_message": null,
-        "started_at": "2026-12-29T16:12:57.126458+05:30",
-        "completed_at": "2026-12-29T16:12:57.129394+05:30",
-        "created_at": "2026-12-29T16:12:57.126120+05:30"
+        "started_at": "2026-12-29T16:18:04.572554+05:30",
+        "completed_at": "2026-12-29T16:18:04.583133+05:30",
+        "created_at": "2026-12-29T16:18:04.571677+05:30"
        }
       },
       "verification_result": {
@@ -1130,9 +1223,9 @@
          }
         },
         "error_message": null,
-        "started_at": "2026-12-29T16:12:57.126458+05:30",
-        "completed_at": "2026-12-29T16:12:57.129394+05:30",
-        "created_at": "2026-12-29T16:12:57.126120+05:30"
+        "started_at": "2026-12-29T16:18:04.572554+05:30",
+        "completed_at": "2026-12-29T16:18:04.583133+05:30",
+        "created_at": "2026-12-29T16:18:04.571677+05:30"
        }
       },
       "recovery_result": {
@@ -1158,9 +1251,9 @@
          ]
         },
         "error_message": null,
-        "started_at": "2026-12-29T16:12:57.141759+05:30",
-        "completed_at": "2026-12-29T16:12:57.143233+05:30",
-        "created_at": "2026-12-29T16:12:57.141078+05:30"
+        "started_at": "2026-12-29T16:18:04.634241+05:30",
+        "completed_at": "2026-12-29T16:18:04.639263+05:30",
+        "created_at": "2026-12-29T16:18:04.632195+05:30"
        }
       },
       "approval_status": "APPROVED",
@@ -1240,7 +1333,38 @@
         "summary": "Campus Caterers cancelled the opening-day catering assignment."
        }
       ],
-      "retrieved_context": []
+      "retrieved_context": [
+       {
+        "chunk_id": 5,
+        "document_id": 5,
+        "document_name": "vendor_policies.md",
+        "source": "data/knowledge/vendor_policies.md",
+        "chunk_index": 0,
+        "content": "# Vendor Policies\n\n## Vendor Availability\n\nA vendor must have ACTIVE status before being assigned to an event.\n\nA vendor is unavailable when it has an overlapping active event assignment.\n\n## Vendor Cancellation\n\nWhen an assigned vendor cancels, NexCord should:\n\n1. identify the affected event\n2. determine the operational impact\n3. identify replacement options\n4. compare cost and delay\n5. obtain human approval before executing the selected response\n\n## Audio Visual Vendors\n\nAudio visual vendors should be checked before events that depend on projectors, displays, or PA equipment.\n\nA vendor marked ACTIVE is not automatically available for every event; schedule overlap must also be checked.",
+        "distance": 0.4946716132955773,
+        "similarity": 0.5053283867044227
+       },
+       {
+        "chunk_id": 2,
+        "document_id": 2,
+        "document_name": "equipment_guidelines.md",
+        "source": "data/knowledge/equipment_guidelines.md",
+        "chunk_index": 0,
+        "content": "# Equipment Guidelines\n\n## Equipment Availability\n\nEquipment should be considered available only when:\n\n- equipment status is AVAILABLE\n- sufficient quantity exists for the requested assignment\n- the equipment is not known to be failed or offline\n\n## Equipment Failure\n\nEquipment reported as OFFLINE must not be relied upon for an event until its operational status has been verified.\n\n## Projectors\n\nEvents using visual presentations should have access to a working projector.\n\nA failed primary projector should trigger an investigation of available replacement equipment or alternative operational plans.\n\n## Robotics Equipment\n\nRobotics events may require multiple robotics kits.\n\nThe required quantity should be checked against currently available inventory before committing an equipment assignment.",
+        "distance": 0.6951817870140076,
+        "similarity": 0.30481821298599243
+       },
+       {
+        "chunk_id": 3,
+        "document_id": 3,
+        "document_name": "event_sop.md",
+        "source": "data/knowledge/event_sop.md",
+        "chunk_index": 0,
+        "content": "# Event Standard Operating Procedure\n\n## Before an Event\n\nVerify:\n\n1. Room assignment\n2. Room capacity\n3. Assigned staff\n4. Assigned vendors\n5. Required equipment\n6. Known incidents\n\n## Operational Conflicts\n\nA double-booked room must not be used until the conflict is resolved.\n\nA replacement room must satisfy the event's capacity and scheduling requirements.\n\n## Incident Handling\n\nEvery incident should be:\n\n1. detected\n2. analyzed\n3. assigned an impact\n4. given one or more candidate response plans\n5. simulated before execution\n6. approved by an authorized human\n7. executed\n8. verified\n\n## Human Approval\n\nOperational changes must not be executed solely because an automated system proposed them.\n\nAn authorized human must explicitly approve the selected plan before execution.",
+        "distance": 0.8231960184334521,
+        "similarity": 0.17680398156654786
+       }
+      ]
      },
      "audit": [
       {
@@ -1253,7 +1377,7 @@
        "summary": "Replace Campus Caterers with Spice Route Catering",
        "plan_id": 1,
        "execution_id": null,
-       "created_at": "2026-12-29 16:12:57.123203+05:30"
+       "created_at": "2026-12-29 16:18:04.556918+05:30"
       },
       {
        "id": 3,
@@ -1265,7 +1389,7 @@
        "summary": "Replace Campus Caterers with Spice Route Catering",
        "plan_id": 1,
        "execution_id": 1,
-       "created_at": "2026-12-29 16:12:57.129099+05:30"
+       "created_at": "2026-12-29 16:18:04.581700+05:30"
       },
       {
        "id": 4,
@@ -1277,7 +1401,7 @@
        "summary": "Spice Route Catering is suspended.",
        "plan_id": 1,
        "execution_id": 1,
-       "created_at": "2026-12-29 16:12:57.134705+05:30"
+       "created_at": "2026-12-29 16:18:04.601972+05:30"
       },
       {
        "id": 5,
@@ -1289,7 +1413,7 @@
        "summary": "Undid: Replace Campus Caterers with Spice Route Catering",
        "plan_id": 1,
        "execution_id": 2,
-       "created_at": "2026-12-29 16:12:57.141078+05:30"
+       "created_at": "2026-12-29 16:18:04.632195+05:30"
       }
      ],
      "resolved": []
@@ -1304,55 +1428,55 @@
       "node": "observe",
       "ok": true,
       "summary": "Robotics Final: 4 open incidents",
-      "ms": 5
+      "ms": 9
      },
      {
       "node": "detect",
       "ok": true,
       "summary": "Room C-204 is double booked",
-      "ms": 0
+      "ms": 1
      },
      {
       "node": "predict",
       "ok": true,
       "summary": "Escalation risk 61%",
-      "ms": 28
+      "ms": 77
      },
      {
       "node": "retrieve",
       "ok": true,
-      "summary": "No matching guidance",
-      "ms": 1
+      "summary": "Read emergency procedures, event sop, venue rules",
+      "ms": 136
      },
      {
       "node": "analyze_impact",
       "ok": true,
       "summary": "Incident affects room C-204 with capacity 60.",
-      "ms": 4
+      "ms": 78
      },
      {
       "node": "generate_plans",
       "ok": true,
       "summary": "2 possible plans",
-      "ms": 10
+      "ms": 290
      },
      {
       "node": "simulate",
       "ok": true,
       "summary": "2 of 2 passed every check",
-      "ms": 10
+      "ms": 52
      },
      {
       "node": "select_plan",
       "ok": true,
       "summary": "Move Robotics Final from C-204 to C-301",
-      "ms": 0
+      "ms": 1
      },
      {
       "node": "reason",
       "ok": true,
       "summary": "Explained from the plan",
-      "ms": 1
+      "ms": 4
      }
     ],
     "result": {
@@ -1651,7 +1775,38 @@
        "summary": "The Robotics Final overlaps with the AI Workshop reservation."
       }
      ],
-     "retrieved_context": []
+     "retrieved_context": [
+      {
+       "chunk_id": 6,
+       "document_id": 6,
+       "document_name": "venue_rules.md",
+       "source": "data/knowledge/venue_rules.md",
+       "chunk_index": 0,
+       "content": "# Venue Rules\n\n## Room Capacity\n\nA room must not be used when expected occupancy exceeds its rated capacity.\n\nThe expected occupancy for an event is the larger of the planned attendance and a reliable observed occupancy signal.\n\nIf observed occupancy exceeds room capacity, the event should be relocated to a suitable room before the event continues.\n\n## Room Assignment\n\nA room is suitable only when:\n\n- the room status is AVAILABLE\n- room capacity meets the required occupancy\n- no active reservation overlaps the requested event interval\n\n## GITAM Hyderabad Campus\n\nThe primary event venue is the GITAM Hyderabad Campus.\n\nKnown rooms:\n\n- Main Auditorium \u2014 capacity 500\n- C-204 \u2014 capacity 60\n- C-301 \u2014 capacity 120\n- AI Lab \u2014 capacity 40\n- Seminar Hall \u2014 capacity 80",
+       "distance": 0.43133459722973055,
+       "similarity": 0.5686654027702694
+      },
+      {
+       "chunk_id": 3,
+       "document_id": 3,
+       "document_name": "event_sop.md",
+       "source": "data/knowledge/event_sop.md",
+       "chunk_index": 0,
+       "content": "# Event Standard Operating Procedure\n\n## Before an Event\n\nVerify:\n\n1. Room assignment\n2. Room capacity\n3. Assigned staff\n4. Assigned vendors\n5. Required equipment\n6. Known incidents\n\n## Operational Conflicts\n\nA double-booked room must not be used until the conflict is resolved.\n\nA replacement room must satisfy the event's capacity and scheduling requirements.\n\n## Incident Handling\n\nEvery incident should be:\n\n1. detected\n2. analyzed\n3. assigned an impact\n4. given one or more candidate response plans\n5. simulated before execution\n6. approved by an authorized human\n7. executed\n8. verified\n\n## Human Approval\n\nOperational changes must not be executed solely because an automated system proposed them.\n\nAn authorized human must explicitly approve the selected plan before execution.",
+       "distance": 0.5660079846975791,
+       "similarity": 0.43399201530242093
+      },
+      {
+       "chunk_id": 1,
+       "document_id": 1,
+       "document_name": "emergency_procedures.md",
+       "source": "data/knowledge/emergency_procedures.md",
+       "chunk_index": 0,
+       "content": "# Emergency Procedures\n\n## Immediate Safety\n\nSafety-related incidents take priority over schedule and cost optimization.\n\nWhen an operational condition creates an immediate safety risk, do not continue normal execution until the condition is assessed.\n\n## Crowding\n\nWhen observed occupancy exceeds room capacity:\n\n1. confirm the occupancy signal\n2. identify rooms with sufficient capacity\n3. check schedule conflicts\n4. propose relocation or crowd-management actions\n5. obtain human approval before changing the event plan\n\n## Escalation\n\nHigh-severity incidents should receive priority over lower-severity operational issues.\n\nWhen several incidents affect the same event, consider their combined operational impact rather than treating each incident independently.",
+       "distance": 0.6119712110766392,
+       "similarity": 0.3880287889233608
+      }
+     ]
     },
     "audit": [
      {
@@ -1664,7 +1819,7 @@
       "summary": "Move Robotics Final from C-204 to C-301",
       "plan_id": 1,
       "execution_id": null,
-      "created_at": "2026-12-29 16:12:57.216296+05:30"
+      "created_at": "2026-12-29 16:18:05.267024+05:30"
      },
      {
       "id": 2,
@@ -1676,7 +1831,7 @@
       "summary": "Move Robotics Final from C-204 to Main Auditorium",
       "plan_id": 2,
       "execution_id": null,
-      "created_at": "2026-12-29 16:12:57.216296+05:30"
+      "created_at": "2026-12-29 16:18:05.267024+05:30"
      }
     ]
    },
@@ -1687,19 +1842,19 @@
        "node": "approval",
        "ok": true,
        "summary": "Approved",
-       "ms": 3
+       "ms": 18
       },
       {
        "node": "execute",
        "ok": true,
        "summary": "2 steps carried out",
-       "ms": 10
+       "ms": 55
       },
       {
        "node": "verify",
        "ok": true,
        "summary": "3 of 3 checks passed",
-       "ms": 11
+       "ms": 63
       }
      ],
      "result": {
@@ -1843,9 +1998,9 @@
          ]
         },
         "error_message": null,
-        "started_at": "2026-12-29T16:12:57.339902+05:30",
-        "completed_at": "2026-12-29T16:12:57.345529+05:30",
-        "created_at": "2026-12-29T16:12:57.339599+05:30"
+        "started_at": "2026-12-29T16:18:06.712859+05:30",
+        "completed_at": "2026-12-29T16:18:06.746316+05:30",
+        "created_at": "2026-12-29T16:18:06.711485+05:30"
        }
       },
       "verification_result": {
@@ -1941,9 +2096,9 @@
          }
         },
         "error_message": null,
-        "started_at": "2026-12-29T16:12:57.339902+05:30",
-        "completed_at": "2026-12-29T16:12:57.345529+05:30",
-        "created_at": "2026-12-29T16:12:57.339599+05:30"
+        "started_at": "2026-12-29T16:18:06.712859+05:30",
+        "completed_at": "2026-12-29T16:18:06.746316+05:30",
+        "created_at": "2026-12-29T16:18:06.711485+05:30"
        }
       },
       "recovery_result": null,
@@ -2140,7 +2295,38 @@
         "summary": "The Robotics Final overlaps with the AI Workshop reservation."
        }
       ],
-      "retrieved_context": []
+      "retrieved_context": [
+       {
+        "chunk_id": 6,
+        "document_id": 6,
+        "document_name": "venue_rules.md",
+        "source": "data/knowledge/venue_rules.md",
+        "chunk_index": 0,
+        "content": "# Venue Rules\n\n## Room Capacity\n\nA room must not be used when expected occupancy exceeds its rated capacity.\n\nThe expected occupancy for an event is the larger of the planned attendance and a reliable observed occupancy signal.\n\nIf observed occupancy exceeds room capacity, the event should be relocated to a suitable room before the event continues.\n\n## Room Assignment\n\nA room is suitable only when:\n\n- the room status is AVAILABLE\n- room capacity meets the required occupancy\n- no active reservation overlaps the requested event interval\n\n## GITAM Hyderabad Campus\n\nThe primary event venue is the GITAM Hyderabad Campus.\n\nKnown rooms:\n\n- Main Auditorium \u2014 capacity 500\n- C-204 \u2014 capacity 60\n- C-301 \u2014 capacity 120\n- AI Lab \u2014 capacity 40\n- Seminar Hall \u2014 capacity 80",
+        "distance": 0.43133459722973055,
+        "similarity": 0.5686654027702694
+       },
+       {
+        "chunk_id": 3,
+        "document_id": 3,
+        "document_name": "event_sop.md",
+        "source": "data/knowledge/event_sop.md",
+        "chunk_index": 0,
+        "content": "# Event Standard Operating Procedure\n\n## Before an Event\n\nVerify:\n\n1. Room assignment\n2. Room capacity\n3. Assigned staff\n4. Assigned vendors\n5. Required equipment\n6. Known incidents\n\n## Operational Conflicts\n\nA double-booked room must not be used until the conflict is resolved.\n\nA replacement room must satisfy the event's capacity and scheduling requirements.\n\n## Incident Handling\n\nEvery incident should be:\n\n1. detected\n2. analyzed\n3. assigned an impact\n4. given one or more candidate response plans\n5. simulated before execution\n6. approved by an authorized human\n7. executed\n8. verified\n\n## Human Approval\n\nOperational changes must not be executed solely because an automated system proposed them.\n\nAn authorized human must explicitly approve the selected plan before execution.",
+        "distance": 0.5660079846975791,
+        "similarity": 0.43399201530242093
+       },
+       {
+        "chunk_id": 1,
+        "document_id": 1,
+        "document_name": "emergency_procedures.md",
+        "source": "data/knowledge/emergency_procedures.md",
+        "chunk_index": 0,
+        "content": "# Emergency Procedures\n\n## Immediate Safety\n\nSafety-related incidents take priority over schedule and cost optimization.\n\nWhen an operational condition creates an immediate safety risk, do not continue normal execution until the condition is assessed.\n\n## Crowding\n\nWhen observed occupancy exceeds room capacity:\n\n1. confirm the occupancy signal\n2. identify rooms with sufficient capacity\n3. check schedule conflicts\n4. propose relocation or crowd-management actions\n5. obtain human approval before changing the event plan\n\n## Escalation\n\nHigh-severity incidents should receive priority over lower-severity operational issues.\n\nWhen several incidents affect the same event, consider their combined operational impact rather than treating each incident independently.",
+        "distance": 0.6119712110766392,
+        "similarity": 0.3880287889233608
+       }
+      ]
      },
      "audit": [
       {
@@ -2153,7 +2339,7 @@
        "summary": "Move Robotics Final from C-204 to C-301",
        "plan_id": 1,
        "execution_id": null,
-       "created_at": "2026-12-29 16:12:57.336426+05:30"
+       "created_at": "2026-12-29 16:18:06.690237+05:30"
       },
       {
        "id": 4,
@@ -2165,7 +2351,7 @@
        "summary": "Move Robotics Final from C-204 to C-301",
        "plan_id": 1,
        "execution_id": 1,
-       "created_at": "2026-12-29 16:12:57.345068+05:30"
+       "created_at": "2026-12-29 16:18:06.745032+05:30"
       },
       {
        "id": 5,
@@ -2177,7 +2363,7 @@
        "summary": "Move Robotics Final from C-204 to C-301",
        "plan_id": 1,
        "execution_id": 1,
-       "created_at": "2026-12-29 16:12:57.350115+05:30"
+       "created_at": "2026-12-29 16:18:06.766500+05:30"
       },
       {
        "id": 6,
@@ -2189,7 +2375,7 @@
        "summary": "Room C-204 is double booked",
        "plan_id": 1,
        "execution_id": null,
-       "created_at": "2026-12-29 16:12:57.350115+05:30"
+       "created_at": "2026-12-29 16:18:06.766500+05:30"
       },
       {
        "id": 7,
@@ -2201,7 +2387,7 @@
        "summary": "C-204 exceeds expected occupancy: settled by Move Robotics Final from C-204 to C-301",
        "plan_id": 1,
        "execution_id": null,
-       "created_at": "2026-12-29 16:12:57.350115+05:30"
+       "created_at": "2026-12-29 16:18:06.766500+05:30"
       }
      ],
      "resolved": [
@@ -2215,19 +2401,19 @@
        "node": "approval",
        "ok": true,
        "summary": "Approved",
-       "ms": 3
+       "ms": 8
       },
       {
        "node": "execute",
        "ok": true,
        "summary": "2 steps carried out",
-       "ms": 8
+       "ms": 42
       },
       {
        "node": "verify",
        "ok": true,
        "summary": "3 of 3 checks passed",
-       "ms": 9
+       "ms": 36
       }
      ],
      "result": {
@@ -2371,9 +2557,9 @@
          ]
         },
         "error_message": null,
-        "started_at": "2026-12-29T16:12:57.459962+05:30",
-        "completed_at": "2026-12-29T16:12:57.464108+05:30",
-        "created_at": "2026-12-29T16:12:57.459656+05:30"
+        "started_at": "2026-12-29T16:18:07.405658+05:30",
+        "completed_at": "2026-12-29T16:18:07.427524+05:30",
+        "created_at": "2026-12-29T16:18:07.403974+05:30"
        }
       },
       "verification_result": {
@@ -2469,9 +2655,9 @@
          }
         },
         "error_message": null,
-        "started_at": "2026-12-29T16:12:57.459962+05:30",
-        "completed_at": "2026-12-29T16:12:57.464108+05:30",
-        "created_at": "2026-12-29T16:12:57.459656+05:30"
+        "started_at": "2026-12-29T16:18:07.405658+05:30",
+        "completed_at": "2026-12-29T16:18:07.427524+05:30",
+        "created_at": "2026-12-29T16:18:07.403974+05:30"
        }
       },
       "recovery_result": null,
@@ -2668,7 +2854,38 @@
         "summary": "The Robotics Final overlaps with the AI Workshop reservation."
        }
       ],
-      "retrieved_context": []
+      "retrieved_context": [
+       {
+        "chunk_id": 6,
+        "document_id": 6,
+        "document_name": "venue_rules.md",
+        "source": "data/knowledge/venue_rules.md",
+        "chunk_index": 0,
+        "content": "# Venue Rules\n\n## Room Capacity\n\nA room must not be used when expected occupancy exceeds its rated capacity.\n\nThe expected occupancy for an event is the larger of the planned attendance and a reliable observed occupancy signal.\n\nIf observed occupancy exceeds room capacity, the event should be relocated to a suitable room before the event continues.\n\n## Room Assignment\n\nA room is suitable only when:\n\n- the room status is AVAILABLE\n- room capacity meets the required occupancy\n- no active reservation overlaps the requested event interval\n\n## GITAM Hyderabad Campus\n\nThe primary event venue is the GITAM Hyderabad Campus.\n\nKnown rooms:\n\n- Main Auditorium \u2014 capacity 500\n- C-204 \u2014 capacity 60\n- C-301 \u2014 capacity 120\n- AI Lab \u2014 capacity 40\n- Seminar Hall \u2014 capacity 80",
+        "distance": 0.43133459722973055,
+        "similarity": 0.5686654027702694
+       },
+       {
+        "chunk_id": 3,
+        "document_id": 3,
+        "document_name": "event_sop.md",
+        "source": "data/knowledge/event_sop.md",
+        "chunk_index": 0,
+        "content": "# Event Standard Operating Procedure\n\n## Before an Event\n\nVerify:\n\n1. Room assignment\n2. Room capacity\n3. Assigned staff\n4. Assigned vendors\n5. Required equipment\n6. Known incidents\n\n## Operational Conflicts\n\nA double-booked room must not be used until the conflict is resolved.\n\nA replacement room must satisfy the event's capacity and scheduling requirements.\n\n## Incident Handling\n\nEvery incident should be:\n\n1. detected\n2. analyzed\n3. assigned an impact\n4. given one or more candidate response plans\n5. simulated before execution\n6. approved by an authorized human\n7. executed\n8. verified\n\n## Human Approval\n\nOperational changes must not be executed solely because an automated system proposed them.\n\nAn authorized human must explicitly approve the selected plan before execution.",
+        "distance": 0.5660079846975791,
+        "similarity": 0.43399201530242093
+       },
+       {
+        "chunk_id": 1,
+        "document_id": 1,
+        "document_name": "emergency_procedures.md",
+        "source": "data/knowledge/emergency_procedures.md",
+        "chunk_index": 0,
+        "content": "# Emergency Procedures\n\n## Immediate Safety\n\nSafety-related incidents take priority over schedule and cost optimization.\n\nWhen an operational condition creates an immediate safety risk, do not continue normal execution until the condition is assessed.\n\n## Crowding\n\nWhen observed occupancy exceeds room capacity:\n\n1. confirm the occupancy signal\n2. identify rooms with sufficient capacity\n3. check schedule conflicts\n4. propose relocation or crowd-management actions\n5. obtain human approval before changing the event plan\n\n## Escalation\n\nHigh-severity incidents should receive priority over lower-severity operational issues.\n\nWhen several incidents affect the same event, consider their combined operational impact rather than treating each incident independently.",
+        "distance": 0.6119712110766392,
+        "similarity": 0.3880287889233608
+       }
+      ]
      },
      "audit": [
       {
@@ -2681,7 +2898,7 @@
        "summary": "Move Robotics Final from C-204 to Main Auditorium",
        "plan_id": 2,
        "execution_id": null,
-       "created_at": "2026-12-29 16:12:57.456839+05:30"
+       "created_at": "2026-12-29 16:18:07.395653+05:30"
       },
       {
        "id": 4,
@@ -2693,7 +2910,7 @@
        "summary": "Move Robotics Final from C-204 to Main Auditorium",
        "plan_id": 2,
        "execution_id": 1,
-       "created_at": "2026-12-29 16:12:57.463831+05:30"
+       "created_at": "2026-12-29 16:18:07.426103+05:30"
       },
       {
        "id": 5,
@@ -2705,7 +2922,7 @@
        "summary": "Move Robotics Final from C-204 to Main Auditorium",
        "plan_id": 2,
        "execution_id": 1,
-       "created_at": "2026-12-29 16:12:57.468631+05:30"
+       "created_at": "2026-12-29 16:18:07.444478+05:30"
       },
       {
        "id": 6,
@@ -2717,7 +2934,7 @@
        "summary": "Room C-204 is double booked",
        "plan_id": 2,
        "execution_id": null,
-       "created_at": "2026-12-29 16:12:57.468631+05:30"
+       "created_at": "2026-12-29 16:18:07.444478+05:30"
       },
       {
        "id": 7,
@@ -2729,7 +2946,7 @@
        "summary": "C-204 exceeds expected occupancy: settled by Move Robotics Final from C-204 to Main Auditorium",
        "plan_id": 2,
        "execution_id": null,
-       "created_at": "2026-12-29 16:12:57.468631+05:30"
+       "created_at": "2026-12-29 16:18:07.444478+05:30"
       }
      ],
      "resolved": [
@@ -2743,7 +2960,7 @@
        "node": "approval",
        "ok": false,
        "summary": "Rejected",
-       "ms": 4
+       "ms": 13
       }
      ],
      "result": {
@@ -3042,7 +3259,38 @@
         "summary": "The Robotics Final overlaps with the AI Workshop reservation."
        }
       ],
-      "retrieved_context": []
+      "retrieved_context": [
+       {
+        "chunk_id": 6,
+        "document_id": 6,
+        "document_name": "venue_rules.md",
+        "source": "data/knowledge/venue_rules.md",
+        "chunk_index": 0,
+        "content": "# Venue Rules\n\n## Room Capacity\n\nA room must not be used when expected occupancy exceeds its rated capacity.\n\nThe expected occupancy for an event is the larger of the planned attendance and a reliable observed occupancy signal.\n\nIf observed occupancy exceeds room capacity, the event should be relocated to a suitable room before the event continues.\n\n## Room Assignment\n\nA room is suitable only when:\n\n- the room status is AVAILABLE\n- room capacity meets the required occupancy\n- no active reservation overlaps the requested event interval\n\n## GITAM Hyderabad Campus\n\nThe primary event venue is the GITAM Hyderabad Campus.\n\nKnown rooms:\n\n- Main Auditorium \u2014 capacity 500\n- C-204 \u2014 capacity 60\n- C-301 \u2014 capacity 120\n- AI Lab \u2014 capacity 40\n- Seminar Hall \u2014 capacity 80",
+        "distance": 0.43133459722973055,
+        "similarity": 0.5686654027702694
+       },
+       {
+        "chunk_id": 3,
+        "document_id": 3,
+        "document_name": "event_sop.md",
+        "source": "data/knowledge/event_sop.md",
+        "chunk_index": 0,
+        "content": "# Event Standard Operating Procedure\n\n## Before an Event\n\nVerify:\n\n1. Room assignment\n2. Room capacity\n3. Assigned staff\n4. Assigned vendors\n5. Required equipment\n6. Known incidents\n\n## Operational Conflicts\n\nA double-booked room must not be used until the conflict is resolved.\n\nA replacement room must satisfy the event's capacity and scheduling requirements.\n\n## Incident Handling\n\nEvery incident should be:\n\n1. detected\n2. analyzed\n3. assigned an impact\n4. given one or more candidate response plans\n5. simulated before execution\n6. approved by an authorized human\n7. executed\n8. verified\n\n## Human Approval\n\nOperational changes must not be executed solely because an automated system proposed them.\n\nAn authorized human must explicitly approve the selected plan before execution.",
+        "distance": 0.5660079846975791,
+        "similarity": 0.43399201530242093
+       },
+       {
+        "chunk_id": 1,
+        "document_id": 1,
+        "document_name": "emergency_procedures.md",
+        "source": "data/knowledge/emergency_procedures.md",
+        "chunk_index": 0,
+        "content": "# Emergency Procedures\n\n## Immediate Safety\n\nSafety-related incidents take priority over schedule and cost optimization.\n\nWhen an operational condition creates an immediate safety risk, do not continue normal execution until the condition is assessed.\n\n## Crowding\n\nWhen observed occupancy exceeds room capacity:\n\n1. confirm the occupancy signal\n2. identify rooms with sufficient capacity\n3. check schedule conflicts\n4. propose relocation or crowd-management actions\n5. obtain human approval before changing the event plan\n\n## Escalation\n\nHigh-severity incidents should receive priority over lower-severity operational issues.\n\nWhen several incidents affect the same event, consider their combined operational impact rather than treating each incident independently.",
+        "distance": 0.6119712110766392,
+        "similarity": 0.3880287889233608
+       }
+      ]
      },
      "audit": [
       {
@@ -3055,7 +3303,7 @@
        "summary": "Move Robotics Final from C-204 to C-301",
        "plan_id": 1,
        "execution_id": null,
-       "created_at": "2026-12-29 16:12:57.565745+05:30"
+       "created_at": "2026-12-29 16:18:08.181408+05:30"
       }
      ],
      "resolved": []
@@ -3070,25 +3318,25 @@
        "node": "approval",
        "ok": true,
        "summary": "Approved",
-       "ms": 3
+       "ms": 9
       },
       {
        "node": "execute",
        "ok": true,
        "summary": "2 steps carried out",
-       "ms": 8
+       "ms": 46
       },
       {
        "node": "verify",
        "ok": false,
        "summary": "2 of 3 checks passed",
-       "ms": 6
+       "ms": 96
       },
       {
        "node": "recover",
        "ok": true,
        "summary": "Every change undone",
-       "ms": 8
+       "ms": 74
       }
      ],
      "result": {
@@ -3232,9 +3480,9 @@
          ]
         },
         "error_message": null,
-        "started_at": "2026-12-29T16:12:57.662301+05:30",
-        "completed_at": "2026-12-29T16:12:57.666265+05:30",
-        "created_at": "2026-12-29T16:12:57.662017+05:30"
+        "started_at": "2026-12-29T16:18:08.824723+05:30",
+        "completed_at": "2026-12-29T16:18:08.852203+05:30",
+        "created_at": "2026-12-29T16:18:08.824078+05:30"
        }
       },
       "verification_result": {
@@ -3330,9 +3578,9 @@
          }
         },
         "error_message": null,
-        "started_at": "2026-12-29T16:12:57.662301+05:30",
-        "completed_at": "2026-12-29T16:12:57.666265+05:30",
-        "created_at": "2026-12-29T16:12:57.662017+05:30"
+        "started_at": "2026-12-29T16:18:08.824723+05:30",
+        "completed_at": "2026-12-29T16:18:08.852203+05:30",
+        "created_at": "2026-12-29T16:18:08.824078+05:30"
        }
       },
       "recovery_result": {
@@ -3368,9 +3616,9 @@
          ]
         },
         "error_message": null,
-        "started_at": "2026-12-29T16:12:57.677074+05:30",
-        "completed_at": "2026-12-29T16:12:57.678660+05:30",
-        "created_at": "2026-12-29T16:12:57.676125+05:30"
+        "started_at": "2026-12-29T16:18:08.971486+05:30",
+        "completed_at": "2026-12-29T16:18:08.983545+05:30",
+        "created_at": "2026-12-29T16:18:08.967890+05:30"
        }
       },
       "approval_status": "APPROVED",
@@ -3566,7 +3814,38 @@
         "summary": "The Robotics Final overlaps with the AI Workshop reservation."
        }
       ],
-      "retrieved_context": []
+      "retrieved_context": [
+       {
+        "chunk_id": 6,
+        "document_id": 6,
+        "document_name": "venue_rules.md",
+        "source": "data/knowledge/venue_rules.md",
+        "chunk_index": 0,
+        "content": "# Venue Rules\n\n## Room Capacity\n\nA room must not be used when expected occupancy exceeds its rated capacity.\n\nThe expected occupancy for an event is the larger of the planned attendance and a reliable observed occupancy signal.\n\nIf observed occupancy exceeds room capacity, the event should be relocated to a suitable room before the event continues.\n\n## Room Assignment\n\nA room is suitable only when:\n\n- the room status is AVAILABLE\n- room capacity meets the required occupancy\n- no active reservation overlaps the requested event interval\n\n## GITAM Hyderabad Campus\n\nThe primary event venue is the GITAM Hyderabad Campus.\n\nKnown rooms:\n\n- Main Auditorium \u2014 capacity 500\n- C-204 \u2014 capacity 60\n- C-301 \u2014 capacity 120\n- AI Lab \u2014 capacity 40\n- Seminar Hall \u2014 capacity 80",
+        "distance": 0.43133459722973055,
+        "similarity": 0.5686654027702694
+       },
+       {
+        "chunk_id": 3,
+        "document_id": 3,
+        "document_name": "event_sop.md",
+        "source": "data/knowledge/event_sop.md",
+        "chunk_index": 0,
+        "content": "# Event Standard Operating Procedure\n\n## Before an Event\n\nVerify:\n\n1. Room assignment\n2. Room capacity\n3. Assigned staff\n4. Assigned vendors\n5. Required equipment\n6. Known incidents\n\n## Operational Conflicts\n\nA double-booked room must not be used until the conflict is resolved.\n\nA replacement room must satisfy the event's capacity and scheduling requirements.\n\n## Incident Handling\n\nEvery incident should be:\n\n1. detected\n2. analyzed\n3. assigned an impact\n4. given one or more candidate response plans\n5. simulated before execution\n6. approved by an authorized human\n7. executed\n8. verified\n\n## Human Approval\n\nOperational changes must not be executed solely because an automated system proposed them.\n\nAn authorized human must explicitly approve the selected plan before execution.",
+        "distance": 0.5660079846975791,
+        "similarity": 0.43399201530242093
+       },
+       {
+        "chunk_id": 1,
+        "document_id": 1,
+        "document_name": "emergency_procedures.md",
+        "source": "data/knowledge/emergency_procedures.md",
+        "chunk_index": 0,
+        "content": "# Emergency Procedures\n\n## Immediate Safety\n\nSafety-related incidents take priority over schedule and cost optimization.\n\nWhen an operational condition creates an immediate safety risk, do not continue normal execution until the condition is assessed.\n\n## Crowding\n\nWhen observed occupancy exceeds room capacity:\n\n1. confirm the occupancy signal\n2. identify rooms with sufficient capacity\n3. check schedule conflicts\n4. propose relocation or crowd-management actions\n5. obtain human approval before changing the event plan\n\n## Escalation\n\nHigh-severity incidents should receive priority over lower-severity operational issues.\n\nWhen several incidents affect the same event, consider their combined operational impact rather than treating each incident independently.",
+        "distance": 0.6119712110766392,
+        "similarity": 0.3880287889233608
+       }
+      ]
      },
      "audit": [
       {
@@ -3579,7 +3858,7 @@
        "summary": "Move Robotics Final from C-204 to C-301",
        "plan_id": 1,
        "execution_id": null,
-       "created_at": "2026-12-29 16:12:57.659180+05:30"
+       "created_at": "2026-12-29 16:18:08.814684+05:30"
       },
       {
        "id": 4,
@@ -3591,7 +3870,7 @@
        "summary": "Move Robotics Final from C-204 to C-301",
        "plan_id": 1,
        "execution_id": 1,
-       "created_at": "2026-12-29 16:12:57.665988+05:30"
+       "created_at": "2026-12-29 16:18:08.849870+05:30"
       },
       {
        "id": 5,
@@ -3603,7 +3882,7 @@
        "summary": "C-301 has 1 overlapping event.",
        "plan_id": 1,
        "execution_id": 1,
-       "created_at": "2026-12-29 16:12:57.671015+05:30"
+       "created_at": "2026-12-29 16:18:08.931460+05:30"
       },
       {
        "id": 6,
@@ -3615,7 +3894,7 @@
        "summary": "Undid: Move Robotics Final from C-204 to C-301",
        "plan_id": 1,
        "execution_id": 2,
-       "created_at": "2026-12-29 16:12:57.676125+05:30"
+       "created_at": "2026-12-29 16:18:08.967890+05:30"
       }
      ],
      "resolved": []
@@ -3630,43 +3909,43 @@
       "node": "observe",
       "ok": true,
       "summary": "Robotics Final: 4 open incidents",
-      "ms": 6
+      "ms": 20
      },
      {
       "node": "detect",
       "ok": true,
       "summary": "Projector failure in C-204",
-      "ms": 0
+      "ms": 2
      },
      {
       "node": "predict",
       "ok": true,
       "summary": "Escalation risk 61%",
-      "ms": 27
+      "ms": 243
      },
      {
       "node": "retrieve",
       "ok": true,
-      "summary": "No matching guidance",
-      "ms": 1
+      "summary": "Read equipment guidelines, event sop, vendor policies",
+      "ms": 20
      },
      {
       "node": "analyze_impact",
       "ok": true,
       "summary": "Incident affects room C-204 with capacity 60.",
-      "ms": 4
+      "ms": 29
      },
      {
       "node": "generate_plans",
       "ok": true,
       "summary": "1 possible plan",
-      "ms": 6
+      "ms": 42
      },
      {
       "node": "simulate",
       "ok": true,
       "summary": "1 of 1 passed every check",
-      "ms": 4
+      "ms": 20
      },
      {
       "node": "select_plan",
@@ -3678,7 +3957,7 @@
       "node": "reason",
       "ok": true,
       "summary": "Explained from the plan",
-      "ms": 1
+      "ms": 3
      }
     ],
     "result": {
@@ -3849,7 +4128,38 @@
        "summary": "The primary projector is not displaying an image."
       }
      ],
-     "retrieved_context": []
+     "retrieved_context": [
+      {
+       "chunk_id": 2,
+       "document_id": 2,
+       "document_name": "equipment_guidelines.md",
+       "source": "data/knowledge/equipment_guidelines.md",
+       "chunk_index": 0,
+       "content": "# Equipment Guidelines\n\n## Equipment Availability\n\nEquipment should be considered available only when:\n\n- equipment status is AVAILABLE\n- sufficient quantity exists for the requested assignment\n- the equipment is not known to be failed or offline\n\n## Equipment Failure\n\nEquipment reported as OFFLINE must not be relied upon for an event until its operational status has been verified.\n\n## Projectors\n\nEvents using visual presentations should have access to a working projector.\n\nA failed primary projector should trigger an investigation of available replacement equipment or alternative operational plans.\n\n## Robotics Equipment\n\nRobotics events may require multiple robotics kits.\n\nThe required quantity should be checked against currently available inventory before committing an equipment assignment.",
+       "distance": 0.4272317886352539,
+       "similarity": 0.5727682113647461
+      },
+      {
+       "chunk_id": 5,
+       "document_id": 5,
+       "document_name": "vendor_policies.md",
+       "source": "data/knowledge/vendor_policies.md",
+       "chunk_index": 0,
+       "content": "# Vendor Policies\n\n## Vendor Availability\n\nA vendor must have ACTIVE status before being assigned to an event.\n\nA vendor is unavailable when it has an overlapping active event assignment.\n\n## Vendor Cancellation\n\nWhen an assigned vendor cancels, NexCord should:\n\n1. identify the affected event\n2. determine the operational impact\n3. identify replacement options\n4. compare cost and delay\n5. obtain human approval before executing the selected response\n\n## Audio Visual Vendors\n\nAudio visual vendors should be checked before events that depend on projectors, displays, or PA equipment.\n\nA vendor marked ACTIVE is not automatically available for every event; schedule overlap must also be checked.",
+       "distance": 0.5379108763986296,
+       "similarity": 0.46208912360137044
+      },
+      {
+       "chunk_id": 3,
+       "document_id": 3,
+       "document_name": "event_sop.md",
+       "source": "data/knowledge/event_sop.md",
+       "chunk_index": 0,
+       "content": "# Event Standard Operating Procedure\n\n## Before an Event\n\nVerify:\n\n1. Room assignment\n2. Room capacity\n3. Assigned staff\n4. Assigned vendors\n5. Required equipment\n6. Known incidents\n\n## Operational Conflicts\n\nA double-booked room must not be used until the conflict is resolved.\n\nA replacement room must satisfy the event's capacity and scheduling requirements.\n\n## Incident Handling\n\nEvery incident should be:\n\n1. detected\n2. analyzed\n3. assigned an impact\n4. given one or more candidate response plans\n5. simulated before execution\n6. approved by an authorized human\n7. executed\n8. verified\n\n## Human Approval\n\nOperational changes must not be executed solely because an automated system proposed them.\n\nAn authorized human must explicitly approve the selected plan before execution.",
+       "distance": 0.6747369073252947,
+       "similarity": 0.3252630926747053
+      }
+     ]
     },
     "audit": [
      {
@@ -3862,7 +4172,7 @@
       "summary": "Allocate a backup Projector to Robotics Final",
       "plan_id": 1,
       "execution_id": null,
-      "created_at": "2026-12-29 16:12:57.750053+05:30"
+      "created_at": "2026-12-29 16:18:09.625385+05:30"
      }
     ]
    },
@@ -3873,19 +4183,19 @@
        "node": "approval",
        "ok": true,
        "summary": "Approved",
-       "ms": 3
+       "ms": 7
       },
       {
        "node": "execute",
        "ok": true,
        "summary": "1 step carried out",
-       "ms": 8
+       "ms": 42
       },
       {
        "node": "verify",
        "ok": true,
        "summary": "2 of 2 checks passed",
-       "ms": 8
+       "ms": 36
       }
      ],
      "result": {
@@ -3999,9 +4309,9 @@
          ]
         },
         "error_message": null,
-        "started_at": "2026-12-29T16:12:57.859505+05:30",
-        "completed_at": "2026-12-29T16:12:57.863846+05:30",
-        "created_at": "2026-12-29T16:12:57.859189+05:30"
+        "started_at": "2026-12-29T16:18:10.220108+05:30",
+        "completed_at": "2026-12-29T16:18:10.239302+05:30",
+        "created_at": "2026-12-29T16:18:10.219291+05:30"
        }
       },
       "verification_result": {
@@ -4077,9 +4387,9 @@
          }
         },
         "error_message": null,
-        "started_at": "2026-12-29T16:12:57.859505+05:30",
-        "completed_at": "2026-12-29T16:12:57.863846+05:30",
-        "created_at": "2026-12-29T16:12:57.859189+05:30"
+        "started_at": "2026-12-29T16:18:10.220108+05:30",
+        "completed_at": "2026-12-29T16:18:10.239302+05:30",
+        "created_at": "2026-12-29T16:18:10.219291+05:30"
        }
       },
       "recovery_result": null,
@@ -4167,7 +4477,38 @@
         "summary": "The primary projector is not displaying an image."
        }
       ],
-      "retrieved_context": []
+      "retrieved_context": [
+       {
+        "chunk_id": 2,
+        "document_id": 2,
+        "document_name": "equipment_guidelines.md",
+        "source": "data/knowledge/equipment_guidelines.md",
+        "chunk_index": 0,
+        "content": "# Equipment Guidelines\n\n## Equipment Availability\n\nEquipment should be considered available only when:\n\n- equipment status is AVAILABLE\n- sufficient quantity exists for the requested assignment\n- the equipment is not known to be failed or offline\n\n## Equipment Failure\n\nEquipment reported as OFFLINE must not be relied upon for an event until its operational status has been verified.\n\n## Projectors\n\nEvents using visual presentations should have access to a working projector.\n\nA failed primary projector should trigger an investigation of available replacement equipment or alternative operational plans.\n\n## Robotics Equipment\n\nRobotics events may require multiple robotics kits.\n\nThe required quantity should be checked against currently available inventory before committing an equipment assignment.",
+        "distance": 0.4272317886352539,
+        "similarity": 0.5727682113647461
+       },
+       {
+        "chunk_id": 5,
+        "document_id": 5,
+        "document_name": "vendor_policies.md",
+        "source": "data/knowledge/vendor_policies.md",
+        "chunk_index": 0,
+        "content": "# Vendor Policies\n\n## Vendor Availability\n\nA vendor must have ACTIVE status before being assigned to an event.\n\nA vendor is unavailable when it has an overlapping active event assignment.\n\n## Vendor Cancellation\n\nWhen an assigned vendor cancels, NexCord should:\n\n1. identify the affected event\n2. determine the operational impact\n3. identify replacement options\n4. compare cost and delay\n5. obtain human approval before executing the selected response\n\n## Audio Visual Vendors\n\nAudio visual vendors should be checked before events that depend on projectors, displays, or PA equipment.\n\nA vendor marked ACTIVE is not automatically available for every event; schedule overlap must also be checked.",
+        "distance": 0.5379108763986296,
+        "similarity": 0.46208912360137044
+       },
+       {
+        "chunk_id": 3,
+        "document_id": 3,
+        "document_name": "event_sop.md",
+        "source": "data/knowledge/event_sop.md",
+        "chunk_index": 0,
+        "content": "# Event Standard Operating Procedure\n\n## Before an Event\n\nVerify:\n\n1. Room assignment\n2. Room capacity\n3. Assigned staff\n4. Assigned vendors\n5. Required equipment\n6. Known incidents\n\n## Operational Conflicts\n\nA double-booked room must not be used until the conflict is resolved.\n\nA replacement room must satisfy the event's capacity and scheduling requirements.\n\n## Incident Handling\n\nEvery incident should be:\n\n1. detected\n2. analyzed\n3. assigned an impact\n4. given one or more candidate response plans\n5. simulated before execution\n6. approved by an authorized human\n7. executed\n8. verified\n\n## Human Approval\n\nOperational changes must not be executed solely because an automated system proposed them.\n\nAn authorized human must explicitly approve the selected plan before execution.",
+        "distance": 0.6747369073252947,
+        "similarity": 0.3252630926747053
+       }
+      ]
      },
      "audit": [
       {
@@ -4180,7 +4521,7 @@
        "summary": "Allocate a backup Projector to Robotics Final",
        "plan_id": 1,
        "execution_id": null,
-       "created_at": "2026-12-29 16:12:57.856361+05:30"
+       "created_at": "2026-12-29 16:18:10.208127+05:30"
       },
       {
        "id": 3,
@@ -4192,7 +4533,7 @@
        "summary": "Allocate a backup Projector to Robotics Final",
        "plan_id": 1,
        "execution_id": 1,
-       "created_at": "2026-12-29 16:12:57.863504+05:30"
+       "created_at": "2026-12-29 16:18:10.237464+05:30"
       },
       {
        "id": 4,
@@ -4204,7 +4545,7 @@
        "summary": "Allocate a backup Projector to Robotics Final",
        "plan_id": 1,
        "execution_id": 1,
-       "created_at": "2026-12-29 16:12:57.867819+05:30"
+       "created_at": "2026-12-29 16:18:10.258602+05:30"
       },
       {
        "id": 5,
@@ -4216,7 +4557,7 @@
        "summary": "Projector failure in C-204",
        "plan_id": 1,
        "execution_id": null,
-       "created_at": "2026-12-29 16:12:57.867819+05:30"
+       "created_at": "2026-12-29 16:18:10.258602+05:30"
       }
      ],
      "resolved": [
@@ -4229,7 +4570,7 @@
        "node": "approval",
        "ok": false,
        "summary": "Rejected",
-       "ms": 4
+       "ms": 40
       }
      ],
      "result": {
@@ -4400,7 +4741,38 @@
         "summary": "The primary projector is not displaying an image."
        }
       ],
-      "retrieved_context": []
+      "retrieved_context": [
+       {
+        "chunk_id": 2,
+        "document_id": 2,
+        "document_name": "equipment_guidelines.md",
+        "source": "data/knowledge/equipment_guidelines.md",
+        "chunk_index": 0,
+        "content": "# Equipment Guidelines\n\n## Equipment Availability\n\nEquipment should be considered available only when:\n\n- equipment status is AVAILABLE\n- sufficient quantity exists for the requested assignment\n- the equipment is not known to be failed or offline\n\n## Equipment Failure\n\nEquipment reported as OFFLINE must not be relied upon for an event until its operational status has been verified.\n\n## Projectors\n\nEvents using visual presentations should have access to a working projector.\n\nA failed primary projector should trigger an investigation of available replacement equipment or alternative operational plans.\n\n## Robotics Equipment\n\nRobotics events may require multiple robotics kits.\n\nThe required quantity should be checked against currently available inventory before committing an equipment assignment.",
+        "distance": 0.4272317886352539,
+        "similarity": 0.5727682113647461
+       },
+       {
+        "chunk_id": 5,
+        "document_id": 5,
+        "document_name": "vendor_policies.md",
+        "source": "data/knowledge/vendor_policies.md",
+        "chunk_index": 0,
+        "content": "# Vendor Policies\n\n## Vendor Availability\n\nA vendor must have ACTIVE status before being assigned to an event.\n\nA vendor is unavailable when it has an overlapping active event assignment.\n\n## Vendor Cancellation\n\nWhen an assigned vendor cancels, NexCord should:\n\n1. identify the affected event\n2. determine the operational impact\n3. identify replacement options\n4. compare cost and delay\n5. obtain human approval before executing the selected response\n\n## Audio Visual Vendors\n\nAudio visual vendors should be checked before events that depend on projectors, displays, or PA equipment.\n\nA vendor marked ACTIVE is not automatically available for every event; schedule overlap must also be checked.",
+        "distance": 0.5379108763986296,
+        "similarity": 0.46208912360137044
+       },
+       {
+        "chunk_id": 3,
+        "document_id": 3,
+        "document_name": "event_sop.md",
+        "source": "data/knowledge/event_sop.md",
+        "chunk_index": 0,
+        "content": "# Event Standard Operating Procedure\n\n## Before an Event\n\nVerify:\n\n1. Room assignment\n2. Room capacity\n3. Assigned staff\n4. Assigned vendors\n5. Required equipment\n6. Known incidents\n\n## Operational Conflicts\n\nA double-booked room must not be used until the conflict is resolved.\n\nA replacement room must satisfy the event's capacity and scheduling requirements.\n\n## Incident Handling\n\nEvery incident should be:\n\n1. detected\n2. analyzed\n3. assigned an impact\n4. given one or more candidate response plans\n5. simulated before execution\n6. approved by an authorized human\n7. executed\n8. verified\n\n## Human Approval\n\nOperational changes must not be executed solely because an automated system proposed them.\n\nAn authorized human must explicitly approve the selected plan before execution.",
+        "distance": 0.6747369073252947,
+        "similarity": 0.3252630926747053
+       }
+      ]
      },
      "audit": [
       {
@@ -4413,7 +4785,7 @@
        "summary": "Allocate a backup Projector to Robotics Final",
        "plan_id": 1,
        "execution_id": null,
-       "created_at": "2026-12-29 16:12:57.970862+05:30"
+       "created_at": "2026-12-29 16:18:10.888334+05:30"
       }
      ],
      "resolved": []
@@ -4428,13 +4800,13 @@
        "node": "approval",
        "ok": true,
        "summary": "Approved",
-       "ms": 3
+       "ms": 4
       },
       {
        "node": "execute",
        "ok": true,
        "summary": "1 step carried out",
-       "ms": 12
+       "ms": 9
       },
       {
        "node": "verify",
@@ -4560,9 +4932,9 @@
          ]
         },
         "error_message": null,
-        "started_at": "2026-12-29T16:12:58.063703+05:30",
-        "completed_at": "2026-12-29T16:12:58.071589+05:30",
-        "created_at": "2026-12-29T16:12:58.063340+05:30"
+        "started_at": "2026-12-29T16:18:11.403579+05:30",
+        "completed_at": "2026-12-29T16:18:11.407741+05:30",
+        "created_at": "2026-12-29T16:18:11.403167+05:30"
        }
       },
       "verification_result": {
@@ -4638,9 +5010,9 @@
          }
         },
         "error_message": null,
-        "started_at": "2026-12-29T16:12:58.063703+05:30",
-        "completed_at": "2026-12-29T16:12:58.071589+05:30",
-        "created_at": "2026-12-29T16:12:58.063340+05:30"
+        "started_at": "2026-12-29T16:18:11.403579+05:30",
+        "completed_at": "2026-12-29T16:18:11.407741+05:30",
+        "created_at": "2026-12-29T16:18:11.403167+05:30"
        }
       },
       "recovery_result": {
@@ -4667,9 +5039,9 @@
          ]
         },
         "error_message": null,
-        "started_at": "2026-12-29T16:12:58.084941+05:30",
-        "completed_at": "2026-12-29T16:12:58.086325+05:30",
-        "created_at": "2026-12-29T16:12:58.083880+05:30"
+        "started_at": "2026-12-29T16:18:11.420863+05:30",
+        "completed_at": "2026-12-29T16:18:11.422257+05:30",
+        "created_at": "2026-12-29T16:18:11.419785+05:30"
        }
       },
       "approval_status": "APPROVED",
@@ -4756,7 +5128,38 @@
         "summary": "The primary projector is not displaying an image."
        }
       ],
-      "retrieved_context": []
+      "retrieved_context": [
+       {
+        "chunk_id": 2,
+        "document_id": 2,
+        "document_name": "equipment_guidelines.md",
+        "source": "data/knowledge/equipment_guidelines.md",
+        "chunk_index": 0,
+        "content": "# Equipment Guidelines\n\n## Equipment Availability\n\nEquipment should be considered available only when:\n\n- equipment status is AVAILABLE\n- sufficient quantity exists for the requested assignment\n- the equipment is not known to be failed or offline\n\n## Equipment Failure\n\nEquipment reported as OFFLINE must not be relied upon for an event until its operational status has been verified.\n\n## Projectors\n\nEvents using visual presentations should have access to a working projector.\n\nA failed primary projector should trigger an investigation of available replacement equipment or alternative operational plans.\n\n## Robotics Equipment\n\nRobotics events may require multiple robotics kits.\n\nThe required quantity should be checked against currently available inventory before committing an equipment assignment.",
+        "distance": 0.4272317886352539,
+        "similarity": 0.5727682113647461
+       },
+       {
+        "chunk_id": 5,
+        "document_id": 5,
+        "document_name": "vendor_policies.md",
+        "source": "data/knowledge/vendor_policies.md",
+        "chunk_index": 0,
+        "content": "# Vendor Policies\n\n## Vendor Availability\n\nA vendor must have ACTIVE status before being assigned to an event.\n\nA vendor is unavailable when it has an overlapping active event assignment.\n\n## Vendor Cancellation\n\nWhen an assigned vendor cancels, NexCord should:\n\n1. identify the affected event\n2. determine the operational impact\n3. identify replacement options\n4. compare cost and delay\n5. obtain human approval before executing the selected response\n\n## Audio Visual Vendors\n\nAudio visual vendors should be checked before events that depend on projectors, displays, or PA equipment.\n\nA vendor marked ACTIVE is not automatically available for every event; schedule overlap must also be checked.",
+        "distance": 0.5379108763986296,
+        "similarity": 0.46208912360137044
+       },
+       {
+        "chunk_id": 3,
+        "document_id": 3,
+        "document_name": "event_sop.md",
+        "source": "data/knowledge/event_sop.md",
+        "chunk_index": 0,
+        "content": "# Event Standard Operating Procedure\n\n## Before an Event\n\nVerify:\n\n1. Room assignment\n2. Room capacity\n3. Assigned staff\n4. Assigned vendors\n5. Required equipment\n6. Known incidents\n\n## Operational Conflicts\n\nA double-booked room must not be used until the conflict is resolved.\n\nA replacement room must satisfy the event's capacity and scheduling requirements.\n\n## Incident Handling\n\nEvery incident should be:\n\n1. detected\n2. analyzed\n3. assigned an impact\n4. given one or more candidate response plans\n5. simulated before execution\n6. approved by an authorized human\n7. executed\n8. verified\n\n## Human Approval\n\nOperational changes must not be executed solely because an automated system proposed them.\n\nAn authorized human must explicitly approve the selected plan before execution.",
+        "distance": 0.6747369073252947,
+        "similarity": 0.3252630926747053
+       }
+      ]
      },
      "audit": [
       {
@@ -4769,7 +5172,7 @@
        "summary": "Allocate a backup Projector to Robotics Final",
        "plan_id": 1,
        "execution_id": null,
-       "created_at": "2026-12-29 16:12:58.060111+05:30"
+       "created_at": "2026-12-29 16:18:11.399600+05:30"
       },
       {
        "id": 3,
@@ -4781,7 +5184,7 @@
        "summary": "Allocate a backup Projector to Robotics Final",
        "plan_id": 1,
        "execution_id": 1,
-       "created_at": "2026-12-29 16:12:58.071233+05:30"
+       "created_at": "2026-12-29 16:18:11.407308+05:30"
       },
       {
        "id": 4,
@@ -4793,7 +5196,7 @@
        "summary": "5 in stock; expected 6.",
        "plan_id": 1,
        "execution_id": 1,
-       "created_at": "2026-12-29 16:12:58.077446+05:30"
+       "created_at": "2026-12-29 16:18:11.413703+05:30"
       },
       {
        "id": 5,
@@ -4805,7 +5208,7 @@
        "summary": "Undid: Allocate a backup Projector to Robotics Final",
        "plan_id": 1,
        "execution_id": 2,
-       "created_at": "2026-12-29 16:12:58.083880+05:30"
+       "created_at": "2026-12-29 16:18:11.419785+05:30"
       }
      ],
      "resolved": []
@@ -4832,13 +5235,13 @@
       "node": "predict",
       "ok": true,
       "summary": "Escalation risk 61%",
-      "ms": 31
+      "ms": 34
      },
      {
       "node": "retrieve",
       "ok": true,
-      "summary": "No matching guidance",
-      "ms": 1
+      "summary": "Read equipment guidelines, event sop, vendor policies",
+      "ms": 11
      },
      {
       "node": "analyze_impact",
@@ -4856,7 +5259,7 @@
       "node": "simulate",
       "ok": true,
       "summary": "1 of 1 passed every check",
-      "ms": 5
+      "ms": 6
      },
      {
       "node": "select_plan",
@@ -4868,7 +5271,7 @@
       "node": "reason",
       "ok": true,
       "summary": "Explained from the plan",
-      "ms": 2
+      "ms": 1
      }
     ],
     "result": {
@@ -5025,7 +5428,38 @@
        "summary": "Arjun Mehta reported that he cannot attend the Robotics Final."
       }
      ],
-     "retrieved_context": []
+     "retrieved_context": [
+      {
+       "chunk_id": 3,
+       "document_id": 3,
+       "document_name": "event_sop.md",
+       "source": "data/knowledge/event_sop.md",
+       "chunk_index": 0,
+       "content": "# Event Standard Operating Procedure\n\n## Before an Event\n\nVerify:\n\n1. Room assignment\n2. Room capacity\n3. Assigned staff\n4. Assigned vendors\n5. Required equipment\n6. Known incidents\n\n## Operational Conflicts\n\nA double-booked room must not be used until the conflict is resolved.\n\nA replacement room must satisfy the event's capacity and scheduling requirements.\n\n## Incident Handling\n\nEvery incident should be:\n\n1. detected\n2. analyzed\n3. assigned an impact\n4. given one or more candidate response plans\n5. simulated before execution\n6. approved by an authorized human\n7. executed\n8. verified\n\n## Human Approval\n\nOperational changes must not be executed solely because an automated system proposed them.\n\nAn authorized human must explicitly approve the selected plan before execution.",
+       "distance": 0.7523176894282605,
+       "similarity": 0.2476823105717395
+      },
+      {
+       "chunk_id": 2,
+       "document_id": 2,
+       "document_name": "equipment_guidelines.md",
+       "source": "data/knowledge/equipment_guidelines.md",
+       "chunk_index": 0,
+       "content": "# Equipment Guidelines\n\n## Equipment Availability\n\nEquipment should be considered available only when:\n\n- equipment status is AVAILABLE\n- sufficient quantity exists for the requested assignment\n- the equipment is not known to be failed or offline\n\n## Equipment Failure\n\nEquipment reported as OFFLINE must not be relied upon for an event until its operational status has been verified.\n\n## Projectors\n\nEvents using visual presentations should have access to a working projector.\n\nA failed primary projector should trigger an investigation of available replacement equipment or alternative operational plans.\n\n## Robotics Equipment\n\nRobotics events may require multiple robotics kits.\n\nThe required quantity should be checked against currently available inventory before committing an equipment assignment.",
+       "distance": 0.7575752139091492,
+       "similarity": 0.24242478609085083
+      },
+      {
+       "chunk_id": 5,
+       "document_id": 5,
+       "document_name": "vendor_policies.md",
+       "source": "data/knowledge/vendor_policies.md",
+       "chunk_index": 0,
+       "content": "# Vendor Policies\n\n## Vendor Availability\n\nA vendor must have ACTIVE status before being assigned to an event.\n\nA vendor is unavailable when it has an overlapping active event assignment.\n\n## Vendor Cancellation\n\nWhen an assigned vendor cancels, NexCord should:\n\n1. identify the affected event\n2. determine the operational impact\n3. identify replacement options\n4. compare cost and delay\n5. obtain human approval before executing the selected response\n\n## Audio Visual Vendors\n\nAudio visual vendors should be checked before events that depend on projectors, displays, or PA equipment.\n\nA vendor marked ACTIVE is not automatically available for every event; schedule overlap must also be checked.",
+       "distance": 0.7893493450075775,
+       "similarity": 0.21065065499242253
+      }
+     ]
     },
     "audit": [
      {
@@ -5038,7 +5472,7 @@
       "summary": "Assign Kavya Iyer in place of Arjun Mehta",
       "plan_id": 1,
       "execution_id": null,
-      "created_at": "2026-12-29 16:12:58.161060+05:30"
+      "created_at": "2026-12-29 16:18:11.603264+05:30"
      }
     ]
    },
@@ -5061,7 +5495,7 @@
        "node": "verify",
        "ok": true,
        "summary": "3 of 3 checks passed",
-       "ms": 9
+       "ms": 8
       }
      ],
      "result": {
@@ -5166,9 +5600,9 @@
          ]
         },
         "error_message": null,
-        "started_at": "2026-12-29T16:12:58.276867+05:30",
-        "completed_at": "2026-12-29T16:12:58.281482+05:30",
-        "created_at": "2026-12-29T16:12:58.276561+05:30"
+        "started_at": "2026-12-29T16:18:11.813784+05:30",
+        "completed_at": "2026-12-29T16:18:11.818971+05:30",
+        "created_at": "2026-12-29T16:18:11.813379+05:30"
        }
       },
       "verification_result": {
@@ -5239,9 +5673,9 @@
          }
         },
         "error_message": null,
-        "started_at": "2026-12-29T16:12:58.276867+05:30",
-        "completed_at": "2026-12-29T16:12:58.281482+05:30",
-        "created_at": "2026-12-29T16:12:58.276561+05:30"
+        "started_at": "2026-12-29T16:18:11.813784+05:30",
+        "completed_at": "2026-12-29T16:18:11.818971+05:30",
+        "created_at": "2026-12-29T16:18:11.813379+05:30"
        }
       },
       "recovery_result": null,
@@ -5322,7 +5756,38 @@
         "summary": "Arjun Mehta reported that he cannot attend the Robotics Final."
        }
       ],
-      "retrieved_context": []
+      "retrieved_context": [
+       {
+        "chunk_id": 3,
+        "document_id": 3,
+        "document_name": "event_sop.md",
+        "source": "data/knowledge/event_sop.md",
+        "chunk_index": 0,
+        "content": "# Event Standard Operating Procedure\n\n## Before an Event\n\nVerify:\n\n1. Room assignment\n2. Room capacity\n3. Assigned staff\n4. Assigned vendors\n5. Required equipment\n6. Known incidents\n\n## Operational Conflicts\n\nA double-booked room must not be used until the conflict is resolved.\n\nA replacement room must satisfy the event's capacity and scheduling requirements.\n\n## Incident Handling\n\nEvery incident should be:\n\n1. detected\n2. analyzed\n3. assigned an impact\n4. given one or more candidate response plans\n5. simulated before execution\n6. approved by an authorized human\n7. executed\n8. verified\n\n## Human Approval\n\nOperational changes must not be executed solely because an automated system proposed them.\n\nAn authorized human must explicitly approve the selected plan before execution.",
+        "distance": 0.7523176894282605,
+        "similarity": 0.2476823105717395
+       },
+       {
+        "chunk_id": 2,
+        "document_id": 2,
+        "document_name": "equipment_guidelines.md",
+        "source": "data/knowledge/equipment_guidelines.md",
+        "chunk_index": 0,
+        "content": "# Equipment Guidelines\n\n## Equipment Availability\n\nEquipment should be considered available only when:\n\n- equipment status is AVAILABLE\n- sufficient quantity exists for the requested assignment\n- the equipment is not known to be failed or offline\n\n## Equipment Failure\n\nEquipment reported as OFFLINE must not be relied upon for an event until its operational status has been verified.\n\n## Projectors\n\nEvents using visual presentations should have access to a working projector.\n\nA failed primary projector should trigger an investigation of available replacement equipment or alternative operational plans.\n\n## Robotics Equipment\n\nRobotics events may require multiple robotics kits.\n\nThe required quantity should be checked against currently available inventory before committing an equipment assignment.",
+        "distance": 0.7575752139091492,
+        "similarity": 0.24242478609085083
+       },
+       {
+        "chunk_id": 5,
+        "document_id": 5,
+        "document_name": "vendor_policies.md",
+        "source": "data/knowledge/vendor_policies.md",
+        "chunk_index": 0,
+        "content": "# Vendor Policies\n\n## Vendor Availability\n\nA vendor must have ACTIVE status before being assigned to an event.\n\nA vendor is unavailable when it has an overlapping active event assignment.\n\n## Vendor Cancellation\n\nWhen an assigned vendor cancels, NexCord should:\n\n1. identify the affected event\n2. determine the operational impact\n3. identify replacement options\n4. compare cost and delay\n5. obtain human approval before executing the selected response\n\n## Audio Visual Vendors\n\nAudio visual vendors should be checked before events that depend on projectors, displays, or PA equipment.\n\nA vendor marked ACTIVE is not automatically available for every event; schedule overlap must also be checked.",
+        "distance": 0.7893493450075775,
+        "similarity": 0.21065065499242253
+       }
+      ]
      },
      "audit": [
       {
@@ -5335,7 +5800,7 @@
        "summary": "Assign Kavya Iyer in place of Arjun Mehta",
        "plan_id": 1,
        "execution_id": null,
-       "created_at": "2026-12-29 16:12:58.273350+05:30"
+       "created_at": "2026-12-29 16:18:11.810012+05:30"
       },
       {
        "id": 3,
@@ -5347,7 +5812,7 @@
        "summary": "Assign Kavya Iyer in place of Arjun Mehta",
        "plan_id": 1,
        "execution_id": 1,
-       "created_at": "2026-12-29 16:12:58.281113+05:30"
+       "created_at": "2026-12-29 16:18:11.818628+05:30"
       },
       {
        "id": 4,
@@ -5359,7 +5824,7 @@
        "summary": "Assign Kavya Iyer in place of Arjun Mehta",
        "plan_id": 1,
        "execution_id": 1,
-       "created_at": "2026-12-29 16:12:58.285386+05:30"
+       "created_at": "2026-12-29 16:18:11.822315+05:30"
       },
       {
        "id": 5,
@@ -5371,7 +5836,7 @@
        "summary": "Robotics judge unavailable",
        "plan_id": 1,
        "execution_id": null,
-       "created_at": "2026-12-29 16:12:58.285386+05:30"
+       "created_at": "2026-12-29 16:18:11.822315+05:30"
       }
      ],
      "resolved": [
@@ -5384,7 +5849,7 @@
        "node": "approval",
        "ok": false,
        "summary": "Rejected",
-       "ms": 6
+       "ms": 4
       }
      ],
      "result": {
@@ -5541,7 +6006,38 @@
         "summary": "Arjun Mehta reported that he cannot attend the Robotics Final."
        }
       ],
-      "retrieved_context": []
+      "retrieved_context": [
+       {
+        "chunk_id": 3,
+        "document_id": 3,
+        "document_name": "event_sop.md",
+        "source": "data/knowledge/event_sop.md",
+        "chunk_index": 0,
+        "content": "# Event Standard Operating Procedure\n\n## Before an Event\n\nVerify:\n\n1. Room assignment\n2. Room capacity\n3. Assigned staff\n4. Assigned vendors\n5. Required equipment\n6. Known incidents\n\n## Operational Conflicts\n\nA double-booked room must not be used until the conflict is resolved.\n\nA replacement room must satisfy the event's capacity and scheduling requirements.\n\n## Incident Handling\n\nEvery incident should be:\n\n1. detected\n2. analyzed\n3. assigned an impact\n4. given one or more candidate response plans\n5. simulated before execution\n6. approved by an authorized human\n7. executed\n8. verified\n\n## Human Approval\n\nOperational changes must not be executed solely because an automated system proposed them.\n\nAn authorized human must explicitly approve the selected plan before execution.",
+        "distance": 0.7523176894282605,
+        "similarity": 0.2476823105717395
+       },
+       {
+        "chunk_id": 2,
+        "document_id": 2,
+        "document_name": "equipment_guidelines.md",
+        "source": "data/knowledge/equipment_guidelines.md",
+        "chunk_index": 0,
+        "content": "# Equipment Guidelines\n\n## Equipment Availability\n\nEquipment should be considered available only when:\n\n- equipment status is AVAILABLE\n- sufficient quantity exists for the requested assignment\n- the equipment is not known to be failed or offline\n\n## Equipment Failure\n\nEquipment reported as OFFLINE must not be relied upon for an event until its operational status has been verified.\n\n## Projectors\n\nEvents using visual presentations should have access to a working projector.\n\nA failed primary projector should trigger an investigation of available replacement equipment or alternative operational plans.\n\n## Robotics Equipment\n\nRobotics events may require multiple robotics kits.\n\nThe required quantity should be checked against currently available inventory before committing an equipment assignment.",
+        "distance": 0.7575752139091492,
+        "similarity": 0.24242478609085083
+       },
+       {
+        "chunk_id": 5,
+        "document_id": 5,
+        "document_name": "vendor_policies.md",
+        "source": "data/knowledge/vendor_policies.md",
+        "chunk_index": 0,
+        "content": "# Vendor Policies\n\n## Vendor Availability\n\nA vendor must have ACTIVE status before being assigned to an event.\n\nA vendor is unavailable when it has an overlapping active event assignment.\n\n## Vendor Cancellation\n\nWhen an assigned vendor cancels, NexCord should:\n\n1. identify the affected event\n2. determine the operational impact\n3. identify replacement options\n4. compare cost and delay\n5. obtain human approval before executing the selected response\n\n## Audio Visual Vendors\n\nAudio visual vendors should be checked before events that depend on projectors, displays, or PA equipment.\n\nA vendor marked ACTIVE is not automatically available for every event; schedule overlap must also be checked.",
+        "distance": 0.7893493450075775,
+        "similarity": 0.21065065499242253
+       }
+      ]
      },
      "audit": [
       {
@@ -5554,7 +6050,7 @@
        "summary": "Assign Kavya Iyer in place of Arjun Mehta",
        "plan_id": 1,
        "execution_id": null,
-       "created_at": "2026-12-29 16:12:58.382151+05:30"
+       "created_at": "2026-12-29 16:18:12.031049+05:30"
       }
      ],
      "resolved": []
@@ -5575,19 +6071,19 @@
        "node": "execute",
        "ok": true,
        "summary": "1 step carried out",
-       "ms": 10
+       "ms": 7
       },
       {
        "node": "verify",
        "ok": false,
        "summary": "2 of 3 checks passed",
-       "ms": 8
+       "ms": 9
       },
       {
        "node": "recover",
        "ok": true,
        "summary": "Every change undone",
-       "ms": 7
+       "ms": 9
       }
      ],
      "result": {
@@ -5692,9 +6188,9 @@
          ]
         },
         "error_message": null,
-        "started_at": "2026-12-29T16:12:58.478220+05:30",
-        "completed_at": "2026-12-29T16:12:58.482565+05:30",
-        "created_at": "2026-12-29T16:12:58.477741+05:30"
+        "started_at": "2026-12-29T16:18:12.241511+05:30",
+        "completed_at": "2026-12-29T16:18:12.244786+05:30",
+        "created_at": "2026-12-29T16:18:12.241188+05:30"
        }
       },
       "verification_result": {
@@ -5765,9 +6261,9 @@
          }
         },
         "error_message": null,
-        "started_at": "2026-12-29T16:12:58.478220+05:30",
-        "completed_at": "2026-12-29T16:12:58.482565+05:30",
-        "created_at": "2026-12-29T16:12:58.477741+05:30"
+        "started_at": "2026-12-29T16:18:12.241511+05:30",
+        "completed_at": "2026-12-29T16:18:12.244786+05:30",
+        "created_at": "2026-12-29T16:18:12.241188+05:30"
        }
       },
       "recovery_result": {
@@ -5794,9 +6290,9 @@
          ]
         },
         "error_message": null,
-        "started_at": "2026-12-29T16:12:58.496278+05:30",
-        "completed_at": "2026-12-29T16:12:58.497227+05:30",
-        "created_at": "2026-12-29T16:12:58.495133+05:30"
+        "started_at": "2026-12-29T16:18:12.259030+05:30",
+        "completed_at": "2026-12-29T16:18:12.260014+05:30",
+        "created_at": "2026-12-29T16:18:12.257278+05:30"
        }
       },
       "approval_status": "APPROVED",
@@ -5876,7 +6372,38 @@
         "summary": "Arjun Mehta reported that he cannot attend the Robotics Final."
        }
       ],
-      "retrieved_context": []
+      "retrieved_context": [
+       {
+        "chunk_id": 3,
+        "document_id": 3,
+        "document_name": "event_sop.md",
+        "source": "data/knowledge/event_sop.md",
+        "chunk_index": 0,
+        "content": "# Event Standard Operating Procedure\n\n## Before an Event\n\nVerify:\n\n1. Room assignment\n2. Room capacity\n3. Assigned staff\n4. Assigned vendors\n5. Required equipment\n6. Known incidents\n\n## Operational Conflicts\n\nA double-booked room must not be used until the conflict is resolved.\n\nA replacement room must satisfy the event's capacity and scheduling requirements.\n\n## Incident Handling\n\nEvery incident should be:\n\n1. detected\n2. analyzed\n3. assigned an impact\n4. given one or more candidate response plans\n5. simulated before execution\n6. approved by an authorized human\n7. executed\n8. verified\n\n## Human Approval\n\nOperational changes must not be executed solely because an automated system proposed them.\n\nAn authorized human must explicitly approve the selected plan before execution.",
+        "distance": 0.7523176894282605,
+        "similarity": 0.2476823105717395
+       },
+       {
+        "chunk_id": 2,
+        "document_id": 2,
+        "document_name": "equipment_guidelines.md",
+        "source": "data/knowledge/equipment_guidelines.md",
+        "chunk_index": 0,
+        "content": "# Equipment Guidelines\n\n## Equipment Availability\n\nEquipment should be considered available only when:\n\n- equipment status is AVAILABLE\n- sufficient quantity exists for the requested assignment\n- the equipment is not known to be failed or offline\n\n## Equipment Failure\n\nEquipment reported as OFFLINE must not be relied upon for an event until its operational status has been verified.\n\n## Projectors\n\nEvents using visual presentations should have access to a working projector.\n\nA failed primary projector should trigger an investigation of available replacement equipment or alternative operational plans.\n\n## Robotics Equipment\n\nRobotics events may require multiple robotics kits.\n\nThe required quantity should be checked against currently available inventory before committing an equipment assignment.",
+        "distance": 0.7575752139091492,
+        "similarity": 0.24242478609085083
+       },
+       {
+        "chunk_id": 5,
+        "document_id": 5,
+        "document_name": "vendor_policies.md",
+        "source": "data/knowledge/vendor_policies.md",
+        "chunk_index": 0,
+        "content": "# Vendor Policies\n\n## Vendor Availability\n\nA vendor must have ACTIVE status before being assigned to an event.\n\nA vendor is unavailable when it has an overlapping active event assignment.\n\n## Vendor Cancellation\n\nWhen an assigned vendor cancels, NexCord should:\n\n1. identify the affected event\n2. determine the operational impact\n3. identify replacement options\n4. compare cost and delay\n5. obtain human approval before executing the selected response\n\n## Audio Visual Vendors\n\nAudio visual vendors should be checked before events that depend on projectors, displays, or PA equipment.\n\nA vendor marked ACTIVE is not automatically available for every event; schedule overlap must also be checked.",
+        "distance": 0.7893493450075775,
+        "similarity": 0.21065065499242253
+       }
+      ]
      },
      "audit": [
       {
@@ -5889,7 +6416,7 @@
        "summary": "Assign Kavya Iyer in place of Arjun Mehta",
        "plan_id": 1,
        "execution_id": null,
-       "created_at": "2026-12-29 16:12:58.474047+05:30"
+       "created_at": "2026-12-29 16:18:12.238203+05:30"
       },
       {
        "id": 3,
@@ -5901,7 +6428,7 @@
        "summary": "Assign Kavya Iyer in place of Arjun Mehta",
        "plan_id": 1,
        "execution_id": 1,
-       "created_at": "2026-12-29 16:12:58.482148+05:30"
+       "created_at": "2026-12-29 16:18:12.244400+05:30"
       },
       {
        "id": 4,
@@ -5913,7 +6440,7 @@
        "summary": "Kavya Iyer has 1 clashing assignment.",
        "plan_id": 1,
        "execution_id": 1,
-       "created_at": "2026-12-29 16:12:58.489028+05:30"
+       "created_at": "2026-12-29 16:18:12.250591+05:30"
       },
       {
        "id": 5,
@@ -5925,7 +6452,7 @@
        "summary": "Undid: Assign Kavya Iyer in place of Arjun Mehta",
        "plan_id": 1,
        "execution_id": 2,
-       "created_at": "2026-12-29 16:12:58.495133+05:30"
+       "created_at": "2026-12-29 16:18:12.257278+05:30"
       }
      ],
      "resolved": []
@@ -5940,7 +6467,7 @@
       "node": "observe",
       "ok": true,
       "summary": "Robotics Final: 4 open incidents",
-      "ms": 6
+      "ms": 5
      },
      {
       "node": "detect",
@@ -5952,31 +6479,31 @@
       "node": "predict",
       "ok": true,
       "summary": "Escalation risk 61%",
-      "ms": 29
+      "ms": 32
      },
      {
       "node": "retrieve",
       "ok": true,
-      "summary": "No matching guidance",
-      "ms": 2
+      "summary": "Read emergency procedures, event sop, venue rules",
+      "ms": 8
      },
      {
       "node": "analyze_impact",
       "ok": true,
       "summary": "Incident affects room C-204 with capacity 60.",
-      "ms": 4
+      "ms": 3
      },
      {
       "node": "generate_plans",
       "ok": true,
       "summary": "2 possible plans",
-      "ms": 8
+      "ms": 7
      },
      {
       "node": "simulate",
       "ok": true,
       "summary": "2 of 2 passed every check",
-      "ms": 11
+      "ms": 10
      },
      {
       "node": "select_plan",
@@ -6287,7 +6814,38 @@
        "summary": "Computer vision detected more people than the room capacity."
       }
      ],
-     "retrieved_context": []
+     "retrieved_context": [
+      {
+       "chunk_id": 6,
+       "document_id": 6,
+       "document_name": "venue_rules.md",
+       "source": "data/knowledge/venue_rules.md",
+       "chunk_index": 0,
+       "content": "# Venue Rules\n\n## Room Capacity\n\nA room must not be used when expected occupancy exceeds its rated capacity.\n\nThe expected occupancy for an event is the larger of the planned attendance and a reliable observed occupancy signal.\n\nIf observed occupancy exceeds room capacity, the event should be relocated to a suitable room before the event continues.\n\n## Room Assignment\n\nA room is suitable only when:\n\n- the room status is AVAILABLE\n- room capacity meets the required occupancy\n- no active reservation overlaps the requested event interval\n\n## GITAM Hyderabad Campus\n\nThe primary event venue is the GITAM Hyderabad Campus.\n\nKnown rooms:\n\n- Main Auditorium \u2014 capacity 500\n- C-204 \u2014 capacity 60\n- C-301 \u2014 capacity 120\n- AI Lab \u2014 capacity 40\n- Seminar Hall \u2014 capacity 80",
+       "distance": 0.4836546202117621,
+       "similarity": 0.5163453797882379
+      },
+      {
+       "chunk_id": 1,
+       "document_id": 1,
+       "document_name": "emergency_procedures.md",
+       "source": "data/knowledge/emergency_procedures.md",
+       "chunk_index": 0,
+       "content": "# Emergency Procedures\n\n## Immediate Safety\n\nSafety-related incidents take priority over schedule and cost optimization.\n\nWhen an operational condition creates an immediate safety risk, do not continue normal execution until the condition is assessed.\n\n## Crowding\n\nWhen observed occupancy exceeds room capacity:\n\n1. confirm the occupancy signal\n2. identify rooms with sufficient capacity\n3. check schedule conflicts\n4. propose relocation or crowd-management actions\n5. obtain human approval before changing the event plan\n\n## Escalation\n\nHigh-severity incidents should receive priority over lower-severity operational issues.\n\nWhen several incidents affect the same event, consider their combined operational impact rather than treating each incident independently.",
+       "distance": 0.5858110960069624,
+       "similarity": 0.41418890399303765
+      },
+      {
+       "chunk_id": 3,
+       "document_id": 3,
+       "document_name": "event_sop.md",
+       "source": "data/knowledge/event_sop.md",
+       "chunk_index": 0,
+       "content": "# Event Standard Operating Procedure\n\n## Before an Event\n\nVerify:\n\n1. Room assignment\n2. Room capacity\n3. Assigned staff\n4. Assigned vendors\n5. Required equipment\n6. Known incidents\n\n## Operational Conflicts\n\nA double-booked room must not be used until the conflict is resolved.\n\nA replacement room must satisfy the event's capacity and scheduling requirements.\n\n## Incident Handling\n\nEvery incident should be:\n\n1. detected\n2. analyzed\n3. assigned an impact\n4. given one or more candidate response plans\n5. simulated before execution\n6. approved by an authorized human\n7. executed\n8. verified\n\n## Human Approval\n\nOperational changes must not be executed solely because an automated system proposed them.\n\nAn authorized human must explicitly approve the selected plan before execution.",
+       "distance": 0.6219085342260757,
+       "similarity": 0.3780914657739243
+      }
+     ]
     },
     "audit": [
      {
@@ -6300,7 +6858,7 @@
       "summary": "Move Robotics Final from C-204 to C-301",
       "plan_id": 1,
       "execution_id": null,
-      "created_at": "2026-12-29 16:12:58.572212+05:30"
+      "created_at": "2026-12-29 16:18:12.431846+05:30"
      },
      {
       "id": 2,
@@ -6312,7 +6870,7 @@
       "summary": "Move Robotics Final from C-204 to Main Auditorium",
       "plan_id": 2,
       "execution_id": null,
-      "created_at": "2026-12-29 16:12:58.572212+05:30"
+      "created_at": "2026-12-29 16:18:12.431846+05:30"
      }
     ]
    },
@@ -6329,13 +6887,13 @@
        "node": "execute",
        "ok": true,
        "summary": "2 steps carried out",
-       "ms": 10
+       "ms": 7
       },
       {
        "node": "verify",
        "ok": true,
        "summary": "3 of 3 checks passed",
-       "ms": 11
+       "ms": 10
       }
      ],
      "result": {
@@ -6479,9 +7037,9 @@
          ]
         },
         "error_message": null,
-        "started_at": "2026-12-29T16:12:58.698184+05:30",
-        "completed_at": "2026-12-29T16:12:58.702851+05:30",
-        "created_at": "2026-12-29T16:12:58.697880+05:30"
+        "started_at": "2026-12-29T16:18:12.634814+05:30",
+        "completed_at": "2026-12-29T16:18:12.638498+05:30",
+        "created_at": "2026-12-29T16:18:12.634528+05:30"
        }
       },
       "verification_result": {
@@ -6577,9 +7135,9 @@
          }
         },
         "error_message": null,
-        "started_at": "2026-12-29T16:12:58.698184+05:30",
-        "completed_at": "2026-12-29T16:12:58.702851+05:30",
-        "created_at": "2026-12-29T16:12:58.697880+05:30"
+        "started_at": "2026-12-29T16:18:12.634814+05:30",
+        "completed_at": "2026-12-29T16:18:12.638498+05:30",
+        "created_at": "2026-12-29T16:18:12.634528+05:30"
        }
       },
       "recovery_result": null,
@@ -6776,7 +7334,38 @@
         "summary": "Computer vision detected more people than the room capacity."
        }
       ],
-      "retrieved_context": []
+      "retrieved_context": [
+       {
+        "chunk_id": 6,
+        "document_id": 6,
+        "document_name": "venue_rules.md",
+        "source": "data/knowledge/venue_rules.md",
+        "chunk_index": 0,
+        "content": "# Venue Rules\n\n## Room Capacity\n\nA room must not be used when expected occupancy exceeds its rated capacity.\n\nThe expected occupancy for an event is the larger of the planned attendance and a reliable observed occupancy signal.\n\nIf observed occupancy exceeds room capacity, the event should be relocated to a suitable room before the event continues.\n\n## Room Assignment\n\nA room is suitable only when:\n\n- the room status is AVAILABLE\n- room capacity meets the required occupancy\n- no active reservation overlaps the requested event interval\n\n## GITAM Hyderabad Campus\n\nThe primary event venue is the GITAM Hyderabad Campus.\n\nKnown rooms:\n\n- Main Auditorium \u2014 capacity 500\n- C-204 \u2014 capacity 60\n- C-301 \u2014 capacity 120\n- AI Lab \u2014 capacity 40\n- Seminar Hall \u2014 capacity 80",
+        "distance": 0.4836546202117621,
+        "similarity": 0.5163453797882379
+       },
+       {
+        "chunk_id": 1,
+        "document_id": 1,
+        "document_name": "emergency_procedures.md",
+        "source": "data/knowledge/emergency_procedures.md",
+        "chunk_index": 0,
+        "content": "# Emergency Procedures\n\n## Immediate Safety\n\nSafety-related incidents take priority over schedule and cost optimization.\n\nWhen an operational condition creates an immediate safety risk, do not continue normal execution until the condition is assessed.\n\n## Crowding\n\nWhen observed occupancy exceeds room capacity:\n\n1. confirm the occupancy signal\n2. identify rooms with sufficient capacity\n3. check schedule conflicts\n4. propose relocation or crowd-management actions\n5. obtain human approval before changing the event plan\n\n## Escalation\n\nHigh-severity incidents should receive priority over lower-severity operational issues.\n\nWhen several incidents affect the same event, consider their combined operational impact rather than treating each incident independently.",
+        "distance": 0.5858110960069624,
+        "similarity": 0.41418890399303765
+       },
+       {
+        "chunk_id": 3,
+        "document_id": 3,
+        "document_name": "event_sop.md",
+        "source": "data/knowledge/event_sop.md",
+        "chunk_index": 0,
+        "content": "# Event Standard Operating Procedure\n\n## Before an Event\n\nVerify:\n\n1. Room assignment\n2. Room capacity\n3. Assigned staff\n4. Assigned vendors\n5. Required equipment\n6. Known incidents\n\n## Operational Conflicts\n\nA double-booked room must not be used until the conflict is resolved.\n\nA replacement room must satisfy the event's capacity and scheduling requirements.\n\n## Incident Handling\n\nEvery incident should be:\n\n1. detected\n2. analyzed\n3. assigned an impact\n4. given one or more candidate response plans\n5. simulated before execution\n6. approved by an authorized human\n7. executed\n8. verified\n\n## Human Approval\n\nOperational changes must not be executed solely because an automated system proposed them.\n\nAn authorized human must explicitly approve the selected plan before execution.",
+        "distance": 0.6219085342260757,
+        "similarity": 0.3780914657739243
+       }
+      ]
      },
      "audit": [
       {
@@ -6789,7 +7378,7 @@
        "summary": "Move Robotics Final from C-204 to C-301",
        "plan_id": 1,
        "execution_id": null,
-       "created_at": "2026-12-29 16:12:58.694600+05:30"
+       "created_at": "2026-12-29 16:18:12.631804+05:30"
       },
       {
        "id": 4,
@@ -6801,7 +7390,7 @@
        "summary": "Move Robotics Final from C-204 to C-301",
        "plan_id": 1,
        "execution_id": 1,
-       "created_at": "2026-12-29 16:12:58.702554+05:30"
+       "created_at": "2026-12-29 16:18:12.638235+05:30"
       },
       {
        "id": 5,
@@ -6813,7 +7402,7 @@
        "summary": "Move Robotics Final from C-204 to C-301",
        "plan_id": 1,
        "execution_id": 1,
-       "created_at": "2026-12-29 16:12:58.707827+05:30"
+       "created_at": "2026-12-29 16:18:12.641700+05:30"
       },
       {
        "id": 6,
@@ -6825,7 +7414,7 @@
        "summary": "C-204 exceeds expected occupancy",
        "plan_id": 1,
        "execution_id": null,
-       "created_at": "2026-12-29 16:12:58.707827+05:30"
+       "created_at": "2026-12-29 16:18:12.641700+05:30"
       },
       {
        "id": 7,
@@ -6837,7 +7426,7 @@
        "summary": "Room C-204 is double booked: settled by Move Robotics Final from C-204 to C-301",
        "plan_id": 1,
        "execution_id": null,
-       "created_at": "2026-12-29 16:12:58.707827+05:30"
+       "created_at": "2026-12-29 16:18:12.641700+05:30"
       }
      ],
      "resolved": [
@@ -6851,19 +7440,19 @@
        "node": "approval",
        "ok": true,
        "summary": "Approved",
-       "ms": 4
+       "ms": 3
       },
       {
        "node": "execute",
        "ok": true,
        "summary": "2 steps carried out",
-       "ms": 9
+       "ms": 8
       },
       {
        "node": "verify",
        "ok": true,
        "summary": "3 of 3 checks passed",
-       "ms": 10
+       "ms": 8
       }
      ],
      "result": {
@@ -7007,9 +7596,9 @@
          ]
         },
         "error_message": null,
-        "started_at": "2026-12-29T16:12:58.820362+05:30",
-        "completed_at": "2026-12-29T16:12:58.825123+05:30",
-        "created_at": "2026-12-29T16:12:58.820042+05:30"
+        "started_at": "2026-12-29T16:18:12.839911+05:30",
+        "completed_at": "2026-12-29T16:18:12.843943+05:30",
+        "created_at": "2026-12-29T16:18:12.839601+05:30"
        }
       },
       "verification_result": {
@@ -7105,9 +7694,9 @@
          }
         },
         "error_message": null,
-        "started_at": "2026-12-29T16:12:58.820362+05:30",
-        "completed_at": "2026-12-29T16:12:58.825123+05:30",
-        "created_at": "2026-12-29T16:12:58.820042+05:30"
+        "started_at": "2026-12-29T16:18:12.839911+05:30",
+        "completed_at": "2026-12-29T16:18:12.843943+05:30",
+        "created_at": "2026-12-29T16:18:12.839601+05:30"
        }
       },
       "recovery_result": null,
@@ -7304,7 +7893,38 @@
         "summary": "Computer vision detected more people than the room capacity."
        }
       ],
-      "retrieved_context": []
+      "retrieved_context": [
+       {
+        "chunk_id": 6,
+        "document_id": 6,
+        "document_name": "venue_rules.md",
+        "source": "data/knowledge/venue_rules.md",
+        "chunk_index": 0,
+        "content": "# Venue Rules\n\n## Room Capacity\n\nA room must not be used when expected occupancy exceeds its rated capacity.\n\nThe expected occupancy for an event is the larger of the planned attendance and a reliable observed occupancy signal.\n\nIf observed occupancy exceeds room capacity, the event should be relocated to a suitable room before the event continues.\n\n## Room Assignment\n\nA room is suitable only when:\n\n- the room status is AVAILABLE\n- room capacity meets the required occupancy\n- no active reservation overlaps the requested event interval\n\n## GITAM Hyderabad Campus\n\nThe primary event venue is the GITAM Hyderabad Campus.\n\nKnown rooms:\n\n- Main Auditorium \u2014 capacity 500\n- C-204 \u2014 capacity 60\n- C-301 \u2014 capacity 120\n- AI Lab \u2014 capacity 40\n- Seminar Hall \u2014 capacity 80",
+        "distance": 0.4836546202117621,
+        "similarity": 0.5163453797882379
+       },
+       {
+        "chunk_id": 1,
+        "document_id": 1,
+        "document_name": "emergency_procedures.md",
+        "source": "data/knowledge/emergency_procedures.md",
+        "chunk_index": 0,
+        "content": "# Emergency Procedures\n\n## Immediate Safety\n\nSafety-related incidents take priority over schedule and cost optimization.\n\nWhen an operational condition creates an immediate safety risk, do not continue normal execution until the condition is assessed.\n\n## Crowding\n\nWhen observed occupancy exceeds room capacity:\n\n1. confirm the occupancy signal\n2. identify rooms with sufficient capacity\n3. check schedule conflicts\n4. propose relocation or crowd-management actions\n5. obtain human approval before changing the event plan\n\n## Escalation\n\nHigh-severity incidents should receive priority over lower-severity operational issues.\n\nWhen several incidents affect the same event, consider their combined operational impact rather than treating each incident independently.",
+        "distance": 0.5858110960069624,
+        "similarity": 0.41418890399303765
+       },
+       {
+        "chunk_id": 3,
+        "document_id": 3,
+        "document_name": "event_sop.md",
+        "source": "data/knowledge/event_sop.md",
+        "chunk_index": 0,
+        "content": "# Event Standard Operating Procedure\n\n## Before an Event\n\nVerify:\n\n1. Room assignment\n2. Room capacity\n3. Assigned staff\n4. Assigned vendors\n5. Required equipment\n6. Known incidents\n\n## Operational Conflicts\n\nA double-booked room must not be used until the conflict is resolved.\n\nA replacement room must satisfy the event's capacity and scheduling requirements.\n\n## Incident Handling\n\nEvery incident should be:\n\n1. detected\n2. analyzed\n3. assigned an impact\n4. given one or more candidate response plans\n5. simulated before execution\n6. approved by an authorized human\n7. executed\n8. verified\n\n## Human Approval\n\nOperational changes must not be executed solely because an automated system proposed them.\n\nAn authorized human must explicitly approve the selected plan before execution.",
+        "distance": 0.6219085342260757,
+        "similarity": 0.3780914657739243
+       }
+      ]
      },
      "audit": [
       {
@@ -7317,7 +7937,7 @@
        "summary": "Move Robotics Final from C-204 to Main Auditorium",
        "plan_id": 2,
        "execution_id": null,
-       "created_at": "2026-12-29 16:12:58.816076+05:30"
+       "created_at": "2026-12-29 16:18:12.836706+05:30"
       },
       {
        "id": 4,
@@ -7329,7 +7949,7 @@
        "summary": "Move Robotics Final from C-204 to Main Auditorium",
        "plan_id": 2,
        "execution_id": 1,
-       "created_at": "2026-12-29 16:12:58.824770+05:30"
+       "created_at": "2026-12-29 16:18:12.843679+05:30"
       },
       {
        "id": 5,
@@ -7341,7 +7961,7 @@
        "summary": "Move Robotics Final from C-204 to Main Auditorium",
        "plan_id": 2,
        "execution_id": 1,
-       "created_at": "2026-12-29 16:12:58.829011+05:30"
+       "created_at": "2026-12-29 16:18:12.847117+05:30"
       },
       {
        "id": 6,
@@ -7353,7 +7973,7 @@
        "summary": "C-204 exceeds expected occupancy",
        "plan_id": 2,
        "execution_id": null,
-       "created_at": "2026-12-29 16:12:58.829011+05:30"
+       "created_at": "2026-12-29 16:18:12.847117+05:30"
       },
       {
        "id": 7,
@@ -7365,7 +7985,7 @@
        "summary": "Room C-204 is double booked: settled by Move Robotics Final from C-204 to Main Auditorium",
        "plan_id": 2,
        "execution_id": null,
-       "created_at": "2026-12-29 16:12:58.829011+05:30"
+       "created_at": "2026-12-29 16:18:12.847117+05:30"
       }
      ],
      "resolved": [
@@ -7379,7 +7999,7 @@
        "node": "approval",
        "ok": false,
        "summary": "Rejected",
-       "ms": 5
+       "ms": 3
       }
      ],
      "result": {
@@ -7678,7 +8298,38 @@
         "summary": "Computer vision detected more people than the room capacity."
        }
       ],
-      "retrieved_context": []
+      "retrieved_context": [
+       {
+        "chunk_id": 6,
+        "document_id": 6,
+        "document_name": "venue_rules.md",
+        "source": "data/knowledge/venue_rules.md",
+        "chunk_index": 0,
+        "content": "# Venue Rules\n\n## Room Capacity\n\nA room must not be used when expected occupancy exceeds its rated capacity.\n\nThe expected occupancy for an event is the larger of the planned attendance and a reliable observed occupancy signal.\n\nIf observed occupancy exceeds room capacity, the event should be relocated to a suitable room before the event continues.\n\n## Room Assignment\n\nA room is suitable only when:\n\n- the room status is AVAILABLE\n- room capacity meets the required occupancy\n- no active reservation overlaps the requested event interval\n\n## GITAM Hyderabad Campus\n\nThe primary event venue is the GITAM Hyderabad Campus.\n\nKnown rooms:\n\n- Main Auditorium \u2014 capacity 500\n- C-204 \u2014 capacity 60\n- C-301 \u2014 capacity 120\n- AI Lab \u2014 capacity 40\n- Seminar Hall \u2014 capacity 80",
+        "distance": 0.4836546202117621,
+        "similarity": 0.5163453797882379
+       },
+       {
+        "chunk_id": 1,
+        "document_id": 1,
+        "document_name": "emergency_procedures.md",
+        "source": "data/knowledge/emergency_procedures.md",
+        "chunk_index": 0,
+        "content": "# Emergency Procedures\n\n## Immediate Safety\n\nSafety-related incidents take priority over schedule and cost optimization.\n\nWhen an operational condition creates an immediate safety risk, do not continue normal execution until the condition is assessed.\n\n## Crowding\n\nWhen observed occupancy exceeds room capacity:\n\n1. confirm the occupancy signal\n2. identify rooms with sufficient capacity\n3. check schedule conflicts\n4. propose relocation or crowd-management actions\n5. obtain human approval before changing the event plan\n\n## Escalation\n\nHigh-severity incidents should receive priority over lower-severity operational issues.\n\nWhen several incidents affect the same event, consider their combined operational impact rather than treating each incident independently.",
+        "distance": 0.5858110960069624,
+        "similarity": 0.41418890399303765
+       },
+       {
+        "chunk_id": 3,
+        "document_id": 3,
+        "document_name": "event_sop.md",
+        "source": "data/knowledge/event_sop.md",
+        "chunk_index": 0,
+        "content": "# Event Standard Operating Procedure\n\n## Before an Event\n\nVerify:\n\n1. Room assignment\n2. Room capacity\n3. Assigned staff\n4. Assigned vendors\n5. Required equipment\n6. Known incidents\n\n## Operational Conflicts\n\nA double-booked room must not be used until the conflict is resolved.\n\nA replacement room must satisfy the event's capacity and scheduling requirements.\n\n## Incident Handling\n\nEvery incident should be:\n\n1. detected\n2. analyzed\n3. assigned an impact\n4. given one or more candidate response plans\n5. simulated before execution\n6. approved by an authorized human\n7. executed\n8. verified\n\n## Human Approval\n\nOperational changes must not be executed solely because an automated system proposed them.\n\nAn authorized human must explicitly approve the selected plan before execution.",
+        "distance": 0.6219085342260757,
+        "similarity": 0.3780914657739243
+       }
+      ]
      },
      "audit": [
       {
@@ -7691,7 +8342,7 @@
        "summary": "Move Robotics Final from C-204 to C-301",
        "plan_id": 1,
        "execution_id": null,
-       "created_at": "2026-12-29 16:12:58.934771+05:30"
+       "created_at": "2026-12-29 16:18:13.037941+05:30"
       }
      ],
      "resolved": []
@@ -7706,25 +8357,25 @@
        "node": "approval",
        "ok": true,
        "summary": "Approved",
-       "ms": 4
+       "ms": 3
       },
       {
        "node": "execute",
        "ok": true,
        "summary": "2 steps carried out",
-       "ms": 10
+       "ms": 8
       },
       {
        "node": "verify",
        "ok": false,
        "summary": "2 of 3 checks passed",
-       "ms": 8
+       "ms": 6
       },
       {
        "node": "recover",
        "ok": true,
        "summary": "Every change undone",
-       "ms": 7
+       "ms": 6
       }
      ],
      "result": {
@@ -7868,9 +8519,9 @@
          ]
         },
         "error_message": null,
-        "started_at": "2026-12-29T16:12:59.038859+05:30",
-        "completed_at": "2026-12-29T16:12:59.044351+05:30",
-        "created_at": "2026-12-29T16:12:59.038470+05:30"
+        "started_at": "2026-12-29T16:18:13.229406+05:30",
+        "completed_at": "2026-12-29T16:18:13.233584+05:30",
+        "created_at": "2026-12-29T16:18:13.228971+05:30"
        }
       },
       "verification_result": {
@@ -7966,9 +8617,9 @@
          }
         },
         "error_message": null,
-        "started_at": "2026-12-29T16:12:59.038859+05:30",
-        "completed_at": "2026-12-29T16:12:59.044351+05:30",
-        "created_at": "2026-12-29T16:12:59.038470+05:30"
+        "started_at": "2026-12-29T16:18:13.229406+05:30",
+        "completed_at": "2026-12-29T16:18:13.233584+05:30",
+        "created_at": "2026-12-29T16:18:13.228971+05:30"
        }
       },
       "recovery_result": {
@@ -8004,9 +8655,9 @@
          ]
         },
         "error_message": null,
-        "started_at": "2026-12-29T16:12:59.057428+05:30",
-        "completed_at": "2026-12-29T16:12:59.058564+05:30",
-        "created_at": "2026-12-29T16:12:59.056533+05:30"
+        "started_at": "2026-12-29T16:18:13.243151+05:30",
+        "completed_at": "2026-12-29T16:18:13.244202+05:30",
+        "created_at": "2026-12-29T16:18:13.242277+05:30"
        }
       },
       "approval_status": "APPROVED",
@@ -8202,7 +8853,38 @@
         "summary": "Computer vision detected more people than the room capacity."
        }
       ],
-      "retrieved_context": []
+      "retrieved_context": [
+       {
+        "chunk_id": 6,
+        "document_id": 6,
+        "document_name": "venue_rules.md",
+        "source": "data/knowledge/venue_rules.md",
+        "chunk_index": 0,
+        "content": "# Venue Rules\n\n## Room Capacity\n\nA room must not be used when expected occupancy exceeds its rated capacity.\n\nThe expected occupancy for an event is the larger of the planned attendance and a reliable observed occupancy signal.\n\nIf observed occupancy exceeds room capacity, the event should be relocated to a suitable room before the event continues.\n\n## Room Assignment\n\nA room is suitable only when:\n\n- the room status is AVAILABLE\n- room capacity meets the required occupancy\n- no active reservation overlaps the requested event interval\n\n## GITAM Hyderabad Campus\n\nThe primary event venue is the GITAM Hyderabad Campus.\n\nKnown rooms:\n\n- Main Auditorium \u2014 capacity 500\n- C-204 \u2014 capacity 60\n- C-301 \u2014 capacity 120\n- AI Lab \u2014 capacity 40\n- Seminar Hall \u2014 capacity 80",
+        "distance": 0.4836546202117621,
+        "similarity": 0.5163453797882379
+       },
+       {
+        "chunk_id": 1,
+        "document_id": 1,
+        "document_name": "emergency_procedures.md",
+        "source": "data/knowledge/emergency_procedures.md",
+        "chunk_index": 0,
+        "content": "# Emergency Procedures\n\n## Immediate Safety\n\nSafety-related incidents take priority over schedule and cost optimization.\n\nWhen an operational condition creates an immediate safety risk, do not continue normal execution until the condition is assessed.\n\n## Crowding\n\nWhen observed occupancy exceeds room capacity:\n\n1. confirm the occupancy signal\n2. identify rooms with sufficient capacity\n3. check schedule conflicts\n4. propose relocation or crowd-management actions\n5. obtain human approval before changing the event plan\n\n## Escalation\n\nHigh-severity incidents should receive priority over lower-severity operational issues.\n\nWhen several incidents affect the same event, consider their combined operational impact rather than treating each incident independently.",
+        "distance": 0.5858110960069624,
+        "similarity": 0.41418890399303765
+       },
+       {
+        "chunk_id": 3,
+        "document_id": 3,
+        "document_name": "event_sop.md",
+        "source": "data/knowledge/event_sop.md",
+        "chunk_index": 0,
+        "content": "# Event Standard Operating Procedure\n\n## Before an Event\n\nVerify:\n\n1. Room assignment\n2. Room capacity\n3. Assigned staff\n4. Assigned vendors\n5. Required equipment\n6. Known incidents\n\n## Operational Conflicts\n\nA double-booked room must not be used until the conflict is resolved.\n\nA replacement room must satisfy the event's capacity and scheduling requirements.\n\n## Incident Handling\n\nEvery incident should be:\n\n1. detected\n2. analyzed\n3. assigned an impact\n4. given one or more candidate response plans\n5. simulated before execution\n6. approved by an authorized human\n7. executed\n8. verified\n\n## Human Approval\n\nOperational changes must not be executed solely because an automated system proposed them.\n\nAn authorized human must explicitly approve the selected plan before execution.",
+        "distance": 0.6219085342260757,
+        "similarity": 0.3780914657739243
+       }
+      ]
      },
      "audit": [
       {
@@ -8215,7 +8897,7 @@
        "summary": "Move Robotics Final from C-204 to C-301",
        "plan_id": 1,
        "execution_id": null,
-       "created_at": "2026-12-29 16:12:59.035212+05:30"
+       "created_at": "2026-12-29 16:18:13.226052+05:30"
       },
       {
        "id": 4,
@@ -8227,7 +8909,7 @@
        "summary": "Move Robotics Final from C-204 to C-301",
        "plan_id": 1,
        "execution_id": 1,
-       "created_at": "2026-12-29 16:12:59.043064+05:30"
+       "created_at": "2026-12-29 16:18:13.233324+05:30"
       },
       {
        "id": 5,
@@ -8239,7 +8921,7 @@
        "summary": "C-301 has 1 overlapping event.",
        "plan_id": 1,
        "execution_id": 1,
-       "created_at": "2026-12-29 16:12:59.050542+05:30"
+       "created_at": "2026-12-29 16:18:13.237610+05:30"
       },
       {
        "id": 6,
@@ -8251,7 +8933,7 @@
        "summary": "Undid: Move Robotics Final from C-204 to C-301",
        "plan_id": 1,
        "execution_id": 2,
-       "created_at": "2026-12-29 16:12:59.056533+05:30"
+       "created_at": "2026-12-29 16:18:13.242277+05:30"
       }
      ],
      "resolved": []

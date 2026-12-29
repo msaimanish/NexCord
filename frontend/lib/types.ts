@@ -57,6 +57,8 @@ export type Step = { node: NodeName; ok: boolean; summary: string; ms: number };
 
 export type ToolResult = {
   success: boolean;
+  /** Set when contact was lost: true if the plan had already begun. */
+  started?: boolean;
   error?: string | null;
   execution?: {
     id: number;

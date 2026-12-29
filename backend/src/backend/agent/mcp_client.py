@@ -1,9 +1,12 @@
 import asyncio
 import json
+import logging
 import os
 from typing import Any
 
 from mcp import Client
+
+logger = logging.getLogger(__name__)
 
 MCP_URL = os.getenv("MCP_URL", "http://127.0.0.1:8001/mcp")
 
@@ -22,7 +25,8 @@ class NexCordMCPClient:
         try:
             result = asyncio.run(self._call(tool, arguments))
         except Exception as exc:
-            return {"success": False, "error": f"The MCP server could not be reached: {exc}"}
+            logger.warning("MCP call %s failed: %s", tool, exc)
+            return {"success": False, "unreachable": True, "error": "The MCP server could not be reached."}
         if getattr(result, "is_error", False) or not result.content:
             return {"success": False, "error": f"The MCP tool {tool} failed."}
         return json.loads(result.content[0].text)

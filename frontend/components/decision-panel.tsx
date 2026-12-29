@@ -29,7 +29,7 @@ export function DecisionPanel(props: Props) {
       <section aria-label="Outcome" className="px-5 py-6 sm:px-8 lg:px-6">
         <h2 className={`text-xl font-semibold tracking-tight ${TONE[outcome.tone]}`}>{outcome.title}</h2>
         <p className="mt-2 text-zinc-300">{outcome.detail}</p>
-        {result.selected_plan && result.status !== "NO_VALID_PLAN" && <Changes plan={result.selected_plan} done={result.execution_result?.success === true && !result.recovery_result} />}
+        {result.selected_plan && result.status !== "NO_VALID_PLAN" && !result.execution_result?.started && <Changes plan={result.selected_plan} done={result.execution_result?.success === true && !result.recovery_result} />}
         {checks.length > 0 && (
           <div className="mt-6">
             <h3 className="mb-3 text-sm font-medium text-white">What NexCord checked afterwards</h3>

@@ -8,6 +8,7 @@ from backend.response.lifecycle import (
     reject_plan,
     simulate_plan,
     verify_execution,
+    withdraw_approval,
 )
 
 __all__ = [
@@ -18,4 +19,5 @@ __all__ = [
     "reject_plan",
     "simulate_plan",
     "verify_execution",
+    "withdraw_approval",
 ]

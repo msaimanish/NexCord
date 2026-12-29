@@ -9,7 +9,7 @@ from seed import seed
 SAFE_NAMES = ("test", "eval")
 
 
-def reset_database(keep_knowledge: bool = False) -> None:
+def reset_database() -> None:
     """Empty every table and seed the demo event again.
 
     This deletes data, so it refuses to touch a database that is not
@@ -22,11 +22,7 @@ def reset_database(keep_knowledge: bool = False) -> None:
             "Use one whose name contains 'test' or 'eval'."
         )
 
-    tables = ", ".join(
-        f'"{table.name}"'
-        for table in Base.metadata.sorted_tables
-        if not (keep_knowledge and table.name.startswith("knowledge_"))
-    )
+    tables = ", ".join(f'"{table.name}"' for table in Base.metadata.sorted_tables)
     with SessionLocal() as db:
         db.execute(text(f"TRUNCATE {tables} RESTART IDENTITY CASCADE"))
         db.commit()

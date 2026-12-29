@@ -7,7 +7,7 @@ at once cannot run the same plan twice.
 
 from datetime import UTC, datetime
 
-from sqlalchemy import select
+from sqlalchemy import select, update
 from sqlalchemy.orm import Session
 
 from backend.models import Execution, Incident, Person, Plan, PlanAction
@@ -26,6 +26,15 @@ def _now() -> datetime:
 
 def _lock_plan(db: Session, plan_id: int) -> Plan | None:
     return db.get(Plan, plan_id, with_for_update=True, populate_existing=True)
+
+
+def _retire(db: Session, incident_id: int, *statuses: str) -> None:
+    """Take unused plans out of play. One statement, so it cannot overwrite a plan that just started."""
+    db.execute(
+        update(Plan)
+        .where(Plan.incident_id == incident_id, Plan.status.in_(statuses))
+        .values(status="SUPERSEDED")
+    )
 
 
 def _before_after(plan: Plan) -> tuple[dict, dict]:
@@ -48,6 +57,8 @@ def generate_candidate_plans(db: Session, incident_id: int) -> list[Plan] | None
         db.rollback()
         return []
 
+    # An approval that never ran is out of date by now, so it must not run later.
+    _retire(db, incident_id, "APPROVED")
     impact = analyze_incident_impact(db, incident_id)
     current = []
     for plan in list_plans_for_incident(db, incident_id):
@@ -129,6 +140,18 @@ def reject_plan(db: Session, plan_id: int, rejected_by_person_id: int) -> tuple[
     )
     db.commit()
     return plan, None
+
+
+def withdraw_approval(db: Session, plan_id: int, reason: str) -> bool:
+    """Cancel an approved plan that never started. False when it did start."""
+    plan = _lock_plan(db, plan_id)
+    if plan is None or plan.status != "APPROVED":
+        db.rollback()
+        return False
+    plan.status = "SUPERSEDED"
+    audit.record(db, "plan.withdrawn", plan.incident_id, summary=reason, plan=plan)
+    db.commit()
+    return True
 
 
 def commit_plan(db: Session, plan_id: int) -> tuple[Execution | None, str | None]:
@@ -246,9 +269,7 @@ def _resolve(db: Session, incident: Incident, plan: Plan) -> None:
     for item in settled:
         item.status = "RESOLVED"
         item.resolved_at = _now()
-        for leftover in list_plans_for_incident(db, item.id):
-            if leftover.status in ("PROPOSED", "APPROVED"):
-                leftover.status = "SUPERSEDED"
+        _retire(db, item.id, "PROPOSED", "APPROVED")
         audit.record(
             db,
             "incident.resolved",

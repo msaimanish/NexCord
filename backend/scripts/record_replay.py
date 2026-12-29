@@ -11,7 +11,9 @@ Start the API and the risk model on the same database first to include risk scor
 
 import json
 from collections.abc import Iterator
-from datetime import datetime, timezone
+from contextlib import redirect_stdout
+from datetime import UTC, datetime
+from io import StringIO
 from pathlib import Path
 
 from backend.agent import runner
@@ -76,10 +78,16 @@ def collect(events: Iterator[dict], after_execute=None) -> dict:
     return {"steps": steps, "result": json.loads(json.dumps(kept, default=str))}
 
 
+def fresh_event() -> None:
+    reset_database()
+    with redirect_stdout(StringIO()):
+        ingest_knowledge()
+
+
 def play(incident: dict, plan_id: int | None = None, approved: bool = True, twist: str | None = None) -> dict:
     """Run one incident from a clean database, and one decision when asked for."""
-    reset_database(keep_knowledge=True)
-    thread = f"replay-{incident['id']}-{datetime.now(timezone.utc).timestamp()}"
+    fresh_event()
+    thread = f"replay-{incident['id']}-{datetime.now(UTC).timestamp()}"
     request = REQUESTS[incident["type"]]
     start = collect(runner.start(request, incident["event_id"], thread, ORGANIZER, incident["id"]))
     start["audit"], seen = audit_since(0)
@@ -104,8 +112,7 @@ def play(incident: dict, plan_id: int | None = None, approved: bool = True, twis
 
 def main() -> None:
     NexCordMCPClient.target = mcp
-    reset_database()
-    ingest_knowledge()
+    fresh_event()
     with SessionLocal() as db:
         incidents = dump(IncidentRead, list_incidents(db))
         events = dump(EventRead, list_events(db))
@@ -118,6 +125,8 @@ def main() -> None:
     for incident in incidents:
         start = play(incident)
         plans = [p for p in start["result"]["simulated_plans"] if p["simulation_success"]]
+        if not start["result"]["retrieved_context"] or not start["result"]["predictions"]:
+            raise SystemExit("Knowledge search or the risk model did not answer. Nothing was saved.")
         kind, description = TWISTS[incident["type"]]
         best = start["result"]["selected_plan"]
         runs[incident["id"]] = {
@@ -143,7 +152,7 @@ def main() -> None:
     OUTPUT.write_text(
         json.dumps(
             {
-                "recorded_at": datetime.now(timezone.utc).isoformat(),
+                "recorded_at": datetime.now(UTC).isoformat(),
                 "operator": operator,
                 "incidents": incidents,
                 "events": events,

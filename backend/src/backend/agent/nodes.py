@@ -23,6 +23,7 @@ from backend.services.plan_service import (
     generate_candidate_plans,
     reject_plan,
     simulate_plan,
+    withdraw_approval,
 )
 
 logger = logging.getLogger(__name__)
@@ -280,11 +281,19 @@ def approval_node(state: AgentState) -> dict:
 
 
 def execute_node(state: AgentState) -> dict:
-    return {
-        "execution_result": NexCordMCPClient().call(
-            "commit_plan", {"plan_id": state["selected_plan"]["plan_id"]}
+    plan_id = state["selected_plan"]["plan_id"]
+    result = NexCordMCPClient().call("commit_plan", {"plan_id": plan_id})
+    if result.get("unreachable"):
+        # The call may have failed before or after the plan started, so look instead of guessing.
+        with SessionLocal() as db:
+            withdrawn = withdraw_approval(db, plan_id, result["error"])
+        result["started"] = not withdrawn
+        result["error"] += (
+            " Nothing was changed, and the approval was withdrawn."
+            if withdrawn
+            else " The plan had already started, so check what changed before doing anything else."
         )
-    }
+    return {"execution_result": result}
 
 
 def _execution_id(state: AgentState) -> int:

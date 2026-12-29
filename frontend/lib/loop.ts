@@ -102,7 +102,7 @@ export function outcomeOf(result: RunResult): Outcome | null {
         };
   }
   if (!ran.success) {
-    return { tone: "bad", title: "Did not run", detail: `${ran.error ?? "The plan could not start."} Check the incident before trying again.` };
+    return { tone: "bad", title: ran.started ? "Not confirmed" : "Did not run", detail: ran.error ?? "The plan could not start." };
   }
   if (checked?.success) {
     return { tone: "good", title: "Fixed and verified", detail: "The change is in place, and every check on the result passed." };

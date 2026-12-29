@@ -16,6 +16,7 @@ for (const incident of recording.incidents) {
     assert.equal(recording.runs[incident.id].request, askFor(incident.type), "the recorded question is the one the button asks");
     const first = await fresh().run(ask, none);
     assert.equal(first.status, "AWAITING_APPROVAL");
+    assert.ok(first.retrieved_context.length > 0 && first.predictions, "guidance and the risk score were recorded");
     for (const plan of first.simulated_plans.filter((item) => item.simulation_success)) {
       const source = fresh();
       const { thread_id: threadId } = await source.run(ask, none);
