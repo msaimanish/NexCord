@@ -188,7 +188,7 @@ export function Workspace({ source, onRestart }: { source: Source; onRestart?: (
         <div className="flex items-center gap-3">
           <span aria-hidden className="flex size-9 items-center justify-center rounded-xl bg-white text-sm font-bold text-black">N</span>
           <span className="text-lg font-semibold tracking-tight text-white">NexCord</span>
-          <span className="text-sm text-zinc-400 max-md:hidden">GITAM TechFest 2026</span>
+          <span className="text-sm text-zinc-400 max-md:hidden">Tech Event</span>
         </div>
         <nav aria-label="Views" className="flex gap-1">
           {tab("incidents", "Incidents")}

@@ -124,6 +124,6 @@ cd backend && uv run python -m evaluation.runner --all
 - Person detection was tried on sample images, not a live camera.
 - It is not an emergency or life-safety system.
 
-GITAM TechFest 2026 is used as an example event. NexCord is designed for incident management across live events.
+The demo uses a sample tech event. NexCord is designed for incident management across live events.
 
 [MIT License](LICENSE).

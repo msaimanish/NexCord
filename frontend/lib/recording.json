@@ -107,7 +107,7 @@
   {
    "id": 1,
    "name": "Opening Ceremony",
-   "description": "Opening ceremony for GITAM TechFest 2026.",
+   "description": "Opening ceremony for the tech event.",
    "start_time": "2026-10-10T09:00:00+05:30",
    "end_time": "2026-10-10T10:30:00+05:30",
    "status": "SCHEDULED",
@@ -1792,7 +1792,7 @@
        "document_name": "venue_rules.md",
        "source": "data/knowledge/venue_rules.md",
        "chunk_index": 0,
-       "content": "# Venue Rules\n\n## Room Capacity\n\nA room must not be used when expected occupancy exceeds its rated capacity.\n\nThe expected occupancy for an event is the larger of the planned attendance and a reliable observed occupancy signal.\n\nIf observed occupancy exceeds room capacity, the event should be relocated to a suitable room before the event continues.\n\n## Room Assignment\n\nA room is suitable only when:\n\n- the room status is AVAILABLE\n- room capacity meets the required occupancy\n- no active reservation overlaps the requested event interval\n\n## GITAM Hyderabad Campus\n\nThe primary event venue is the GITAM Hyderabad Campus.\n\nKnown rooms:\n\n- Main Auditorium \u2014 capacity 500\n- C-204 \u2014 capacity 60\n- C-301 \u2014 capacity 120\n- AI Lab \u2014 capacity 40\n- Seminar Hall \u2014 capacity 80",
+       "content": "# Venue Rules\n\n## Room Capacity\n\nA room must not be used when expected occupancy exceeds its rated capacity.\n\nThe expected occupancy for an event is the larger of the planned attendance and a reliable observed occupancy signal.\n\nIf observed occupancy exceeds room capacity, the event should be relocated to a suitable room before the event continues.\n\n## Room Assignment\n\nA room is suitable only when:\n\n- the room status is AVAILABLE\n- room capacity meets the required occupancy\n- no active reservation overlaps the requested event interval\n\n## Tech Event Venue\n\nThe primary event venue is the Tech Event Venue.\n\nKnown rooms:\n\n- Main Auditorium \u2014 capacity 500\n- C-204 \u2014 capacity 60\n- C-301 \u2014 capacity 120\n- AI Lab \u2014 capacity 40\n- Seminar Hall \u2014 capacity 80",
        "distance": 0.43133459722973055,
        "similarity": 0.5686654027702694
       },
@@ -2312,7 +2312,7 @@
         "document_name": "venue_rules.md",
         "source": "data/knowledge/venue_rules.md",
         "chunk_index": 0,
-        "content": "# Venue Rules\n\n## Room Capacity\n\nA room must not be used when expected occupancy exceeds its rated capacity.\n\nThe expected occupancy for an event is the larger of the planned attendance and a reliable observed occupancy signal.\n\nIf observed occupancy exceeds room capacity, the event should be relocated to a suitable room before the event continues.\n\n## Room Assignment\n\nA room is suitable only when:\n\n- the room status is AVAILABLE\n- room capacity meets the required occupancy\n- no active reservation overlaps the requested event interval\n\n## GITAM Hyderabad Campus\n\nThe primary event venue is the GITAM Hyderabad Campus.\n\nKnown rooms:\n\n- Main Auditorium \u2014 capacity 500\n- C-204 \u2014 capacity 60\n- C-301 \u2014 capacity 120\n- AI Lab \u2014 capacity 40\n- Seminar Hall \u2014 capacity 80",
+        "content": "# Venue Rules\n\n## Room Capacity\n\nA room must not be used when expected occupancy exceeds its rated capacity.\n\nThe expected occupancy for an event is the larger of the planned attendance and a reliable observed occupancy signal.\n\nIf observed occupancy exceeds room capacity, the event should be relocated to a suitable room before the event continues.\n\n## Room Assignment\n\nA room is suitable only when:\n\n- the room status is AVAILABLE\n- room capacity meets the required occupancy\n- no active reservation overlaps the requested event interval\n\n## Tech Event Venue\n\nThe primary event venue is the Tech Event Venue.\n\nKnown rooms:\n\n- Main Auditorium \u2014 capacity 500\n- C-204 \u2014 capacity 60\n- C-301 \u2014 capacity 120\n- AI Lab \u2014 capacity 40\n- Seminar Hall \u2014 capacity 80",
         "distance": 0.43133459722973055,
         "similarity": 0.5686654027702694
        },
@@ -2871,7 +2871,7 @@
         "document_name": "venue_rules.md",
         "source": "data/knowledge/venue_rules.md",
         "chunk_index": 0,
-        "content": "# Venue Rules\n\n## Room Capacity\n\nA room must not be used when expected occupancy exceeds its rated capacity.\n\nThe expected occupancy for an event is the larger of the planned attendance and a reliable observed occupancy signal.\n\nIf observed occupancy exceeds room capacity, the event should be relocated to a suitable room before the event continues.\n\n## Room Assignment\n\nA room is suitable only when:\n\n- the room status is AVAILABLE\n- room capacity meets the required occupancy\n- no active reservation overlaps the requested event interval\n\n## GITAM Hyderabad Campus\n\nThe primary event venue is the GITAM Hyderabad Campus.\n\nKnown rooms:\n\n- Main Auditorium \u2014 capacity 500\n- C-204 \u2014 capacity 60\n- C-301 \u2014 capacity 120\n- AI Lab \u2014 capacity 40\n- Seminar Hall \u2014 capacity 80",
+        "content": "# Venue Rules\n\n## Room Capacity\n\nA room must not be used when expected occupancy exceeds its rated capacity.\n\nThe expected occupancy for an event is the larger of the planned attendance and a reliable observed occupancy signal.\n\nIf observed occupancy exceeds room capacity, the event should be relocated to a suitable room before the event continues.\n\n## Room Assignment\n\nA room is suitable only when:\n\n- the room status is AVAILABLE\n- room capacity meets the required occupancy\n- no active reservation overlaps the requested event interval\n\n## Tech Event Venue\n\nThe primary event venue is the Tech Event Venue.\n\nKnown rooms:\n\n- Main Auditorium \u2014 capacity 500\n- C-204 \u2014 capacity 60\n- C-301 \u2014 capacity 120\n- AI Lab \u2014 capacity 40\n- Seminar Hall \u2014 capacity 80",
         "distance": 0.43133459722973055,
         "similarity": 0.5686654027702694
        },
@@ -3276,7 +3276,7 @@
         "document_name": "venue_rules.md",
         "source": "data/knowledge/venue_rules.md",
         "chunk_index": 0,
-        "content": "# Venue Rules\n\n## Room Capacity\n\nA room must not be used when expected occupancy exceeds its rated capacity.\n\nThe expected occupancy for an event is the larger of the planned attendance and a reliable observed occupancy signal.\n\nIf observed occupancy exceeds room capacity, the event should be relocated to a suitable room before the event continues.\n\n## Room Assignment\n\nA room is suitable only when:\n\n- the room status is AVAILABLE\n- room capacity meets the required occupancy\n- no active reservation overlaps the requested event interval\n\n## GITAM Hyderabad Campus\n\nThe primary event venue is the GITAM Hyderabad Campus.\n\nKnown rooms:\n\n- Main Auditorium \u2014 capacity 500\n- C-204 \u2014 capacity 60\n- C-301 \u2014 capacity 120\n- AI Lab \u2014 capacity 40\n- Seminar Hall \u2014 capacity 80",
+        "content": "# Venue Rules\n\n## Room Capacity\n\nA room must not be used when expected occupancy exceeds its rated capacity.\n\nThe expected occupancy for an event is the larger of the planned attendance and a reliable observed occupancy signal.\n\nIf observed occupancy exceeds room capacity, the event should be relocated to a suitable room before the event continues.\n\n## Room Assignment\n\nA room is suitable only when:\n\n- the room status is AVAILABLE\n- room capacity meets the required occupancy\n- no active reservation overlaps the requested event interval\n\n## Tech Event Venue\n\nThe primary event venue is the Tech Event Venue.\n\nKnown rooms:\n\n- Main Auditorium \u2014 capacity 500\n- C-204 \u2014 capacity 60\n- C-301 \u2014 capacity 120\n- AI Lab \u2014 capacity 40\n- Seminar Hall \u2014 capacity 80",
         "distance": 0.43133459722973055,
         "similarity": 0.5686654027702694
        },
@@ -3831,7 +3831,7 @@
         "document_name": "venue_rules.md",
         "source": "data/knowledge/venue_rules.md",
         "chunk_index": 0,
-        "content": "# Venue Rules\n\n## Room Capacity\n\nA room must not be used when expected occupancy exceeds its rated capacity.\n\nThe expected occupancy for an event is the larger of the planned attendance and a reliable observed occupancy signal.\n\nIf observed occupancy exceeds room capacity, the event should be relocated to a suitable room before the event continues.\n\n## Room Assignment\n\nA room is suitable only when:\n\n- the room status is AVAILABLE\n- room capacity meets the required occupancy\n- no active reservation overlaps the requested event interval\n\n## GITAM Hyderabad Campus\n\nThe primary event venue is the GITAM Hyderabad Campus.\n\nKnown rooms:\n\n- Main Auditorium \u2014 capacity 500\n- C-204 \u2014 capacity 60\n- C-301 \u2014 capacity 120\n- AI Lab \u2014 capacity 40\n- Seminar Hall \u2014 capacity 80",
+        "content": "# Venue Rules\n\n## Room Capacity\n\nA room must not be used when expected occupancy exceeds its rated capacity.\n\nThe expected occupancy for an event is the larger of the planned attendance and a reliable observed occupancy signal.\n\nIf observed occupancy exceeds room capacity, the event should be relocated to a suitable room before the event continues.\n\n## Room Assignment\n\nA room is suitable only when:\n\n- the room status is AVAILABLE\n- room capacity meets the required occupancy\n- no active reservation overlaps the requested event interval\n\n## Tech Event Venue\n\nThe primary event venue is the Tech Event Venue.\n\nKnown rooms:\n\n- Main Auditorium \u2014 capacity 500\n- C-204 \u2014 capacity 60\n- C-301 \u2014 capacity 120\n- AI Lab \u2014 capacity 40\n- Seminar Hall \u2014 capacity 80",
         "distance": 0.43133459722973055,
         "similarity": 0.5686654027702694
        },
@@ -6831,7 +6831,7 @@
        "document_name": "venue_rules.md",
        "source": "data/knowledge/venue_rules.md",
        "chunk_index": 0,
-       "content": "# Venue Rules\n\n## Room Capacity\n\nA room must not be used when expected occupancy exceeds its rated capacity.\n\nThe expected occupancy for an event is the larger of the planned attendance and a reliable observed occupancy signal.\n\nIf observed occupancy exceeds room capacity, the event should be relocated to a suitable room before the event continues.\n\n## Room Assignment\n\nA room is suitable only when:\n\n- the room status is AVAILABLE\n- room capacity meets the required occupancy\n- no active reservation overlaps the requested event interval\n\n## GITAM Hyderabad Campus\n\nThe primary event venue is the GITAM Hyderabad Campus.\n\nKnown rooms:\n\n- Main Auditorium \u2014 capacity 500\n- C-204 \u2014 capacity 60\n- C-301 \u2014 capacity 120\n- AI Lab \u2014 capacity 40\n- Seminar Hall \u2014 capacity 80",
+       "content": "# Venue Rules\n\n## Room Capacity\n\nA room must not be used when expected occupancy exceeds its rated capacity.\n\nThe expected occupancy for an event is the larger of the planned attendance and a reliable observed occupancy signal.\n\nIf observed occupancy exceeds room capacity, the event should be relocated to a suitable room before the event continues.\n\n## Room Assignment\n\nA room is suitable only when:\n\n- the room status is AVAILABLE\n- room capacity meets the required occupancy\n- no active reservation overlaps the requested event interval\n\n## Tech Event Venue\n\nThe primary event venue is the Tech Event Venue.\n\nKnown rooms:\n\n- Main Auditorium \u2014 capacity 500\n- C-204 \u2014 capacity 60\n- C-301 \u2014 capacity 120\n- AI Lab \u2014 capacity 40\n- Seminar Hall \u2014 capacity 80",
        "distance": 0.4836546202117621,
        "similarity": 0.5163453797882379
       },
@@ -7351,7 +7351,7 @@
         "document_name": "venue_rules.md",
         "source": "data/knowledge/venue_rules.md",
         "chunk_index": 0,
-        "content": "# Venue Rules\n\n## Room Capacity\n\nA room must not be used when expected occupancy exceeds its rated capacity.\n\nThe expected occupancy for an event is the larger of the planned attendance and a reliable observed occupancy signal.\n\nIf observed occupancy exceeds room capacity, the event should be relocated to a suitable room before the event continues.\n\n## Room Assignment\n\nA room is suitable only when:\n\n- the room status is AVAILABLE\n- room capacity meets the required occupancy\n- no active reservation overlaps the requested event interval\n\n## GITAM Hyderabad Campus\n\nThe primary event venue is the GITAM Hyderabad Campus.\n\nKnown rooms:\n\n- Main Auditorium \u2014 capacity 500\n- C-204 \u2014 capacity 60\n- C-301 \u2014 capacity 120\n- AI Lab \u2014 capacity 40\n- Seminar Hall \u2014 capacity 80",
+        "content": "# Venue Rules\n\n## Room Capacity\n\nA room must not be used when expected occupancy exceeds its rated capacity.\n\nThe expected occupancy for an event is the larger of the planned attendance and a reliable observed occupancy signal.\n\nIf observed occupancy exceeds room capacity, the event should be relocated to a suitable room before the event continues.\n\n## Room Assignment\n\nA room is suitable only when:\n\n- the room status is AVAILABLE\n- room capacity meets the required occupancy\n- no active reservation overlaps the requested event interval\n\n## Tech Event Venue\n\nThe primary event venue is the Tech Event Venue.\n\nKnown rooms:\n\n- Main Auditorium \u2014 capacity 500\n- C-204 \u2014 capacity 60\n- C-301 \u2014 capacity 120\n- AI Lab \u2014 capacity 40\n- Seminar Hall \u2014 capacity 80",
         "distance": 0.4836546202117621,
         "similarity": 0.5163453797882379
        },
@@ -7910,7 +7910,7 @@
         "document_name": "venue_rules.md",
         "source": "data/knowledge/venue_rules.md",
         "chunk_index": 0,
-        "content": "# Venue Rules\n\n## Room Capacity\n\nA room must not be used when expected occupancy exceeds its rated capacity.\n\nThe expected occupancy for an event is the larger of the planned attendance and a reliable observed occupancy signal.\n\nIf observed occupancy exceeds room capacity, the event should be relocated to a suitable room before the event continues.\n\n## Room Assignment\n\nA room is suitable only when:\n\n- the room status is AVAILABLE\n- room capacity meets the required occupancy\n- no active reservation overlaps the requested event interval\n\n## GITAM Hyderabad Campus\n\nThe primary event venue is the GITAM Hyderabad Campus.\n\nKnown rooms:\n\n- Main Auditorium \u2014 capacity 500\n- C-204 \u2014 capacity 60\n- C-301 \u2014 capacity 120\n- AI Lab \u2014 capacity 40\n- Seminar Hall \u2014 capacity 80",
+        "content": "# Venue Rules\n\n## Room Capacity\n\nA room must not be used when expected occupancy exceeds its rated capacity.\n\nThe expected occupancy for an event is the larger of the planned attendance and a reliable observed occupancy signal.\n\nIf observed occupancy exceeds room capacity, the event should be relocated to a suitable room before the event continues.\n\n## Room Assignment\n\nA room is suitable only when:\n\n- the room status is AVAILABLE\n- room capacity meets the required occupancy\n- no active reservation overlaps the requested event interval\n\n## Tech Event Venue\n\nThe primary event venue is the Tech Event Venue.\n\nKnown rooms:\n\n- Main Auditorium \u2014 capacity 500\n- C-204 \u2014 capacity 60\n- C-301 \u2014 capacity 120\n- AI Lab \u2014 capacity 40\n- Seminar Hall \u2014 capacity 80",
         "distance": 0.4836546202117621,
         "similarity": 0.5163453797882379
        },
@@ -8315,7 +8315,7 @@
         "document_name": "venue_rules.md",
         "source": "data/knowledge/venue_rules.md",
         "chunk_index": 0,
-        "content": "# Venue Rules\n\n## Room Capacity\n\nA room must not be used when expected occupancy exceeds its rated capacity.\n\nThe expected occupancy for an event is the larger of the planned attendance and a reliable observed occupancy signal.\n\nIf observed occupancy exceeds room capacity, the event should be relocated to a suitable room before the event continues.\n\n## Room Assignment\n\nA room is suitable only when:\n\n- the room status is AVAILABLE\n- room capacity meets the required occupancy\n- no active reservation overlaps the requested event interval\n\n## GITAM Hyderabad Campus\n\nThe primary event venue is the GITAM Hyderabad Campus.\n\nKnown rooms:\n\n- Main Auditorium \u2014 capacity 500\n- C-204 \u2014 capacity 60\n- C-301 \u2014 capacity 120\n- AI Lab \u2014 capacity 40\n- Seminar Hall \u2014 capacity 80",
+        "content": "# Venue Rules\n\n## Room Capacity\n\nA room must not be used when expected occupancy exceeds its rated capacity.\n\nThe expected occupancy for an event is the larger of the planned attendance and a reliable observed occupancy signal.\n\nIf observed occupancy exceeds room capacity, the event should be relocated to a suitable room before the event continues.\n\n## Room Assignment\n\nA room is suitable only when:\n\n- the room status is AVAILABLE\n- room capacity meets the required occupancy\n- no active reservation overlaps the requested event interval\n\n## Tech Event Venue\n\nThe primary event venue is the Tech Event Venue.\n\nKnown rooms:\n\n- Main Auditorium \u2014 capacity 500\n- C-204 \u2014 capacity 60\n- C-301 \u2014 capacity 120\n- AI Lab \u2014 capacity 40\n- Seminar Hall \u2014 capacity 80",
         "distance": 0.4836546202117621,
         "similarity": 0.5163453797882379
        },
@@ -8870,7 +8870,7 @@
         "document_name": "venue_rules.md",
         "source": "data/knowledge/venue_rules.md",
         "chunk_index": 0,
-        "content": "# Venue Rules\n\n## Room Capacity\n\nA room must not be used when expected occupancy exceeds its rated capacity.\n\nThe expected occupancy for an event is the larger of the planned attendance and a reliable observed occupancy signal.\n\nIf observed occupancy exceeds room capacity, the event should be relocated to a suitable room before the event continues.\n\n## Room Assignment\n\nA room is suitable only when:\n\n- the room status is AVAILABLE\n- room capacity meets the required occupancy\n- no active reservation overlaps the requested event interval\n\n## GITAM Hyderabad Campus\n\nThe primary event venue is the GITAM Hyderabad Campus.\n\nKnown rooms:\n\n- Main Auditorium \u2014 capacity 500\n- C-204 \u2014 capacity 60\n- C-301 \u2014 capacity 120\n- AI Lab \u2014 capacity 40\n- Seminar Hall \u2014 capacity 80",
+        "content": "# Venue Rules\n\n## Room Capacity\n\nA room must not be used when expected occupancy exceeds its rated capacity.\n\nThe expected occupancy for an event is the larger of the planned attendance and a reliable observed occupancy signal.\n\nIf observed occupancy exceeds room capacity, the event should be relocated to a suitable room before the event continues.\n\n## Room Assignment\n\nA room is suitable only when:\n\n- the room status is AVAILABLE\n- room capacity meets the required occupancy\n- no active reservation overlaps the requested event interval\n\n## Tech Event Venue\n\nThe primary event venue is the Tech Event Venue.\n\nKnown rooms:\n\n- Main Auditorium \u2014 capacity 500\n- C-204 \u2014 capacity 60\n- C-301 \u2014 capacity 120\n- AI Lab \u2014 capacity 40\n- Seminar Hall \u2014 capacity 80",
         "distance": 0.4836546202117621,
         "similarity": 0.5163453797882379
        },

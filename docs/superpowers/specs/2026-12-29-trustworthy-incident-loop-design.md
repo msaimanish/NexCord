@@ -8,7 +8,7 @@ NexCord's promise is that nothing changes without a human yes, and that every ch
 
 ## What stays
 
-The name, the N mark, the black-and-white interface, voice, the GITAM TechFest scenario, and the stack: LangGraph, MCP, FastAPI, Postgres with pgvector, Gemini, Next.js.
+The name, the N mark, the black-and-white interface, voice, the sample tech event scenario, and the stack: LangGraph, MCP, FastAPI, Postgres with pgvector, Gemini, Next.js.
 
 ## What changes
 

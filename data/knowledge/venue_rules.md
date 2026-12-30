@@ -16,9 +16,9 @@ A room is suitable only when:
 - room capacity meets the required occupancy
 - no active reservation overlaps the requested event interval
 
-## GITAM Hyderabad Campus
+## Tech Event Venue
 
-The primary event venue is the GITAM Hyderabad Campus.
+The primary event venue is the Tech Event Venue.
 
 Known rooms:
 

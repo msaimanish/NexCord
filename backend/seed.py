@@ -65,8 +65,8 @@ def seed(quiet: bool = False):
 
         # 1. Create Venue (Removed 'capacity' attribute)
         venue = Venue(
-            name="GITAM Hyderabad Campus",
-            address="Rudraram, Hyderabad, Telangana",
+            name="Tech Event Venue",
+            address="Hyderabad, Telangana",
             created_at=datetime.now(IST),
         )
         session.add(venue)
@@ -140,7 +140,7 @@ def seed(quiet: bool = False):
 
         # 6. Create Events
         events = [
-            Event(name="Opening Ceremony", expected_attendees=450, description="Opening ceremony for GITAM TechFest 2026.", start_time=datetime(2026, 10, 10, 9, 0, tzinfo=IST), end_time=datetime(2026, 10, 10, 10, 30, tzinfo=IST), status="SCHEDULED"),
+            Event(name="Opening Ceremony", expected_attendees=450, description="Opening ceremony for the tech event.", start_time=datetime(2026, 10, 10, 9, 0, tzinfo=IST), end_time=datetime(2026, 10, 10, 10, 30, tzinfo=IST), status="SCHEDULED"),
             Event(name="AI Workshop", expected_attendees=55, description="Hands-on workshop covering practical AI engineering.", start_time=datetime(2026, 10, 10, 11, 0, tzinfo=IST), end_time=datetime(2026, 10, 10, 13, 0, tzinfo=IST), status="SCHEDULED"),
             Event(name="Robotics Final", expected_attendees=120, description="Final round of the autonomous robotics competition.", start_time=datetime(2026, 10, 10, 11, 30, tzinfo=IST), end_time=datetime(2026, 10, 10, 13, 30, tzinfo=IST), status="SCHEDULED"),
             Event(name="Hackathon Demo", expected_attendees=100, description="Final project demonstrations from hackathon teams.", start_time=datetime(2026, 10, 10, 16, 30, tzinfo=IST), end_time=datetime(2026, 10, 10, 18, 0, tzinfo=IST), status="SCHEDULED"),
